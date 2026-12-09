@@ -93,7 +93,25 @@
   var input = document.getElementById("search-input");
   var results = document.getElementById("search-results");
   var opener = document.getElementById("search-open");
+  var status = document.getElementById("search-status");
   if (!shade || !input || !results) { return; }
+  // Where focus was before the search opened, so closing can return it.
+  var returnFocus = null;
+
+  function say(text) { if (status) { status.textContent = text; } }
+
+  function hint(text) {
+    results.innerHTML = "";
+    var li = document.createElement("li");
+    li.className = "search-hint";
+    li.textContent = text;
+    results.appendChild(li);
+    say(text);
+  }
+
+  function announce(count) {
+    say(count === 0 ? "" : count + (count === 1 ? " result." : " results."));
+  }
 
   // Full-text search is Pagefind: a static index built next to the pages and
   // read in the browser. Queries are never sent anywhere. If /pagefind/ is
@@ -117,10 +135,13 @@
 
   function run(query) {
     if (pagefindState === "failed") { render(query); return; }
-    if (pagefindState !== "ready") { return; }
     var q = query.trim();
+    if (pagefindState !== "ready") {
+      if (q) { hint("Loading the search index…"); }
+      return;
+    }
     var mine = ++latest;
-    if (!q) { results.innerHTML = ""; return; }
+    if (!q) { results.innerHTML = ""; say(""); return; }
     pagefind.debouncedSearch(q, typeFilter ? { filters: { type: typeFilter } } : {}, 120).then(function (found) {
       if (!found || mine !== latest) { return; }
       return Promise.all(found.results.slice(0, 8).map(function (r) { return r.data(); }))
@@ -131,12 +152,12 @@
   function renderFound(items) {
     results.innerHTML = "";
     if (items.length === 0) {
-      var empty = document.createElement("li");
-      empty.className = "search-hint";
-      empty.textContent = "Nothing in the archive matches that.";
-      results.appendChild(empty);
+      hint(typeFilter
+        ? "Nothing of this type matches that. Try All, or fewer words."
+        : "Nothing in the archive matches that. Try fewer or simpler words.");
       return;
     }
+    announce(items.length);
     items.forEach(function (item) {
       // A glossary hit links to the one entry, not to the top of the page.
       var sub = item.sub_results && item.sub_results[0];
@@ -175,6 +196,7 @@
   }
 
   function open() {
+    returnFocus = document.activeElement;
     shade.hidden = false;
     loadPagefind();
     input.focus();
@@ -186,6 +208,10 @@
     latest++;
     input.value = "";
     results.innerHTML = "";
+    say("");
+    var back = returnFocus && document.contains(returnFocus) ? returnFocus : opener;
+    returnFocus = null;
+    if (back && back.focus) { back.focus(); }
   }
 
   function score(entry, terms) {
@@ -216,12 +242,12 @@
     hits.sort(function (a, b) { return b.score - a.score; });
 
     if (hits.length === 0) {
-      var empty = document.createElement("li");
-      empty.className = "search-hint";
-      empty.textContent = "Nothing in the archive matches that.";
-      results.appendChild(empty);
+      hint(typeFilter
+        ? "Nothing of this type matches that. Try All, or fewer words."
+        : "Nothing in the archive matches that. Try fewer or simpler words.");
       return;
     }
+    announce(Math.min(hits.length, 10));
 
     hits.slice(0, 10).forEach(function (hit) {
       var li = document.createElement("li");

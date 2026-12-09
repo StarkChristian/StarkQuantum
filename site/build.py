@@ -68,7 +68,7 @@ FORBIDDEN = [
     r"#breakthrough",
 ]
 
-# "Start here" is a reading order, not a publication order. These three
+# "Essential essays" is a reading order, not a publication order. These three
 # foundation essays build on each other and are listed in that sequence.
 START_HERE = [
     "physical-qubit-is-not-a-computer",
@@ -506,6 +506,9 @@ def load_reality() -> list[dict]:
             fail(path.name, "a cell may not be set to 'yes' without a doctrine review")
         cells.append({
             "order": meta.get("order", 99),
+            # A stable anchor for linking to one cell: the file name without
+            # its number, e.g. 'error-correction-below-threshold'.
+            "anchor": path.stem.split("-", 1)[-1],
             "question": meta.get("question", path.stem),
             "status": status,
             "status_label": meta.get("status_label", "Not yet"),
@@ -528,9 +531,16 @@ def collect_corrections(essays, briefs, lessons, cells) -> list[dict]:
     Entries whose note only records first publication are left out. Each source
     keeps its own record in its front matter; this page only gathers them.
     """
-    def entry(date, kind, title, url, note):
+    def entry(date, kind, title, url, note, editorial=False, summary=None):
         return {"date": as_date(date, Path(url), "date") if not isinstance(date, dt.date) else date,
-                "kind": kind, "title": title, "url": url, "note": " ".join(str(note).split())}
+                "kind": kind, "title": title, "url": url, "note": " ".join(str(note).split()),
+                # An entry marked 'editorial: true' in front matter changed only
+                # wording or typography. It stays on /corrections/, but the
+                # home page's list of updates leaves it out.
+                "editorial": bool(editorial),
+                # One line for the home page: an optional 'summary' in front
+                # matter, else the first sentence of the note.
+                "summary": " ".join(str(summary).split()) if summary else first_sentence(note)}
 
     out = []
     for kind, items in (("Essay", essays), ("Lesson", lessons)):
@@ -538,15 +548,33 @@ def collect_corrections(essays, briefs, lessons, cells) -> list[dict]:
             for r in it["revisions"]:
                 if str(r.get("note", "")).strip().rstrip(".").lower() == "published":
                     continue
-                out.append(entry(r["date"], kind, it["title"], it["url"], r["note"]))
+                out.append(entry(r["date"], kind, it["title"], it["url"], r["note"],
+                                 r.get("editorial"), r.get("summary")))
     for b in briefs:
         for c in b["corrections"]:
-            out.append(entry(c["date"], "Brief correction", b["title"], b["url"], c["note"]))
+            out.append(entry(c["date"], "Brief correction", b["title"], b["url"], c["note"],
+                             c.get("editorial"), c.get("summary")))
     for cell in cells:
         for c in cell["changes"]:
-            out.append(entry(c["date"], "Reality Board", cell["question"], "/reality/", c["note"]))
+            out.append(entry(c["date"], "Reality Board", cell["question"],
+                             f"/reality/#{cell['anchor']}", c["note"], c.get("editorial"),
+                             c.get("summary")))
     out.sort(key=lambda e: (e["date"], e["title"]), reverse=True)
     return out
+
+
+def first_sentence(text: str, limit: int = 220) -> str:
+    """The first sentence of a change note, for a one-line summary.
+
+    A full stop counts as the end of a sentence only when a space and a capital
+    letter follow, so 'arXiv:2610.24077' or 'e.g. this' do not cut it short.
+    """
+    text = " ".join(str(text).split())
+    match = re.search(r"(?<=[.!?])\s+(?=[A-Z])", text)
+    sentence = text[:match.start()] if match else text
+    if len(sentence) > limit:
+        sentence = sentence[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return sentence
 
 
 def load_pqc_index() -> dict:
@@ -821,8 +849,11 @@ def main() -> int:
 
     write_og_images(essays, briefs, lessons)
 
+    corrections = collect_corrections(essays, briefs, lessons, cells)
+    updates = [u for u in corrections if not u["editorial"]][:3]
     write(env, "/", "home.html", essays=essays[:6], briefs=briefs[:5],
-          cells=cells, start_here=start_here, lessons=learn_lessons)
+          cells=cells, start_here=start_here, lessons=learn_lessons,
+          updates=updates)
     write(env, "/about/", "page.html", page=about)
     write(env, "/privacy/", "page.html", page=privacy)
     write(env, "/impressum/", "page.html", page=impressum)
@@ -846,8 +877,7 @@ def main() -> int:
         key=lambda h: h["date"], reverse=True)
     write(env, "/reality/", "reality.html", cells=cells, history=history)
     write(env, "/methodology/", "page.html", page=methodology)
-    write(env, "/corrections/", "corrections.html",
-          entries=collect_corrections(essays, briefs, lessons, cells))
+    write(env, "/corrections/", "corrections.html", entries=corrections)
     write(env, "/glossary/", "glossary.html", terms=terms)
     write(env, "/sources/", "sources.html", sources=sources)
     tview = figures.threshold_view(threshold)

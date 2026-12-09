@@ -31,6 +31,13 @@ claims:
     status: derived
     note: One noise model, one decoder. The crossing moves with the pair of distances compared.
 
+  - claim: "With the Fowler et al. constants and a physical error rate of 0.10%, one logical qubit needs code distance 11 (241 physical qubits) for a logical error rate of 1 in a million per round, and distance 27 (1,457 physical qubits) for 1 in a trillion."
+    where: [/overhead/, /learn/error-correction-in-one-page/]
+    source: "The overhead calculator on this site, using equation 11 of arXiv:1208.0928 and 2d^2 - 1 qubits per rotated patch"
+    url: /overhead/
+    status: derived
+    note: Recomputed on 9 December 2026 from the formula on the page. Smallest odd distance whose logical error rate is at or below the target.
+
   - claim: "A fit of the logical error rate with threshold 0.73% gives a prefactor of about 0.008, within a factor of about 1.4 of the points used."
     where: [/overhead/]
     source: "The simulation on this site"

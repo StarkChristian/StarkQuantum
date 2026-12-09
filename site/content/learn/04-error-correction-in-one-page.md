@@ -11,6 +11,8 @@ revisions:
     note: Published.
   - date: 2026-10-22
     note: "Corrected the definition of code distance; replaced the threshold range with the values in Fowler et al. and Wang et al.; added the playground and the single-flip assumption of the three-qubit code."
+  - date: 2026-12-09
+    note: "Added a worked example that opens the overhead calculator: the same model and physical error rate, two different targets."
 summary: >-
   Quantum error correction measures a pattern of agreements between qubits, not
   the qubits themselves. If the hardware is good enough, adding more qubits makes
@@ -126,6 +128,13 @@ target, so the overhead is steep. For a target many orders of magnitude below th
 physical rate, the number of physical qubits per logical qubit is of order
 a thousand. The [overhead calculator](/overhead/) shows how quickly it climbs
 under three published or simulated assumptions.
+
+**Try it.** Open the [overhead calculator](/overhead/) and leave the model
+(Fowler et al.) and the physical error rate (0.10%) as they are. Change only the
+logical error rate you need. At 1 in a million per round, one logical qubit needs
+code distance 11, which is 241 physical qubits. At 1 in a trillion it needs
+distance 27, which is 1,457. Six more orders of magnitude cost six times the
+qubits, for one logical qubit, under one fitted model.
 
 Two further costs are absent from that formula. The decoder must finish each
 round before the next arrives, or the backlog grows. And operations beyond the

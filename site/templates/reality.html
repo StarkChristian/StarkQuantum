@@ -16,7 +16,8 @@
   </p>
   <p>
     A cell moves only when a human reviews the evidence against the condition
-    written under it. Automated tools may flag a candidate for review. They
+    written under it. Those conditions are editorial criteria set by this site,
+    not an industry standard or a vendor's milestone. Automated tools may flag a candidate for review. They
     cannot change a cell.
   </p>
 </div>
@@ -24,7 +25,7 @@
 <div class="wrap band">
   <ol class="board">
     {% for cell in cells %}
-    <li class="board-cell status-{{ cell.status }}">
+    <li class="board-cell status-{{ cell.status }}" id="{{ cell.anchor }}">
       <div class="board-cell-head">
         <span class="status-tag">{{ cell.status_label }}</span>
         {% if cell.reviewed %}
@@ -43,7 +44,7 @@
       {% endif %}
       {% if cell.would_change_it %}
       <div class="board-change">
-        <h3>What would change this answer</h3>
+        <h3>What would change this answer <span class="pill">Editorial criterion</span></h3>
         <ul>
           {% for item in cell.would_change_it %}<li>{{ item }}</li>{% endfor %}
         </ul>

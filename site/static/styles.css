@@ -368,31 +368,50 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   max-width: 34rem;
 }
 
-.claims {
+/* The two ways in: the board for the state of the field, Learn for the
+   basics. Both must be visible in the first screen on a 1280 x 720 desktop. */
+.hero-paths {
   list-style: none;
   margin: 0;
-  padding: 1.25rem 0 0;
-  border-top: 1px solid var(--rule);
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2.25rem;
-  font-family: var(--sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--ink-2);
+  gap: 0.75rem;
 }
 
-.claims li { position: relative; padding-left: 0.95rem; }
-.claims li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.58em;
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-  border-radius: 50%;
+.hero-path {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.8rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  text-decoration: none;
 }
+.hero-path:hover { color: var(--accent-2); border-color: var(--accent-2); background: var(--accent-wash); }
+
+.hero-path-primary { background: var(--accent); color: var(--paper); }
+.hero-path-primary:hover { background: var(--accent-2); color: var(--paper); }
+
+/* Latest reviews and updates: three dated changes, side by side when wide. */
+.updates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 52rem) {
+  .updates { grid-template-columns: repeat(3, 1fr); }
+}
+
+.updates li { min-width: 0; }
+.updates .entry-title { display: block; font-size: var(--step-0); margin: 0.2rem 0 0.35rem; overflow-wrap: anywhere; }
+.updates p { margin: 0; font-size: 0.94rem; color: var(--ink-2); }
 
 .band { padding: clamp(2.75rem, 5vw, 4rem) 1.5rem; }
 .band + .band { border-top: 1px solid var(--rule-2); }
@@ -690,7 +709,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .entry-list.compact .entry-title { font-size: var(--step-1); margin-bottom: 0.2rem; }
 .entry-list.compact p { font-size: 0.94rem; }
 
-/* Start here: numbered, because the order is the recommendation. */
+/* Essential essays: numbered, because the order is the recommendation. */
 .start-list { list-style: none; margin: 0; padding: 0; counter-reset: start; }
 
 .start-list li {
@@ -1231,6 +1250,14 @@ math[display="block"] {
   min-height: 3.5rem;
 }
 .calc-result p { margin: 0; }
+.calc-result { margin-bottom: 0.75rem; }
+/* What the number covers, kept next to the number rather than below the fold. */
+.calc-scope {
+  margin: 0 0 1.75rem;
+  font-size: 0.94rem;
+  color: var(--ink-2);
+}
+.calc-context { font-size: 0.96rem; color: var(--ink-2); }
 .calc-table caption {
   text-align: left;
   font-family: var(--sans);
@@ -1474,3 +1501,16 @@ math[display="block"] {
 }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+
+/* Text for screen readers only, such as the search result count. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

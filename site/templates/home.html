@@ -7,16 +7,14 @@
     <div class="hero-inner">
       {% from "_mark.html" import mark %}{{ mark("hero-mark") }}
       <p class="hero-tagline">{{ site.tagline }}</p>
-      <h1>Independent notes on quantum hardware, error correction, software, and the gap between a demo and a machine.</h1>
+      <h1>Independent analysis of quantum computing.</h1>
       <p class="hero-body">
-        Written by one person. No newsroom, no vendor affiliation, nothing for
-        sale. The work here is reading primary sources, separating the claim from
-        the evidence, and writing down what is still missing.
+        Hardware, error correction and the evidence behind each claim, read from
+        primary sources by one writer with no vendor affiliation.
       </p>
-      <ul class="claims">
-        <li>A demo is not a machine.</li>
-        <li>A physical qubit is not a logical qubit.</li>
-        <li>A press release is not evidence.</li>
+      <ul class="hero-paths">
+        <li><a class="hero-path hero-path-primary" href="/reality/">See the Reality Board</a></li>
+        <li><a class="hero-path" href="/learn/">Start learning</a></li>
       </ul>
     </div>
   </div>
@@ -25,7 +23,7 @@
 <section class="wrap band">
   <div class="band-head">
     <h2>Reality Board</h2>
-    <a class="more" href="/reality/">Full board</a>
+    <a class="more" href="/reality/">Open the Reality Board</a>
   </div>
   <p class="band-note">
     Four questions that decide whether this field has actually arrived. Most
@@ -45,11 +43,35 @@
   </ul>
 </section>
 
+{% if updates %}
+{# The three newest dated changes, drawn from the same records as
+   /corrections/. Wording-only changes (marked 'editorial') and build dates
+   never appear here. #}
+<section class="wrap band" aria-labelledby="updates-h">
+  <div class="band-head">
+    <h2 id="updates-h">Latest reviews and updates</h2>
+    <a class="more" href="/corrections/">All changes</a>
+  </div>
+  <ul class="updates">
+    {% for u in updates %}
+    <li>
+      <div class="entry-meta">
+        <span>{{ u.kind }}</span>
+        <time datetime="{{ u.date }}">{{ u.date | longdate }}</time>
+      </div>
+      <a class="entry-title" href="{{ u.url }}">{{ u.title }}</a>
+      <p>{{ u.summary }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% if lessons %}
 <section class="wrap band">
   <div class="band-head">
     <h2>Learn</h2>
-    <a class="more" href="/learn/">The path</a>
+    <a class="more" href="/learn/">All {{ lessons | length }} lessons</a>
   </div>
   <p class="band-note">
     New to the subject? {{ lessons | length }} short lessons, in order: from what
@@ -61,7 +83,7 @@
 
 <section class="wrap band">
   <div class="band-head">
-    <h2>Start here</h2>
+    <h2>Essential essays</h2>
     <a class="more" href="/articles/">All essays</a>
   </div>
   <ol class="start-list">

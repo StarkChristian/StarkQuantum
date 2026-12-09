@@ -70,7 +70,7 @@
         <a href="/pqc/"{% if current.startswith('/pqc') %} aria-current="page"{% endif %}>Post-quantum</a>
         <a href="/articles/"{% if current.startswith('/articles') %} aria-current="page"{% endif %}>Essays</a>
         <a href="/news/"{% if current.startswith('/news') %} aria-current="page"{% endif %}>Briefs</a>
-        <a href="/reality/"{% if current.startswith('/reality') %} aria-current="page"{% endif %}>Reality</a>
+        <a href="/reality/"{% if current.startswith('/reality') %} aria-current="page"{% endif %}>Reality Board</a>
         <a href="/about/"{% if current.startswith('/about') %} aria-current="page"{% endif %}>About</a>
       </nav>
       <div class="tools">
@@ -142,6 +142,7 @@
       <button type="button" class="chip" data-type="Brief" aria-pressed="false">Briefs</button>
       <button type="button" class="chip" data-type="Glossary" aria-pressed="false">Glossary</button>
     </div>
+    <p class="visually-hidden" id="search-status" role="status" aria-live="polite"></p>
     <ul class="search-results" id="search-results"></ul>
     <p class="search-hint">Esc to close.</p>
   </div>

@@ -10,6 +10,12 @@
     error rate and the logical error rate you need. The answer is a floor, not
     a plan.
   </p>
+  <p class="calc-context">
+    New to this? The formula is explained in the lesson
+    <a href="/learn/error-correction-in-one-page/#the-cost">Error correction in one page</a>,
+    and the measured threshold behind one of the models is on the
+    <a href="/threshold/">threshold page</a>.
+  </p>
 
   <div class="calc" role="group" aria-label="Inputs">
     <div class="calc-row">
@@ -42,16 +48,23 @@
   <div class="calc-result" id="oh-result" aria-live="polite">
     <noscript>This calculator needs JavaScript. The formula is below.</noscript>
   </div>
+  <p class="calc-scope" id="oh-scope">
+    The estimate is for one logical qubit that only stores information, under
+    the model chosen above. &ldquo;Per round&rdquo; means per round of
+    syndrome measurement, not per gate or per second. It leaves out the
+    decoder, routing between patches and magic-state factories;
+    <a href="#assumptions">what this assumes</a> lists the rest.
+  </p>
 
-  <table class="calc-table">
-    <caption>The same physical error rate at other code distances</caption>
+  <table class="calc-table" id="oh-table">
+    <caption>The same physical error rate at other code distances, under the chosen model</caption>
     <thead>
       <tr><th scope="col">Distance</th><th scope="col">Physical qubits</th><th scope="col">Logical error per round</th></tr>
     </thead>
     <tbody id="oh-rows"></tbody>
   </table>
 
-  <h2>What this assumes</h2>
+  <h2 id="assumptions">What this assumes</h2>
   <p>
     For an odd code distance <math display="inline"><mi>d</mi></math>, the
     logical error rate per round is taken as

@@ -18,6 +18,7 @@
   var pOut = document.getElementById("oh-p-out");
   var result = document.getElementById("oh-result");
   var rows = document.getElementById("oh-rows");
+  var table = document.getElementById("oh-table");
   if (!pIn || !targetIn || !thIn || !result || !rows) { return; }
 
   var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
@@ -41,6 +42,9 @@
     return null;
   }
 
+  // The option's label up to the colon, e.g. "Fowler et al. 2012".
+  function modelName(option) { return option.textContent.split(":")[0].trim(); }
+
   function line(text, strong) {
     var p = document.createElement("p");
     if (strong) {
@@ -62,11 +66,19 @@
 
     result.innerHTML = "";
     rows.innerHTML = "";
+    if (table) { table.hidden = false; }
 
+    // At or above the threshold the formula gives no valid estimate: a larger
+    // code does not help, so a table of distances would only mislead.
     if (p >= pTh) {
       result.appendChild(line(
-        " At or above the threshold, a larger code makes the logical error rate worse, so no distance reaches the target.",
-        "Above threshold."));
+        " No valid estimate. The physical error rate of " + (p * 100).toPrecision(2) +
+        "% is " + (p > pTh ? "above" : "at") + " this model's threshold of " +
+        (pTh * 100).toPrecision(2) + "%. There, a larger code makes the logical " +
+        "error rate worse or no better, so no code distance reaches the target. " +
+        "Lower the physical error rate or choose another model.",
+        p > pTh ? "Above threshold." : "At threshold."));
+      if (table) { table.hidden = true; }
       return;
     }
 
@@ -79,7 +91,7 @@
       result.appendChild(line(
         " Code distance " + d + ", about " + qubits(d).toLocaleString("en-US") +
         " physical qubits for one logical qubit, at a logical error rate of " +
-        sci(logicalRate(p, d)) + " per round.",
+        sci(logicalRate(p, d)) + " per round. Model: " + modelName(model) + ".",
         "Estimate."));
     }
 

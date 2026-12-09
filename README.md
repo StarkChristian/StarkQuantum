@@ -28,7 +28,7 @@ Last reviewed: 24 September 2026 · [Full status and notes](reality-board/status
 | Advantage on a scientific or industrial problem someone actually has | Not yet |
 | Fault-tolerant machine at useful scale | Not yet |
 
-## Start here
+## Essential essays
 
 - [A physical qubit is not a computer](essays/physical-qubit-is-not-a-computer.md)
 - [What a logical qubit actually is](essays/what-a-logical-qubit-is.md)
