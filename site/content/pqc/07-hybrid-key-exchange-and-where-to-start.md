@@ -4,10 +4,12 @@ slug: hybrid-key-exchange-and-where-to-start
 order: 7
 level: Intermediate
 published: 2026-11-08
-reviewed: 2026-11-08
+reviewed: 2026-12-12
 revisions:
   - date: 2026-11-08
     note: Published.
+  - date: 2026-12-12
+    note: "X25519MLKEM768 is now specified in RFC 10024; added the review group's recommendations of 30 November 2026."
 summary: >-
   A hybrid exchange combines a classical and a post-quantum one so that it holds
   if either holds. NIST treats it as a likely temporary step, and says to begin
@@ -33,9 +35,12 @@ sources:
   - name: 'NIST IR 8547, "Transition to Post-Quantum Cryptography Standards" (October 2026)'
     url: https://doi.org/10.6028/NIST.IR.8547
     note: Section 3.2 on hybrid protocols, section 3.2.1 on hybrid key establishment, and the introduction on inventories and cryptographic agility.
-  - name: 'IETF, draft-ietf-tls-ecdhe-mlkem'
-    url: https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/
-    note: An Internet-Draft that specifies hybrid ECDHE and ML-KEM key exchange for TLS. The draft text was not read for this lesson; check the datatracker for its status.
+  - name: 'IETF, RFC 10024, "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3" (August 2026)'
+    url: https://www.rfc-editor.org/rfc/rfc10024
+    note: The standard for X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 in TLS 1.3. The title page and abstract were read.
+  - name: 'Cryptography Incident Review Group, "Initial Assessment of Anthropic''s Findings on Lattice Cryptography" (30 November 2026)'
+    url: https://cirg.org/statements/1/
+    note: Read in full, with footnotes.
 further:
   - title: Harvest now, decrypt later
     url: /pqc/harvest-now-decrypt-later/
@@ -47,7 +52,8 @@ further:
 
 A hybrid key exchange runs two exchanges and combines their results. In the
 common case one is classical, such as X25519, and one is post-quantum, such as
-ML-KEM-768. The TLS group named X25519MLKEM768 pairs those two. The combined key
+ML-KEM-768. The TLS group named X25519MLKEM768 pairs those two, and RFC 10024
+standardised it in August 2026. The combined key
 is meant to stay secure if at least one of the components is secure.
 
 NIST IR 8547 describes the reasons. A hybrid is a hedge against a cryptographic or
@@ -94,7 +100,11 @@ Read together with the earlier lessons, that gives an order:
    with whatever carries the longest-lived data.
 3. **Signatures where the trust anchor outlives the migration.** Root
    certificates and firmware keys come first.
-4. **Make the next change cheaper.** Prefer products where an algorithm is a
+4. **The strongest parameters you can afford.** After the lattice results of
+   November 2026, the Cryptography Incident Review Group recommends the highest
+   security level each application can support, and hybrids that combine schemes
+   built on different mathematics.
+5. **Make the next change cheaper.** Prefer products where an algorithm is a
    setting, and keep certificate lifetimes short enough to roll naturally.
 
 None of this needs a prediction about quantum hardware. It needs your own numbers

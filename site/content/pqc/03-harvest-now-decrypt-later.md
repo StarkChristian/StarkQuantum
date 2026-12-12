@@ -4,10 +4,12 @@ slug: harvest-now-decrypt-later
 order: 3
 level: Intro
 published: 2026-11-08
-reviewed: 2026-11-08
+reviewed: 2026-12-12
 revisions:
   - date: 2026-11-08
     note: Published.
+  - date: 2026-12-12
+    note: "X25519MLKEM768 is now specified in RFC 10024 rather than an Internet-Draft; added Cloudflare's figure of 1 December 2026."
 summary: >-
   Encrypted traffic can be recorded today and read later. That makes key exchange
   urgent before any capable machine exists, and puts signatures on a different clock.
@@ -46,9 +48,9 @@ sources:
   - name: 'Cloudflare, "State of the post-quantum Internet in 2025"'
     url: https://blog.cloudflare.com/pq-2025/
     note: Vendor-reported. States that the majority of human-initiated traffic Cloudflare handles used post-quantum encryption in late October 2025.
-  - name: 'IETF, draft-ietf-tls-ecdhe-mlkem'
-    url: https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/
-    note: An Internet-Draft that specifies hybrid ECDHE and ML-KEM key exchange for TLS. Check the datatracker for its current status.
+  - name: 'IETF, RFC 10024, "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3" (August 2026)'
+    url: https://www.rfc-editor.org/rfc/rfc10024
+    note: The standard that defines X25519MLKEM768 and two other hybrid groups for TLS 1.3. The title page and abstract were read.
 further:
   - title: What a quantum computer breaks
     url: /pqc/what-a-quantum-computer-breaks/
@@ -91,11 +93,13 @@ The one control left is to stop adding to the pile.
 
 Key exchange is where migration has begun. A hybrid scheme combines a classical
 exchange with a post-quantum one, so the result stays secure if either holds.
-The combination X25519MLKEM768 is specified in an IETF Internet-Draft. Apple's
+The combination X25519MLKEM768 is specified in RFC 10024, an IETF standard
+published in August 2026. Apple's
 operating systems at version 26 advertise it in the TLS handshake, and Firefox
 added support for a post-quantum exchange in version 132. Cloudflare, which
 carries a large share of web traffic, reported in October 2025 that most human
-traffic it handled used post-quantum encryption. That figure is the company's own.
+traffic it handled used post-quantum encryption, and gave 73% on 1 December 2026.
+Those figures are the company's own.
 
 A client offering a hybrid exchange protects a session only if the server also
 supports it, so the limit is often the server, the load balancer or the CDN.

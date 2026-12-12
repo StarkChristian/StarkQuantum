@@ -38,6 +38,41 @@ claims:
     status: derived
     note: Recomputed on 9 December 2026 from the formula on the page. Smallest odd distance whose logical error rate is at or below the target.
 
+  - claim: "RSA-2048 can be factored with fewer than 100,000 physical qubits using qLDPC codes, given a physical error rate of 10^-3, a 1 microsecond code cycle and a 10 microsecond reaction time."
+    where: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/, /articles/a-deadline-in-cryptography-is-not-a-deadline-in-hardware/]
+    source: 'Webster et al., "The Pinnacle Architecture", arXiv:2602.11457 (v2, 5 May 2026)'
+    url: https://arxiv.org/abs/2602.11457
+    status: checked
+    note: Abstract read on 12 December 2026. A preprint and a resource estimate, not a demonstration.
+
+  - claim: "Shor's algorithm for a 256-bit elliptic-curve discrete logarithm needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 1,450 and 70 million; on superconducting hardware at a 10^-3 error rate, fewer than half a million physical qubits and minutes."
+    where: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/]
+    source: 'Babbush et al., arXiv:2603.28846 (v2, 15 April 2026)'
+    url: https://arxiv.org/abs/2603.28846
+    status: checked
+    note: Abstract read on 12 December 2026. The circuits are not published; the authors validate them with a zero-knowledge proof.
+
+  - claim: "Factoring RSA-2048 on cat qubits requires about 23,000 cat qubits and 3.14 days, assuming a 1 microsecond cycle, a 10 microsecond reaction time, phase-flip noise of 5 x 10^-4 and no bit-flips."
+    where: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/, /news/shor-on-cat-qubits-rsa-2048/]
+    source: 'Pappalardo et al., arXiv:2610.37839 (v2, 19 November 2026)'
+    url: https://arxiv.org/abs/2610.37839
+    status: checked
+    note: Abstract read on 12 December 2026.
+
+  - claim: "Even 2^1000 quantum operations would be far below the cost of the November 2026 quantum module-lattice algorithm against ML-KEM-512 and ML-DSA-44."
+    where: [/pqc/, /pqc/what-a-quantum-computer-breaks/, /pqc/key-encapsulation-and-ml-kem/, /articles/what-was-broken-at-the-end-of-2026/, /news/anthropic-quantum-algorithm-module-lattices/]
+    source: 'Cryptography Incident Review Group, "Initial Assessment of Anthropic''s Findings on Lattice Cryptography", 30 November 2026, footnote 2'
+    url: https://cirg.org/statements/1/
+    status: checked
+    note: Read in full on 12 December 2026. The group says it used AI models to help estimate the cost; the estimate is the group's, not an independent derivation by this site.
+
+  - claim: "NIST will soon release a revised and more aggressive deprecation timeline for quantum-vulnerable algorithms."
+    where: [/pqc/, /pqc/are-you-already-late/, /articles/what-was-broken-at-the-end-of-2026/]
+    source: 'NIST, "Statement on Implications of Recent Research on Cryptographic Security", 3 December 2026'
+    url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+    status: standard
+    note: Read on 12 December 2026. No new dates had been published by then.
+
   - claim: "A fit of the logical error rate with threshold 0.73% gives a prefactor of about 0.008, within a factor of about 1.4 of the points used."
     where: [/overhead/]
     source: "The simulation on this site"

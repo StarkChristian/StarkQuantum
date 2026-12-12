@@ -4,10 +4,12 @@ slug: signatures-ml-dsa-and-slh-dsa
 order: 6
 level: Intermediate
 published: 2026-11-08
-reviewed: 2026-11-08
+reviewed: 2026-12-12
 revisions:
   - date: 2026-11-08
     note: Published.
+  - date: 2026-12-12
+    note: "Added the November 2026 quantum algorithm for Module-SIS and its assessed cost against ML-DSA-44; noted that FN-DSA still has no published draft."
 summary: >-
   NIST has standardised two post-quantum signature schemes that rest on different
   assumptions. Both have much larger signatures than the ones they replace.
@@ -39,6 +41,9 @@ sources:
   - name: 'Josefsson and Liusvaara, RFC 8032, "Edwards-Curve Digital Signature Algorithm (EdDSA)"'
     url: https://www.rfc-editor.org/rfc/rfc8032
     note: States that Ed25519 public keys are 32 octets and signatures 64 octets. The standard was read for that statement.
+  - name: 'Cryptography Incident Review Group, "Initial Assessment of Anthropic''s Findings on Lattice Cryptography" (30 November 2026)'
+    url: https://cirg.org/statements/1/
+    note: Read in full, with footnotes.
 further:
   - title: Key encapsulation and ML-KEM
     url: /pqc/key-encapsulation-and-ml-kem/
@@ -91,11 +96,20 @@ twelve in all.
 
 The two schemes rest on different assumptions: lattice problems for ML-DSA, and
 only the security of hash functions for SLH-DSA. Having both means a break in one
-family would not remove every standardised signature. SLH-DSA pays for that with
+family would not remove every standardised signature.
+
+That difference counted in November 2026. A quantum algorithm published on 30
+November attacks the module-lattice problems behind ML-DSA, Module-SIS among them,
+in quasi-polynomial time as the ring degree grows. The review group that assessed
+it puts its cost against ML-DSA-44 far above $2^{1000}$ quantum operations, so
+ML-DSA is not threatened in practice. It touches lattices only. SLH-DSA, which
+rests on hash functions, is outside its reach, and where a signature must hold
+for decades that is a reason to consider it. SLH-DSA pays for that with
 signatures several times larger and, in the larger sets, tens of kilobytes.
 
 NIST also lists a third, FN-DSA, based on Falcon, as FIPS 206 and in development.
-No standard text for it is cited here.
+As of 12 December 2026 NIST had published no draft of it, so no standard text is
+cited here.
 
 ## The cost in bytes
 

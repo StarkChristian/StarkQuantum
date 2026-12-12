@@ -4,10 +4,12 @@ slug: key-encapsulation-and-ml-kem
 order: 5
 level: Intermediate
 published: 2026-11-08
-reviewed: 2026-11-08
+reviewed: 2026-12-12
 revisions:
   - date: 2026-11-08
     note: Published.
+  - date: 2026-12-12
+    note: "Added the quantum algorithm for module lattices published on 30 November 2026 and its assessed cost, and a section on implementation flaws."
 summary: >-
   A key-encapsulation mechanism produces a fresh shared secret rather than
   encrypting a message. ML-KEM is the NIST standard for it, and its keys and
@@ -37,6 +39,15 @@ sources:
   - name: 'Langley, Hamburg and Turner, RFC 7748, "Elliptic Curves for Security"'
     url: https://www.rfc-editor.org/rfc/rfc7748
     note: States that X25519 takes and produces 32-byte strings. The standard was read for that statement.
+  - name: 'Cryptography Incident Review Group, "Initial Assessment of Anthropic''s Findings on Lattice Cryptography" (30 November 2026)'
+    url: https://cirg.org/statements/1/
+    note: Read in full, with footnotes.
+  - name: 'NIST National Vulnerability Database, CVE-2024-14041 (published 28 July 2026)'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2024-14041
+    note: Read. Timing leaks from division by q in three ML-KEM routines of Bouncy Castle for Java from 1.73 to before 1.78 (KyberSlash1 and 2).
+  - name: 'Kumar, Ram, Kundu and Saha, "Keyber: Recovering the Signal by Amplifying the Noise in ML-KEM", IACR ePrint 2026/2766'
+    url: https://eprint.iacr.org/2026/2766
+    note: Abstract read. A statistical ineffective fault attack on ML-KEM key generation that needs a single fault.
 further:
   - title: Harvest now, decrypt later
     url: /pqc/harvest-now-decrypt-later/
@@ -69,6 +80,15 @@ With Errors problem, and that ML-KEM is believed to be secure even against
 adversaries with a quantum computer. The word is "believed". There is no proof,
 and this is the same position that factoring has always been in.
 
+That belief was tested in November 2026. A paper published on 30 November gives
+a quantum algorithm for Module-LWE of small rank, and related problems, that runs
+in quasi-polynomial time as the ring degree grows. The review group that
+assessed it estimates that even $2^{1000}$ quantum operations would be far below
+its cost against ML-KEM-512, because ML-KEM keeps the ring degree at 256 and adds
+components instead. It also expects the attack to be improved. The practical
+reading is to prefer ML-KEM-768 or ML-KEM-1024 where the bytes can be afforded,
+and to keep a hybrid with a scheme based on different mathematics.
+
 The standard approves three parameter sets, in order of increasing strength and
 decreasing speed: ML-KEM-512 for security category 1, ML-KEM-768 for category 3
 and ML-KEM-1024 for category 5.
@@ -99,6 +119,17 @@ sides always end with a 256-bit value. The two sides can still disagree, with a
 probability the standard calls the decapsulation failure rate. It is 2^-138.8 for
 ML-KEM-512, 2^-164.8 for ML-KEM-768 and 2^-174.8 for ML-KEM-1024, which is small
 enough to ignore in practice.
+
+## The algorithm is not the implementation
+
+Most real breaks of cryptography have come from code, not mathematics, and
+ML-KEM is no exception. Decapsulation must run in constant time. Bouncy Castle's
+Java library used a division whose timing depended on secret data, in versions
+1.73 to 1.77, and an attacker who can time many decapsulations can learn the key.
+Version 1.78 fixes it. A fault attack published in 2026 recovers the key from a
+single fault injected during key generation, on an unprotected implementation
+running on a small embedded processor. The defence for most readers is ordinary:
+use a maintained library and keep it updated.
 
 ## What a KEM does not do
 

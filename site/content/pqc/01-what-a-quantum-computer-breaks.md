@@ -4,10 +4,12 @@ slug: what-a-quantum-computer-breaks
 order: 1
 level: Intro
 published: 2026-11-08
-reviewed: 2026-11-08
+reviewed: 2026-12-12
 revisions:
   - date: 2026-11-08
     note: Published.
+  - date: 2026-12-12
+    note: "Added the 2026 estimates for RSA-2048 with qLDPC codes and with cat qubits, and the March 2026 estimate for 256-bit elliptic curves; added a note on the November 2026 quantum algorithm for module lattices."
 summary: >-
   Shor's algorithm breaks the two problems under almost all public-key
   cryptography in use. It does not break everything, and the machine it needs
@@ -39,6 +41,18 @@ sources:
   - name: 'Cain et al., "Shor''s algorithm is possible with as few as 10,000 reconfigurable atomic qubits", arXiv:2603.28627 (2026)'
     url: https://arxiv.org/abs/2603.28627
     note: A theoretical estimate and a preprint. The authors state that substantial engineering challenges remain.
+  - name: 'Webster et al., "The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes", arXiv:2602.11457 (v2, May 2026)'
+    url: https://arxiv.org/abs/2602.11457
+    note: Abstract read. Fewer than 100,000 physical qubits at a physical error rate of 10^-3, a 1 microsecond code cycle and a 10 microsecond reaction time.
+  - name: 'Babbush et al., "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations", arXiv:2603.28846 (v2, April 2026)'
+    url: https://arxiv.org/abs/2603.28846
+    note: Abstract read. 256-bit elliptic-curve discrete logarithms; the circuits are validated by a zero-knowledge proof rather than published.
+  - name: 'Pappalardo et al., "Shor''s algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days", arXiv:2610.37839 (v2, November 2026)'
+    url: https://arxiv.org/abs/2610.37839
+    note: Abstract read. Assumes no bit-flips and a phase-flip probability of 5 × 10^-4.
+  - name: 'Cryptography Incident Review Group, "Initial Assessment of Anthropic''s Findings on Lattice Cryptography" (30 November 2026)'
+    url: https://cirg.org/statements/1/
+    note: Read in full. The cost estimate for the new quantum lattice algorithm against the smallest standard parameter sets.
 further:
   - title: Error correction in one page
     url: /learn/error-correction-in-one-page/
@@ -92,6 +106,19 @@ assumptions. A March 2026 preprint estimates that Shor's algorithm could run on
 as few as 10,000 reconfigurable atomic qubits, with longer run times, under its
 own assumptions.
 
+The estimates kept falling during 2026. A February preprint, revised in May,
+estimates fewer than 100,000 physical qubits for RSA-2048 using qLDPC codes, at a
+physical error rate of $10^{-3}$ and a 1 microsecond code cycle. An October
+preprint estimates about 23,000 cat qubits and 3.14 days, assuming no bit-flips
+at all. A cat qubit is a different kind of physical qubit, so that number does
+not compare one for one with the others.
+
+Elliptic curves look cheaper still. A March 2026 paper estimates that a 256-bit
+elliptic-curve discrete logarithm needs fewer than 1,200 logical qubits and 90
+million Toffoli gates, which on superconducting hardware at the same error rate
+is fewer than half a million physical qubits and a run of minutes. ECDH and
+ECDSA are not a safer choice than RSA here.
+
 These are estimates of what a machine would need. None says when one will
 exist, and this site does not forecast it. The [Reality Board](/reality/) records
 where error correction stands against its written conditions.
@@ -107,6 +134,14 @@ countdown.
 
 Symmetric ciphers and hash functions are not broken by Shor's algorithm. The
 [next lesson](/pqc/symmetric-cryptography-survives/) explains why. The
-replacement public-key schemes rest on other problems, for which no efficient
+replacement public-key schemes rest on other problems, for which no practical
 quantum algorithm is known. That is a weaker statement than a proof, and it is
 the same statement that has always been made about factoring.
+
+It was tested in November 2026. A quantum algorithm published on 30 November
+solves some module-lattice problems, the kind under ML-KEM and ML-DSA, in
+quasi-polynomial time as the parameters grow. Its cost at the standardised sizes
+is far beyond any machine, by the estimate of the review group that assessed it,
+and NIST said it remains confident in its standards. The
+[essay on the end of 2026](/articles/what-was-broken-at-the-end-of-2026/) sets
+out what that result does and does not show.

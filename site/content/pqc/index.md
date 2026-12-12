@@ -1,7 +1,7 @@
 ---
 title: Post-quantum cryptography
 summary: What a quantum computer would break, what replaces it, and how to judge your own exposure, written from the standards and the primary sources.
-updated: 2026-11-08
+updated: 2026-12-12
 status:
   - title: The first standards are final.
     text: NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) on 13 August 2024.
@@ -11,10 +11,14 @@ status:
     text: NIST lists FN-DSA (Falcon) as FIPS 206, in development, and selected HQC for standardization on 11 March 2025. The page was updated on 27 October 2026.
     source: NIST, PQC project
     url: https://csrc.nist.gov/projects/post-quantum-cryptography
-  - title: The transition dates are published.
-    text: NIST IR 8547, October 2026, says quantum-vulnerable signature and key-establishment algorithms will be deprecated after 2030 and disallowed under NIST standards after 2035.
-    source: NIST IR 8547
-    url: https://doi.org/10.6028/NIST.IR.8547
+  - title: The transition dates are published, and are about to move.
+    text: NIST IR 8547, October 2026, says quantum-vulnerable signature and key-establishment algorithms at 112-bit security or more will be deprecated after 2030 and disallowed under NIST standards after 2035. On 3 December 2026 NIST said it will soon release a revised and more aggressive deprecation timeline. No new dates had been published by 12 December.
+    source: NIST IR 8547 and NIST statement of 3 December 2026
+    url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+  - title: The lattice standards stand, with a smaller margin.
+    text: A quantum algorithm published on 30 November 2026 attacks the module-lattice problems under ML-KEM and ML-DSA in quasi-polynomial time asymptotically, but a review group puts its cost against the smallest parameter sets far above 2 to the power 1,000 quantum operations. NIST said it remains confident in its post-quantum standards.
+    source: Cryptography Incident Review Group, Statement 1
+    url: https://cirg.org/statements/1/
 resources:
   - name: NIST Post-Quantum Cryptography project
     url: https://csrc.nist.gov/projects/post-quantum-cryptography
@@ -31,9 +35,9 @@ resources:
   - name: NIST IR 8547
     url: https://doi.org/10.6028/NIST.IR.8547
     note: NIST's transition report, with the deprecation and disallowance dates by algorithm.
-  - name: draft-ietf-tls-ecdhe-mlkem
-    url: https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/
-    note: An Internet-Draft that specifies hybrid key exchange such as X25519MLKEM768 for TLS.
+  - name: RFC 10024
+    url: https://www.rfc-editor.org/rfc/rfc10024
+    note: The IETF standard, August 2026, for hybrid key agreement in TLS 1.3, including X25519MLKEM768. It was published from draft-ietf-tls-ecdhe-mlkem.
   - name: liboqs
     url: https://github.com/open-quantum-safe/liboqs
     note: A C library of post-quantum algorithms from the Open Quantum Safe project, used for prototyping and testing.

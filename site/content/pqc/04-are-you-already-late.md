@@ -4,10 +4,12 @@ slug: are-you-already-late
 order: 4
 level: Intro
 published: 2026-11-08
-reviewed: 2026-11-08
+reviewed: 2026-12-12
 revisions:
   - date: 2026-11-08
     note: Published.
+  - date: 2026-12-12
+    note: "Added NIST's statement of 3 December 2026 that the deprecation timeline will be brought forward."
 summary: >-
   Mosca's inequality turns the migration question into three numbers: how long
   data must stay secret, how long migration takes, and how long you have.
@@ -33,6 +35,9 @@ sources:
   - name: 'NIST IR 8547, "Transition to Post-Quantum Cryptography Standards" (October 2026)'
     url: https://doi.org/10.6028/NIST.IR.8547
     note: Deprecation after 2030 and disallowance after 2035, and the earlier requirement for high-value federal systems stated in the report.
+  - name: 'NIST, "Statement on Implications of Recent Research on Cryptographic Security" (3 December 2026)'
+    url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+    note: Read in full. Says a revised and more aggressive deprecation timeline will be released soon; gives no dates.
 further:
   - title: What a quantum computer breaks
     url: /pqc/what-a-quantum-computer-breaks/
@@ -89,6 +94,14 @@ other prioritised systems, the report points to earlier deadlines set by the US
 Office of Management and Budget, including quantum-resistant key establishment by
 31 December 2030. Where such rules apply, the compliance deadline binds before
 any machine does.
+
+Those dates are about to move. On 3 December 2026 NIST said it will soon
+release a revised and more aggressive deprecation timeline, and told
+organisations to accelerate their transition. It gave no new dates. Some
+organisations have already moved their own: Cloudflare now aims to be fully
+post-quantum in 2027, and Anthropic and OpenAI said they would migrate their own
+systems in the first half of 2027. A plan that just meets 2030 should be checked
+against an earlier date.
 
 ## A worked example
 

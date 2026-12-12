@@ -4,8 +4,13 @@ slug: a-deadline-in-cryptography-is-not-a-deadline-in-hardware
 category: foundations
 difficulty: Intermediate
 published: 2026-09-08
-reviewed: 2026-09-08
+reviewed: 2026-12-12
 living: true
+revisions:
+  - date: 2026-09-08
+    note: Published.
+  - date: 2026-12-12
+    note: "Corrected the evidence box. It said estimates sit in the millions of physical qubits; 2025 and 2026 estimates are below one million, and one is below 100,000. NIST has also said its deprecation dates will move earlier."
 summary: >-
   Migration deadlines for post-quantum cryptography are real and worth meeting.
   They are not predictions about when a quantum computer will exist, and
@@ -16,10 +21,12 @@ footer:
     data lifetime and the cost of changing infrastructure. They are not
     forecasts of quantum hardware capability.
   evidence: >-
-    Resource estimates for breaking widely deployed public-key cryptography sit
-    in the millions of physical qubits with sustained error correction. No
-    device within orders of magnitude of that exists, and the estimates move
-    when algorithms or codes improve, not when qubit counts do.
+    Resource estimates for breaking widely deployed public-key cryptography have
+    fallen from about 20 million physical qubits in 2019 to under one million in
+    2025 and under 100,000 in one 2026 preprint, all with error correction
+    sustained throughout a long run. No device within orders of magnitude of that
+    exists, and the estimates move when algorithms or codes improve, not when
+    qubit counts do.
   missing_piece: >-
     Any demonstration of factoring or discrete logarithms at cryptographically
     relevant scale on error-corrected hardware. Small-number factoring
@@ -35,7 +42,13 @@ sources:
     note: The standardised algorithms and the migration guidance built on them.
   - name: Gidney and Ekera, "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits"
     url: https://arxiv.org/abs/1905.09749
-    note: The resource estimate that anchors most serious discussion of the threat.
+    note: The 2019 resource estimate.
+  - name: Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits"
+    url: https://arxiv.org/abs/2505.15917
+    note: The 2025 estimate.
+  - name: Webster et al., "The Pinnacle Architecture", arXiv:2602.11457
+    url: https://arxiv.org/abs/2602.11457
+    note: A 2026 preprint estimating fewer than 100,000 physical qubits with qLDPC codes. Abstract read.
 ---
 
 Two clocks are routinely confused. One is a migration schedule: the dates by

@@ -30,6 +30,14 @@ queries:
     why: Record two-qubit gate fidelities.
     query: 'abs:"two-qubit gate" AND abs:"fidelity"'
     affects: [/learn/why-qubits-go-wrong/, /learn/reading-a-hardware-spec-sheet/]
+  - id: ecdlp-resource
+    why: Resource estimates for elliptic-curve discrete logarithms, which are now quoted next to RSA.
+    query: 'abs:"elliptic curve" AND abs:"discrete logarithm" AND abs:"qubits"'
+    affects: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/]
+  - id: module-lattice-attacks
+    why: Attacks on Module-LWE and Module-SIS after the November 2026 quantum algorithm.
+    query: '(abs:"Module-LWE" OR abs:"module lattice" OR abs:"ML-KEM") AND (abs:"attack" OR abs:"algorithm")'
+    affects: [/pqc/key-encapsulation-and-ml-kem/, /pqc/signatures-ml-dsa-and-slh-dsa/, /pqc/]
 limits:
   max_per_query: 8
   claim_stale_days: 90
