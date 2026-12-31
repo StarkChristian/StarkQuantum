@@ -15,7 +15,9 @@ limits:
 - The companies say the findings do not affect NIST's post-quantum standards and are unrelated to Anthropic's lattice papers.
 - Nothing in either statement can be checked from outside. This brief records what was said, not whether it is right.
 example: false
-corrections: []
+corrections:
+- date: 2026-12-31
+  note: "Two things changed on 30 December 2026. The US government published a list of algorithms to migrate first, including DSA, pairing-based cryptography and elliptic curves such as P-256 and Ed25519. NIST published its new timeline, which disallows new use of curves smaller than 384 bits after 2027. The text below is as published on 12 December."
 ---
 
 On 2 December the Office of the National Cyber Director, the NSA and CISA said

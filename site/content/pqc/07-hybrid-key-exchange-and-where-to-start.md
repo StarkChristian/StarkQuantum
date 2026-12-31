@@ -4,12 +4,14 @@ slug: hybrid-key-exchange-and-where-to-start
 order: 7
 level: Intermediate
 published: 2026-11-08
-reviewed: 2026-12-12
+reviewed: 2026-12-31
 revisions:
   - date: 2026-11-08
     note: Published.
   - date: 2026-12-12
     note: "X25519MLKEM768 is now specified in RFC 10024; added the review group's recommendations of 30 November 2026."
+  - date: 2026-12-31
+    note: "Added how NIST's timeline of 30 December 2026 treats the classical half of a hybrid."
 summary: >-
   A hybrid exchange combines a classical and a post-quantum one so that it holds
   if either holds. NIST treats it as a likely temporary step, and says to begin
@@ -32,6 +34,9 @@ check:
       Cryptographic inventories, then migration planning and early deployments of
       products and services that support post-quantum cryptography.
 sources:
+  - name: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
+    url: https://csrc.nist.gov/projects/crypto-transitions/timelines
+    note: Read on 31 December 2026 for the condition on hybrid key establishment. The page supersedes the dates in IR 8547.
   - name: 'NIST IR 8547, "Transition to Post-Quantum Cryptography Standards" (October 2026)'
     url: https://doi.org/10.6028/NIST.IR.8547
     note: Section 3.2 on hybrid protocols, section 3.2.1 on hybrid key establishment, and the introduction on inventories and cryptographic agility.
@@ -71,6 +76,12 @@ document so the first secret may come from FIPS 203 as well. The technique is
 allowed even if the second secret comes from an unapproved source. NIST also says
 it will accommodate a hybrid key-establishment mode, and dual signatures, in FIPS
 140 validation when suitably combined with an approved scheme.
+
+The timeline NIST published on 30 December 2026 disallows elliptic curves smaller
+than 384 bits for new key establishment after 2027, but it leaves room for
+hybrids. A classical scheme that is disallowed on its own can still be one input
+to an approved hybrid, for example with ML-KEM, as long as another input comes
+from an approved key-establishment scheme.
 
 ## The costs
 

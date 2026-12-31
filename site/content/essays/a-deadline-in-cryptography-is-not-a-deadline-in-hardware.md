@@ -4,13 +4,15 @@ slug: a-deadline-in-cryptography-is-not-a-deadline-in-hardware
 category: foundations
 difficulty: Intermediate
 published: 2026-09-08
-reviewed: 2026-12-12
+reviewed: 2026-12-31
 living: true
 revisions:
   - date: 2026-09-08
     note: Published.
   - date: 2026-12-12
     note: "Corrected the evidence box. It said estimates sit in the millions of physical qubits; 2025 and 2026 estimates are below one million, and one is below 100,000. NIST has also said its deprecation dates will move earlier."
+  - date: 2026-12-31
+    note: "Noted that NIST moved its dates on 30 December 2026, and that part of its reasoning is not about hardware."
 summary: >-
   Migration deadlines for post-quantum cryptography are real and worth meeting.
   They are not predictions about when a quantum computer will exist, and
@@ -40,6 +42,9 @@ sources:
   - name: NIST, Post-Quantum Cryptography standards
     url: https://csrc.nist.gov/projects/post-quantum-cryptography
     note: The standardised algorithms and the migration guidance built on them.
+  - name: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
+    url: https://csrc.nist.gov/projects/crypto-transitions/timelines
+    note: Read on 31 December 2026 for the dates and the reasons given.
   - name: Gidney and Ekera, "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits"
     url: https://arxiv.org/abs/1905.09749
     note: The 2019 resource estimate.
@@ -86,6 +91,11 @@ early because migration is slow and data is long-lived, not because anyone
 believes a cryptographically relevant machine is imminent. A deadline of this
 kind is what prudent engineering looks like, and it would be justified even if
 the hardware timeline were centuries.
+
+Deadlines can also move for reasons that are not about hardware. When NIST brought
+its dates forward on 30 December 2026, it cited progress toward a capable quantum
+computer and also recent cryptanalytic advances against the older algorithms. The
+[lesson on timing](/pqc/are-you-already-late/) lists the new dates.
 
 ## What the hardware would actually have to do
 

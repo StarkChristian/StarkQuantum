@@ -4,12 +4,14 @@ slug: are-you-already-late
 order: 4
 level: Intro
 published: 2026-11-08
-reviewed: 2026-12-12
+reviewed: 2026-12-31
 revisions:
   - date: 2026-11-08
     note: Published.
   - date: 2026-12-12
     note: "Added NIST's statement of 3 December 2026 that the deprecation timeline will be brought forward."
+  - date: 2026-12-31
+    note: "Replaced the 2030 and 2035 dates with the timeline NIST published on 30 December 2026: 2027 for elliptic curves smaller than 384 bits, 2028 and 2032 for RSA and larger curves."
 summary: >-
   Mosca's inequality turns the migration question into three numbers: how long
   data must stay secret, how long migration takes, and how long you have.
@@ -34,10 +36,10 @@ sources:
     note: The framing. The abstract was read; the paper also gives a probability estimate for the hardware, which this site does not repeat.
   - name: 'NIST IR 8547, "Transition to Post-Quantum Cryptography Standards" (October 2026)'
     url: https://doi.org/10.6028/NIST.IR.8547
-    note: Deprecation after 2030 and disallowance after 2035, and the earlier requirement for high-value federal systems stated in the report.
-  - name: 'NIST, "Statement on Implications of Recent Research on Cryptographic Security" (3 December 2026)'
-    url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
-    note: Read in full. Says a revised and more aggressive deprecation timeline will be released soon; gives no dates.
+    note: The earlier requirement for high-value federal systems stated in the report. Its general dates were superseded on 30 December 2026.
+  - name: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
+    url: https://csrc.nist.gov/projects/crypto-transitions/timelines
+    note: Read on 31 December 2026 for the dates, the exception for legacy use and the reasons NIST gives.
 further:
   - title: What a quantum computer breaks
     url: /pqc/what-a-quantum-computer-breaks/
@@ -87,21 +89,31 @@ and estimates of when it will exist depend on engineering that has not been show
 
 You do not need a date. You need a judgement about whether the machine could
 plausibly exist before x + y has passed. Regulators have already set deadlines
-that do not depend on that judgement. NIST IR 8547 says quantum-vulnerable
-signature and key-establishment algorithms will be deprecated after 2030 and
-disallowed under NIST standards after 2035. For federal high-value assets and
-other prioritised systems, the report points to earlier deadlines set by the US
-Office of Management and Budget, including quantum-resistant key establishment by
-31 December 2030. Where such rules apply, the compliance deadline binds before
-any machine does.
+that do not depend on that judgement. NIST published its current ones on 30
+December 2026:
 
-Those dates are about to move. On 3 December 2026 NIST said it will soon
-release a revised and more aggressive deprecation timeline, and told
-organisations to accelerate their transition. It gave no new dates. Some
-organisations have already moved their own: Cloudflare now aims to be fully
-post-quantum in 2027, and Anthropic and OpenAI said they would migrate their own
-systems in the first half of 2027. A plan that just meets 2030 should be checked
-against an earlier date.
+- **Now.** Elliptic curves smaller than 384 bits, including P-256 and Ed25519,
+  are deprecated. NIST recommends moving off them now.
+- **After 31 December 2027.** Those curves are disallowed, except for legacy use:
+  verifying signatures and recomputing keys for information already protected.
+- **After 31 December 2028.** RSA of 2048 bits or more, and elliptic curves such
+  as P-384, are deprecated.
+- **After 31 December 2032.** NIST plans to disallow quantum-vulnerable public-key
+  algorithms generally.
+
+These replace the dates in NIST IR 8547, which were 2030 for deprecation and 2035
+for disallowance. NIST points to progress toward a capable quantum
+computer and to recent cryptanalytic advances against traditional public-key
+algorithms. It also says it revises the dates as research advances, so check the
+page before you plan around it.
+
+For federal high-value assets and other prioritised systems, IR 8547 also points
+to deadlines set by the US Office of Management and Budget, including
+quantum-resistant key establishment by 31 December 2030. Some organisations have
+set earlier dates of their own: Cloudflare aims to be fully post-quantum in 2027,
+and Anthropic and OpenAI said they would migrate their own systems in the first
+half of 2027. Where such rules apply, the compliance deadline binds before any
+machine does.
 
 ## A worked example
 
@@ -117,5 +129,5 @@ The first is scoping the inventory to systems you built. That leaves out
 purchased software, appliances and anything with an embedded trust anchor, which
 is usually the hardest part and has the longest vendor lead times. The second is
 treating a dated deadline as provisional. Procurement cycles and hardware refresh
-schedules mean the decisions that decide whether you meet 2030 or 2035 are being
+schedules mean the decisions that decide whether you meet 2027 or 2032 are being
 made now.

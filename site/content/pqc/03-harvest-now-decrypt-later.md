@@ -4,12 +4,14 @@ slug: harvest-now-decrypt-later
 order: 3
 level: Intro
 published: 2026-11-08
-reviewed: 2026-12-12
+reviewed: 2026-12-31
 revisions:
   - date: 2026-11-08
     note: Published.
   - date: 2026-12-12
     note: "X25519MLKEM768 is now specified in RFC 10024 rather than an Internet-Draft; added Cloudflare's figure of 1 December 2026."
+  - date: 2026-12-31
+    note: "Replaced the 2030 and 2035 dates from NIST IR 8547 with the earlier dates NIST published on 30 December 2026."
 summary: >-
   Encrypted traffic can be recorded today and read later. That makes key exchange
   urgent before any capable machine exists, and puts signatures on a different clock.
@@ -36,9 +38,12 @@ check:
       already verified. The urgency comes from trust anchors, such as root
       certificates and firmware keys, that must stay valid for many years.
 sources:
+  - name: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
+    url: https://csrc.nist.gov/projects/crypto-transitions/timelines
+    note: Read on 31 December 2026 for the current dates, by algorithm and by use. The page says it supersedes the transition guidelines in SP 800-131A and IR 8547.
   - name: 'NIST IR 8547, "Transition to Post-Quantum Cryptography Standards" (October 2026)'
     url: https://doi.org/10.6028/NIST.IR.8547
-    note: Deprecation after 2030 and disallowance after 2035 for quantum-vulnerable signatures and key establishment. The report names harvest now, decrypt later as the reason key establishment may be required earlier.
+    note: Its dates were superseded on 30 December 2026. The report names harvest now, decrypt later as the reason key establishment may be required earlier.
   - name: 'Apple, "Prepare your network for quantum-secure encryption in TLS"'
     url: https://support.apple.com/122756
     note: States that TLS connections from iOS, iPadOS, macOS and visionOS 26 advertise hybrid key exchange, including X25519MLKEM768.
@@ -113,9 +118,13 @@ today. There is no harvest-now equivalent for authentication.
 Some signing keys are trusted for a very long time, though. A root certificate may
 be valid for twenty years or more. A key burned into boot ROM cannot be changed;
 the device has to be replaced. For those, replacements must be deployed and
-trusted before forgery becomes possible. NIST IR 8547 sets the same dates for
-quantum-vulnerable signatures as for key establishment: deprecated after 2030 and
-disallowed after 2035. Those are policy deadlines, not predictions about hardware.
+trusted before forgery becomes possible. NIST sets the same dates for making new
+signatures as for establishing new keys. Elliptic curves smaller than 384 bits,
+such as P-256 and Ed25519, are deprecated now and disallowed after 2027. RSA of
+2048 bits or more and P-384 are deprecated after 2028, and NIST plans to disallow
+them after 2032.
+Verifying an older signature stays allowed as legacy use. Those are policy
+deadlines, not predictions about hardware.
 
 Key establishment is urgent because the damage is already accumulating.
 Signatures are urgent where a trust anchor outlives the migration. The

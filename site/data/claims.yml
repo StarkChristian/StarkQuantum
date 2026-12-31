@@ -66,12 +66,13 @@ claims:
     status: checked
     note: Read in full on 12 December 2026. The group says it used AI models to help estimate the cost; the estimate is the group's, not an independent derivation by this site.
 
-  - claim: "NIST will soon release a revised and more aggressive deprecation timeline for quantum-vulnerable algorithms."
-    where: [/pqc/, /pqc/are-you-already-late/, /articles/what-was-broken-at-the-end-of-2026/]
-    source: 'NIST, "Statement on Implications of Recent Research on Cryptographic Security", 3 December 2026'
-    url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
-    status: standard
-    note: Read on 12 December 2026. No new dates had been published by then.
+  - claim: "On 30 December 2026 the US government listed algorithms to migrate first: DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and prime-field elliptic curves other than P-384 and P-521. It calls the first three the most vulnerable."
+    where: [/articles/what-was-broken-at-the-end-of-2026/]
+    source: 'US government, "USG Follow-Up Joint Statement on Post Quantum Cryptography", 30 December 2026'
+    url: https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography
+    status: checked
+    checked_on: 2026-12-31
+    note: Read on NIST's site. The statement describes no method and gives no size for any weakness.
 
   - claim: "A fit of the logical error rate with threshold 0.73% gives a prefactor of about 0.008, within a factor of about 1.4 of the points used."
     where: [/overhead/]
@@ -242,13 +243,21 @@ claims:
     status: standard
     note: Titles and authorship confirmed. Textbook results, cited and not re-derived. The statement about parallel machines was not re-read in Zalka's paper.
 
-  - claim: "NIST IR 8547, published in October 2026, says quantum-vulnerable signature and key-establishment algorithms will be deprecated after 2030 and disallowed under NIST standards after 2035."
-    where: [/pqc/, /pqc/harvest-now-decrypt-later/, /pqc/are-you-already-late/]
-    source: 'NIST IR 8547, "Transition to Post-Quantum Cryptography Standards", October 2026'
-    url: https://doi.org/10.6028/NIST.IR.8547
+  - claim: "On 30 December 2026 NIST deprecated elliptic curves smaller than 384 bits, including P-256 and Ed25519, and set them to be disallowed after 31 December 2027 except for legacy use. RSA of 2048 bits or more and curves such as P-384 are deprecated after 31 December 2028, and quantum-vulnerable public-key algorithms are planned to be generally disallowed after 31 December 2032."
+    where: [/pqc/, /pqc/harvest-now-decrypt-later/, /pqc/are-you-already-late/, /articles/what-was-broken-at-the-end-of-2026/]
+    source: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
+    url: https://csrc.nist.gov/projects/crypto-transitions/timelines
     status: checked
-    checked_on: 2026-11-08
-    note: The report was read, including the signature table and the key-establishment passage. The tables list RSA and ECDSA at 112 bits or more, EdDSA at 128 bits or more, and elliptic-curve DH and MQV at 112 bits or more.
+    checked_on: 2026-12-31
+    note: Read on NIST's overview and timeline pages, including the rows for RSA and elliptic-curve signatures and key establishment. The page says it supersedes SP 800-131A and IR 8547. This entry replaces one that gave the 2030 and 2035 dates of IR 8547.
+
+  - claim: "NIST's timeline says a key-establishment scheme that is disallowed on its own can still be one input to an approved hybrid technique, such as one with ML-KEM, if another input comes from an approved key-establishment scheme."
+    where: [/pqc/hybrid-key-exchange-and-where-to-start/]
+    source: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
+    url: https://csrc.nist.gov/projects/crypto-transitions/timelines
+    status: checked
+    checked_on: 2026-12-31
+    note: Read in the conditions on the RSA and elliptic-curve key-establishment rows.
 
   - claim: "The report says federal high-value assets and other prioritised systems are held to earlier deadlines under EO 14412 and OMB Memorandum M-26-15, including quantum-resistant key establishment by 31 December 2030."
     where: [/pqc/are-you-already-late/]

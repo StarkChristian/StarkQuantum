@@ -4,11 +4,13 @@ slug: what-was-broken-at-the-end-of-2026
 category: applications-and-limits
 difficulty: Intermediate
 published: 2026-12-12
-reviewed: 2026-12-12
+reviewed: 2026-12-31
 living: true
 revisions:
   - date: 2026-12-12
     note: Published.
+  - date: 2026-12-31
+    note: "Added the US government's follow-up statement and NIST's new dates, both of 30 December 2026. The statement names algorithms to replace first; the essay had said none was named."
 summary: >-
   A rumour about RSA-2048, a quantum algorithm for the lattices under the new
   standards, undisclosed weaknesses reported by two AI labs, and cheaper
@@ -21,15 +23,16 @@ footer:
   evidence: >-
     The lattice papers say their algorithm is not practical for ML-KEM or
     ML-DSA, and a review group puts its cost far above 2 to the power 1,000 quantum
-    operations. The government and lab statements name no algorithm and say the
-    post-quantum standards are not affected. No factored RSA-2048 key exists.
+    operations. The labs name no algorithm and say the post-quantum standards are
+    not affected. The US government lists what to replace first, without saying
+    how any of it is weakened. No factored RSA-2048 key exists.
   missing_piece: >-
     The undisclosed findings. Until their methods are published, nobody outside
-    the two labs and the US government can say which systems they touch or how
+    the two labs and the US government can check which systems they touch or how
     badly.
   so_what: >-
-    Nothing here argues for waiting, and NIST has said its deadlines will move
-    earlier. Migrate key exchange first, choose the strongest parameter set you
+    Nothing here argues for waiting, and NIST has moved its deadlines earlier,
+    to 2027 for elliptic curves such as P-256. Migrate key exchange first, choose the strongest parameter set you
     can afford, keep hybrids, and make the next change cheap.
 sources:
   - name: 'Anthropic, "Four papers on lattices: a Lean 4 formalization" (30 November 2026)'
@@ -47,6 +50,12 @@ sources:
   - name: 'NIST, "Statement on Implications of Recent Research on Cryptographic Security" (3 December 2026)'
     url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
     note: Read in full. Announces a revised deprecation timeline without giving dates.
+  - name: 'US government, "USG Follow-Up Joint Statement on Post Quantum Cryptography" (30 December 2026)'
+    url: https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography
+    note: Read on NIST's site. Lists the algorithms to migrate first; describes no method.
+  - name: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
+    url: https://csrc.nist.gov/projects/crypto-transitions/timelines
+    note: Read on 31 December 2026 for the current dates.
   - name: 'NCSC, "NCSC statement on recent post-quantum cryptography research" (1 December 2026)'
     url: https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research
     note: Read in full.
@@ -120,13 +129,19 @@ Neither company is publishing its methods.
 That leaves a reader with very little to work with. Some cryptography in use has
 a mathematical weakness, it is not in the post-quantum standards, and nobody
 outside the two companies and the government can check the claim. This site
-records the statement. It cannot assess it, and it will not guess which
-algorithms are meant.
+records the statement. It cannot assess it.
+
+On 30 December the US government added a list of what to replace first "in light
+of recent advancements" by the labs: DSA, deprecated Diffie–Hellman groups,
+pairing-based cryptography, and prime-field elliptic curves other than P-384 and
+P-521, which covers P-256 and Ed25519. It calls the first three the most
+vulnerable. It does not say what the weaknesses are or how large, and the list
+does not include RSA.
 
 What can be recorded is what institutions did next. NIST said on 3 December that
 it remains confident in its post-quantum standards, that organisations should
-aggressively accelerate their transition, and that it will soon publish a more
-aggressive deprecation timeline. Cloudflare moved its own target for a fully
+aggressively accelerate their transition, and that it would soon publish a more
+aggressive deprecation timeline. It did so on 30 December. Cloudflare moved its own target for a fully
 post-quantum network from 2029 to 2027. Anthropic and OpenAI said they would move
 their own systems in the first half of 2027. The UK's NCSC said its advice was
 unchanged.
@@ -167,6 +182,7 @@ systems built so that one scheme can be swapped out quickly. Keep libraries
 current: implementation flaws such as the timing leak in Bouncy Castle's ML-KEM
 code have a fix, and only the update applies it.
 
-Read deadlines as moving earlier. NIST has said so in writing, and organisations
-that set their own dates are already doing it. A plan built around 2035 should
-be checked against a date several years sooner.
+Check your plan against the new dates. NIST now disallows new use of elliptic
+curves smaller than 384 bits after 2027, deprecates RSA and the larger curves
+after 2028, and plans to disallow them after 2032. A plan built around 2035 is
+out of date. The [lesson on timing](/pqc/are-you-already-late/) has the full list.
