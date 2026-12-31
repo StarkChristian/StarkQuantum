@@ -103,6 +103,11 @@ def render_markdown_toc(text: str, where: str = "") -> tuple[str, list[dict]]:
     text, formulas = protect_math(text, where, fail)
     MD.reset()
     rendered = MD.convert(text)
+    # A wide table scrolls inside its own box on a phone. The box takes focus so
+    # that it also scrolls from the keyboard, and the table stays a real table.
+    rendered = rendered.replace(
+        "<table>", '<div class="table-scroll" role="group" aria-label="Table" tabindex="0"><table>'
+    ).replace("</table>", "</table></div>")
     toc = [{"id": t["id"], "name": t["name"]} for t in MD.toc_tokens]
     return restore_math(rendered, formulas), toc
 
