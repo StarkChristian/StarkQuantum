@@ -12,7 +12,7 @@
   </p>
 </div>
 
-<div class="wrap band">
+<div class="wrap band glossary-layout">
   <nav class="glossary-jump" aria-label="Glossary terms">
     {% for term in terms %}
     <a href="#{{ term.slug }}">{{ term.term }}</a>
@@ -26,6 +26,9 @@
       <h2 class="glossary-term" id="{{ term.slug }}">{{ term.term }}</h2>
       {% if term.aka %}<p class="aka">Also: {{ term.aka | join(', ') }}</p>{% endif %}
       <div class="glossary-def">{{ term.body_html | safe }}</div>
+      {% if term.used_in %}
+      <p class="used-in" data-pagefind-ignore>Used in {% for p in term.used_in %}<a href="{{ p.url }}">{{ p.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      {% endif %}
     </section>
     {% endfor %}
   </div>

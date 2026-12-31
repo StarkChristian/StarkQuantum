@@ -29,7 +29,7 @@
     {% for e in entries %}
     <li>
       <time datetime="{{ e.date }}">{{ e.date | longdate_iso }}</time>
-      <strong>{{ e.kind }}</strong> ·
+      <strong>{{ e.kind }}</strong>:
       <a href="{{ e.url }}">{{ e.title }}</a>.
       {{ e.note }}
     </li>

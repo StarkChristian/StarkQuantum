@@ -7,8 +7,8 @@
 <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
 <meta name="author" content="{{ site.author }}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f2e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191613" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f211f" media="(prefers-color-scheme: dark)">
 {% if not current.endswith(".html") %}
 <link rel="canonical" href="{{ site.base_url }}{{ current }}">
 <meta property="og:url" content="{{ site.base_url }}{{ current }}">
@@ -71,6 +71,8 @@
         <a href="/articles/"{% if current.startswith('/articles') %} aria-current="page"{% endif %}>Essays</a>
         <a href="/news/"{% if current.startswith('/news') %} aria-current="page"{% endif %}>Briefs</a>
         <a href="/reality/"{% if current.startswith('/reality') %} aria-current="page"{% endif %}>Reality Board</a>
+        <a href="/tools/"{% if current.startswith(('/tools', '/overhead', '/threshold', '/decoder', '/practice')) %} aria-current="page"{% endif %}>Tools</a>
+        <a href="/topics/"{% if current.startswith('/topics') %} aria-current="page"{% endif %}>Topics</a>
         <a href="/about/"{% if current.startswith('/about') %} aria-current="page"{% endif %}>About</a>
       </nav>
       <div class="tools">
@@ -98,36 +100,65 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p class="footer-line">
-      <strong>{{ site.name }}</strong> is written by {{ site.author }}. It is an
-      independent project with no vendor affiliation, no newsroom, and nothing
-      to sell.
-    </p>
-    <p class="footer-line muted">
-      Not a hardware vendor. Not affiliated with StarkWare, the German drone
-      company Stark, Quantum Systems, or Stark Quantum Solutions.
-    </p>
-    <p class="footer-line muted footer-weight"><!--PAGE_WEIGHT--> No cookies, no advertising. <a href="/colophon/">How this site is built</a>.</p>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="/articles/">Essays</a>
-      <a href="/news/">Briefs</a>
-      <a href="/reality/">Reality Board</a>
-      <a href="/glossary/">Glossary</a>
-      <a href="/sources/">Sources</a>
-      <a href="/methodology/">Methodology</a>
-      <a href="/corrections/">Corrections</a>
-      <a href="/overhead/">Overhead calculator</a>
-      <a href="/decoder/">Decoder deadline</a>
-      <a href="/claims/">Claims</a>
-      <a href="/impressum/">Impressum</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/disclaimer/">Disclaimer</a>
-      <a href="/feed.xml">RSS</a>
-      <a href="/feed.json">JSON Feed</a>
+    <div>
+      <p class="footer-line">
+        <strong>{{ site.name }}</strong> is written by {{ site.author }}. It is an
+        independent project with no vendor affiliation, no newsroom, and nothing
+        to sell.
+      </p>
+      <p class="footer-line muted">
+        Not a hardware vendor. Not affiliated with StarkWare, the German drone
+        company Stark, Quantum Systems, or Stark Quantum Solutions.
+      </p>
+      <p class="footer-line muted footer-weight"><!--PAGE_WEIGHT--> No cookies, no advertising. <a href="/colophon/">How this site is built</a>.</p>
       {# Cloudflare Email Obfuscation would replace this with a
          JavaScript-decoded placeholder. The address must stay readable
          without scripts, so it is excluded here and on the Impressum. #}
-      <!--email_off--><a href="mailto:{{ site.email }}">{{ site.email }}</a><!--/email_off-->
+      <p class="footer-line"><!--email_off--><a href="mailto:{{ site.email }}">{{ site.email }}</a><!--/email_off--></p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <div>
+        <h2>Read</h2>
+        <ul>
+          <li><a href="/learn/">Learn</a></li>
+          <li><a href="/pqc/">Post-quantum</a></li>
+          <li><a href="/articles/">Essays</a></li>
+          <li><a href="/news/">Briefs</a></li>
+          <li><a href="/topics/">Topics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Check</h2>
+        <ul>
+          <li><a href="/reality/">Reality Board</a></li>
+          <li><a href="/claims/">Claims</a></li>
+          <li><a href="/corrections/">Corrections</a></li>
+          <li><a href="/sources/">Sources</a></li>
+          <li><a href="/methodology/">Methodology</a></li>
+          <li><a href="/glossary/">Glossary</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Try</h2>
+        <ul>
+          <li><a href="/overhead/">Overhead calculator</a></li>
+          <li><a href="/threshold/">Threshold chart</a></li>
+          <li><a href="/decoder/">Decoder deadline</a></li>
+          <li><a href="/practice/">Practice questions</a></li>
+          <li><a href="/tools/">All tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/impressum/">Impressum</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/feed.json">JSON Feed</a></li>
+        </ul>
+      </div>
     </nav>
   </div>
 </footer>

@@ -1,0 +1,63 @@
+{# Pieces used by more than one page. #}
+
+{# The four possible answers on the board, as tiles filled up to the current one. #}
+{% macro answer(cell) %}{% set level = {"not-yet": 1, "early": 2, "partial": 3, "yes": 4}[cell.status] %}
+<span class="answer">
+  <span class="meter" aria-hidden="true">{% for n in range(1, 5) %}<i{% if n <= level %} class="on"{% endif %}></i>{% endfor %}</span>
+  <span class="status-tag">{{ cell.status_label }}</span>
+</span>{% endmacro %}
+
+{% macro sources(items) %}
+{% if items %}
+<section class="essay-sources">
+  <h2 id="sources">Sources</h2>
+  <ul>
+    {% for source in items %}
+    <li>
+      {% if source.get('url') %}<a href="{{ source.get('url') }}" rel="noopener">{{ source.name }}</a>
+      {% else %}{{ source.name }}{% endif %}
+      {% if source.get('note') %} — {{ source.get('note') }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endmacro %}
+
+{# Pages that share the most glossary terms with this one, worked out by the
+   build. The terms themselves are listed first. #}
+{% macro related(item) %}
+{% if item.terms or item.related %}
+<section class="related" aria-labelledby="related-h" data-pagefind-ignore>
+  <h2 id="related-h">Connected to this page</h2>
+  {% if item.terms %}
+  <p class="term-list">{% for t in item.terms %}<a href="/glossary/#{{ t.slug }}">{{ t.term }}</a>{% endfor %}</p>
+  {% endif %}
+  {% if item.related %}
+  <ul>
+    {% for r in item.related %}
+    <li><a href="{{ r.url }}">{{ r.title }}</a><span class="kind">{{ r.kind_label }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro history(revisions, cite) %}
+{% if revisions %}
+<details class="cite" data-pagefind-ignore>
+  <summary>Revision history</summary>
+  <ol class="revisions">
+    {% for r in revisions %}
+    <li><time datetime="{{ r.date }}">{{ r.date }}</time> {{ r.note }}</li>
+    {% endfor %}
+  </ol>
+</details>
+{% endif %}
+<details class="cite" data-pagefind-ignore>
+  <summary>Cite this</summary>
+  <pre><code>{{ cite }}</code></pre>
+  <p class="muted">A living page changes. Cite the reviewed date, and the page keeps its earlier wording in the repository history.</p>
+</details>
+{% endmacro %}

@@ -15,14 +15,13 @@ import math
 # Distance-3 rotated surface code
 # ---------------------------------------------------------------------------
 
-def _layout():
+def _layout(d: int = 3):
     """Data qubits, and the X and Z checks of the rotated distance-3 patch.
 
     Bulk faces alternate X and Z by (row + column) parity. The weight-two
     boundary checks are X on the top and bottom edges and Z on the left and
     right edges, which is the usual convention.
     """
-    d = 3
     data = [(r, c) for r in range(d) for c in range(d)]
     checks = []
     for r in range(-1, d):
@@ -38,7 +37,7 @@ def _layout():
     # The layout is only worth drawing if it is a valid code.
     xs = [set(k["qubits"]) for k in checks if k["kind"] == "X"]
     zs = [set(k["qubits"]) for k in checks if k["kind"] == "Z"]
-    assert len(xs) == 4 and len(zs) == 4, "distance 3 needs four X and four Z checks"
+    assert len(xs) == len(zs) == (d * d - 1) // 2, "a patch needs as many X as Z checks"
     assert all(len(a & b) % 2 == 0 for a in xs for b in zs), "X and Z checks must commute"
     return data, checks
 
@@ -105,10 +104,52 @@ def surface_code_figure() -> str:
         '</svg>'
         '<figcaption>A distance-3 patch: nine data qubits (circles) and eight '
         'checks. X checks and Z checks are labelled. The central qubit has an '
-        'X error, which flips the two Z checks beside it, shown shaded. Those '
+        'X error, which flips the two Z checks beside it, shown in red. Those '
         'two flipped checks are the syndrome; the decoder works backwards from '
         'them to the qubit.</figcaption></figure>'
     )
+
+
+def hero_patch(d: int = 5) -> str:
+    """The home page's patch as qec.js draws it, so the page looks the same
+    before the script runs and without it. Same geometry as qec.js."""
+    step, margin = 58, 44
+    size = step * (d - 1) + margin * 2
+    data, checks = _layout(d)
+    error = (d // 2, d // 2)
+
+    def pos(r, c):
+        return margin + step * c, margin + step * r
+
+    faces, labels, dots = [], [], []
+    for k in checks:
+        lit = k["kind"] == "Z" and error in k["qubits"]
+        pts = [pos(r, c) for r, c in k["qubits"]]
+        cx = sum(x for x, _ in pts) / len(pts)
+        cy = sum(y for _, y in pts) / len(pts)
+        if len(pts) == 4:
+            a, b, c, e = pts
+            path = f"M{a[0]} {a[1]} L{b[0]} {b[1]} L{e[0]} {e[1]} L{c[0]} {c[1]} Z"
+        else:
+            a, b = pts
+            nx, ny = ((0, -1) if k["r"] == -1 else (0, 1) if k["r"] == d - 1
+                      else (-1, 0) if k["c"] == -1 else (1, 0))
+            lift = step / 2 * 1.33
+            path = (f"M{a[0]} {a[1]} L{b[0]} {b[1]} "
+                    f"C{b[0] + nx * lift:.1f} {b[1] + ny * lift:.1f} "
+                    f"{a[0] + nx * lift:.1f} {a[1] + ny * lift:.1f} {a[0]} {a[1]} Z")
+            cx, cy = cx + nx * step / 4, cy + ny * step / 4
+        cls = f"sc-{k['kind'].lower()}" + (" sc-lit" if lit else "")
+        faces.append(f'<path class="{cls}" d="{path}"/>')
+        labels.append(f'<text class="sc-label" x="{cx:g}" y="{cy + 5:g}" text-anchor="middle">{k["kind"]}</text>')
+    for r, c in data:
+        x, y = pos(r, c)
+        if (r, c) == error:
+            dots.append(f'<circle class="pg-ring pg-fix" cx="{x}" cy="{y}" r="15"/>')
+        dots.append(f'<circle class="sc-data{" sc-err" if (r, c) == error else ""}" cx="{x}" cy="{y}" r="9"/>')
+    return (f'<svg class="pg-svg" viewBox="0 0 {size} {size}" role="img" '
+            f'aria-label="Surface code patch of distance {d}. One qubit has flipped, and the two checks beside it are lit." '
+            'xmlns="http://www.w3.org/2000/svg">' + "".join(faces + labels + dots) + "</svg>")
 
 
 def playground_placeholder() -> str:

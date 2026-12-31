@@ -332,6 +332,107 @@ def load_claims() -> dict:
     return data
 
 
+# Listed on /tools/, and the first three on the home page.
+TOOLS = [
+    {"url": "/overhead/", "title": "Overhead calculator",
+     "topic": "error-correction",
+     "summary": "How many physical qubits one surface-code logical qubit needs, for a given physical error rate and target."},
+    {"url": "/threshold/", "title": "The threshold, measured",
+     "topic": "error-correction",
+     "summary": "Simulated surface codes of distance 3 to 9, and the error rate at which a bigger code stops helping."},
+    {"url": "/decoder/", "title": "The decoder's deadline",
+     "topic": "error-correction",
+     "summary": "Set the clock and the decoder, and see whether the queue of unread checks grows."},
+    {"url": "/learn/error-correction-in-one-page/#qec-playground", "title": "Surface-code playground",
+     "topic": "error-correction",
+     "summary": "Flip qubits, see which checks fire, and run 2,000 random trials at a rate you choose."},
+    {"url": "/learn/what-a-qubit-is/#bloch", "title": "Bloch sphere",
+     "topic": "foundations",
+     "summary": "Turn the state of one qubit and watch the measurement probabilities change."},
+    {"url": "/learn/entanglement/#bell", "title": "Bell pair",
+     "topic": "foundations",
+     "summary": "Measure 2,000 entangled pairs at angles you choose, or run the four-setting test."},
+    {"url": "/practice/", "title": "Practice questions",
+     "topic": "foundations",
+     "summary": "The check questions from every lesson, one at a time."},
+]
+
+TOPICS = [
+    ("foundations", "Qubits and foundations"),
+    ("error-correction", "Error correction"),
+    ("reading-claims", "Reading hardware claims"),
+    ("applications", "Applications and their limits"),
+    ("cryptography", "Cryptography"),
+    ("other", "Everything else"),
+]
+
+# The subject of each page. Post-quantum lessons are always cryptography. A new
+# page that is missing here appears under "Everything else" until it is added.
+TOPIC_OF = {
+    "what-a-qubit-is": "foundations",
+    "why-qubits-go-wrong": "foundations",
+    "gates-circuits-and-the-expensive-gate": "foundations",
+    "entanglement": "foundations",
+    "error-correction-in-one-page": "error-correction",
+    "reading-a-hardware-spec-sheet": "reading-claims",
+    "what-quantum-computers-are-for": "applications",
+    "physical-qubit-is-not-a-computer": "reading-claims",
+    "what-a-logical-qubit-actually-is": "error-correction",
+    "how-to-read-a-quantum-claim": "reading-claims",
+    "the-decoder-has-to-keep-up": "error-correction",
+    "when-a-release-is-actually-news": "reading-claims",
+    "why-advantage-demos-keep-disappearing": "applications",
+    "a-deadline-in-cryptography-is-not-a-deadline-in-hardware": "cryptography",
+    "what-was-broken-at-the-end-of-2026": "cryptography",
+    "anthropic-quantum-algorithm-module-lattices": "cryptography",
+    "shor-on-cat-qubits-rsa-2048": "cryptography",
+    "undisclosed-weaknesses-in-deployed-cryptography": "cryptography",
+    "matrix-product-states-simulate-qec-circuits": "error-correction",
+}
+
+
+def connect_pages(essays, briefs, lessons, terms) -> None:
+    """Link pages to each other through the glossary terms they share.
+
+    Runs after the first mention of each term has been linked, and reads those
+    links. A term used on few pages counts for more than one used on most.
+    """
+    import math
+    items = lessons + essays + briefs
+    by_slug = {t["slug"]: t for t in terms}
+    for t in terms:
+        t["used_in"] = []
+    for item in items:
+        item["kind_label"] = item["kind"].capitalize()
+        slugs = re.findall(r'class="term" href="/glossary/#([^"]+)"', item["body_html"])
+        item["terms"] = sorted((by_slug[s] for s in set(slugs)), key=lambda t: t["term"].lower())
+        for t in item["terms"]:
+            t["used_in"].append(item)
+    for item in items:
+        scores = {}
+        for t in item["terms"]:
+            for other in t["used_in"]:
+                if other is not item:
+                    scores.setdefault(other["url"], [0.0, other])[0] += math.log(len(items) / len(t["used_in"]))
+        ranked = sorted(scores.values(), key=lambda s: (-s[0], s[1]["title"]))
+        item["related"] = [other for score, other in ranked[:3] if score > 0]
+
+
+def group_topics(essays, briefs, lessons) -> list[dict]:
+    groups = {key: [] for key, _ in TOPICS}
+    for item in lessons + essays + briefs:
+        key = ("cryptography" if item.get("track") == "pqc"
+               else TOPIC_OF.get(item["slug"], "other"))
+        groups[key].append({
+            "url": item["url"], "title": item["title"], "kind_label": item["kind_label"],
+            "level": item.get("level") or item.get("difficulty") or "",
+            "summary": item.get("summary") or item.get("source_name", "")})
+    for tool in TOOLS:
+        groups[tool["topic"]].append({**tool, "kind_label": "Tool", "level": ""})
+    return [{"slug": key, "title": title, "items": groups[key]}
+            for key, title in TOPICS if groups[key]]
+
+
 def load_threshold() -> dict:
     path = ROOT / "data" / "threshold.json"
     try:
@@ -847,13 +948,21 @@ def main() -> int:
     for item in essays + briefs + lessons:
         item["body_html"] = link_terms(item["body_html"])
 
+    connect_pages(essays, briefs, lessons, terms)
+    topics = group_topics(essays, briefs, lessons)
+
     write_og_images(essays, briefs, lessons)
 
     corrections = collect_corrections(essays, briefs, lessons, cells)
     updates = [u for u in corrections if not u["editorial"]][:3]
-    write(env, "/", "home.html", essays=essays[:6], briefs=briefs[:5],
-          cells=cells, start_here=start_here, lessons=learn_lessons,
-          updates=updates)
+    latest = sorted(essays + briefs, key=lambda i: i["published"], reverse=True)[:7]
+    write(env, "/", "home.html", latest=latest, cells=cells, start_here=start_here,
+          lessons=learn_lessons, pqc_lessons=pqc_lessons, pqc_page=pqc_page,
+          updates=updates, tools=TOOLS, hero_patch=figures.hero_patch())
+    write(env, "/tools/", "tools.html", tools=TOOLS)
+    write(env, "/topics/", "topics.html", topics=topics)
+    write(env, "/practice/", "practice.html", lessons=lessons,
+          total=sum(len(l["check"]) for l in lessons))
     write(env, "/about/", "page.html", page=about)
     write(env, "/privacy/", "page.html", page=privacy)
     write(env, "/impressum/", "page.html", page=impressum)
@@ -890,7 +999,7 @@ def main() -> int:
     write(env, "/pqc/", "pqc_index.html", page=pqc_page, lessons=pqc_lessons)
     for track_lessons in (learn_lessons, pqc_lessons):
         for i, lesson in enumerate(track_lessons):
-            write(env, lesson["url"], "lesson.html", lesson=lesson,
+            write(env, lesson["url"], "lesson.html", lesson=lesson, track=track_lessons,
                   og_image=lesson["og_image"], ld=article_ld(SITE, lesson),
                   cite=bibtex(SITE, lesson),
                   previous=track_lessons[i - 1] if i > 0 else None,
@@ -919,7 +1028,7 @@ def main() -> int:
     (OUTPUT / "manifest.webmanifest").write_text(json.dumps({
         "name": SITE["name"], "short_name": "Stark Quantum",
         "description": SITE["description"], "start_url": "/", "display": "browser",
-        "background_color": "#f6f2e8", "theme_color": "#8c3a22",
+        "background_color": "#ffffff", "theme_color": "#0c3b36",
         "icons": [{"src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png"}]},
         indent=1) + "\n", encoding="utf-8")
@@ -996,6 +1105,9 @@ def main() -> int:
         ("/colophon/", dt.date(2026, 10, 22)),
         ("/learn/", newest([l["reviewed"] or l["published"] for l in learn_lessons])),
         ("/pqc/", newest([l["reviewed"] or l["published"] for l in pqc_lessons] + [pqc_page["updated"]])),
+        ("/tools/", dt.date(2026, 12, 31)),
+        ("/practice/", newest([l["reviewed"] or l["published"] for l in lessons])),
+        ("/topics/", newest(essay_dates + brief_dates + [l["reviewed"] or l["published"] for l in lessons])),
         ("/privacy/", privacy["updated"]),
         ("/impressum/", impressum["updated"]),
         ("/disclaimer/", disclaimer["updated"]),

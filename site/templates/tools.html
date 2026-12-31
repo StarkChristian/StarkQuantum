@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Tools — {{ site.name }}{% endblock %}
+{% block description %}Calculators, simulations and small interactive models that run in your browser.{% endblock %}
+
+{% block content %}
+<div class="wrap prose">
+  <h1>Tools</h1>
+  <p class="standfirst">
+    Calculators, simulations and small interactive models. Each runs in your
+    browser, stores nothing, and states what it leaves out.
+  </p>
+</div>
+<div class="wrap band">
+  <ul class="tool-index three">
+    {% for t in tools %}
+    <li><a class="entry-title" href="{{ t.url }}">{{ t.title }}</a><p>{{ t.summary }}</p></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

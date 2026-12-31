@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Practice — {{ site.name }}{% endblock %}
+{% block description %}The check questions from all {{ lessons | length }} lessons, one at a time. Nothing is scored or stored.{% endblock %}
+
+{% block content %}
+<div class="wrap prose">
+  <h1>Practice</h1>
+  <p class="standfirst">
+    The {{ total }} questions from the lessons, one at a time. A question you
+    mark &ldquo;Ask me again&rdquo; comes back before the end. Nothing is scored
+    and nothing is stored.
+  </p>
+  <div id="practice" class="wide" hidden></div>
+  <div class="practice-list wide" id="practice-list">
+    {% for lesson in lessons %}
+    <section class="check" data-track="{{ lesson.track_title }}" data-url="{{ lesson.url }}" data-title="{{ lesson.title }}">
+      <h2><a href="{{ lesson.url }}">{{ lesson.title }}</a></h2>
+      <ol>
+        {% for item in lesson.check %}
+        <li>
+          <div class="q">{{ item.q_html | safe }}</div>
+          <details><summary>Answer</summary><div class="a">{{ item.a_html | safe }}</div></details>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+<script src="{{ asset('practice.js') }}" defer></script>
+{% endblock %}

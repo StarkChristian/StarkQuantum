@@ -3,6 +3,7 @@
 {% block description %}Four questions that decide whether quantum computing has arrived, and the honest answer to each.{% endblock %}
 
 {% block content %}
+{% from "_parts.html" import answer %}
 <div class="wrap prose">
   <h1>Reality Board</h1>
   <p class="standfirst">
@@ -27,12 +28,14 @@
     {% for cell in cells %}
     <li class="board-cell status-{{ cell.status }}" id="{{ cell.anchor }}">
       <div class="board-cell-head">
-        <span class="status-tag">{{ cell.status_label }}</span>
+        {{ answer(cell) }}
         {% if cell.reviewed %}
         <span class="board-reviewed">Reviewed {{ cell.reviewed | longdate }}</span>
         {% endif %}
       </div>
       <h2>{{ cell.question }}</h2>
+      <div class="board-cols">
+      <div>
       <div class="board-body">{{ cell.body_html | safe }}</div>
       {% if cell.changes %}
       <div class="board-change">
@@ -42,6 +45,8 @@
         </ul>
       </div>
       {% endif %}
+      </div>
+      <div>
       {% if cell.would_change_it %}
       <div class="board-change">
         <h3>What would change this answer <span class="pill">Editorial criterion</span></h3>
@@ -50,6 +55,8 @@
         </ul>
       </div>
       {% endif %}
+      </div>
+      </div>
     </li>
     {% endfor %}
   </ol>

@@ -7,9 +7,24 @@
 {% endblock %}
 
 {% block content %}
+{% from "_parts.html" import related %}
 <article class="wrap prose" data-pagefind-body data-pagefind-meta="type:Brief" data-pagefind-filter="type:Brief">
-  <p class="crumbs"><a href="/news/">Briefs</a></p>
-
+  <header class="page-head">
+    <p class="crumbs"><a href="/news/">Briefs</a></p>
+    <h1>{{ brief.title }}</h1>
+  </header>
+  <div class="layout">
+  <aside class="rail" aria-label="About this brief" data-pagefind-ignore>
+    <div class="rail-inner">
+    <dl class="facts">
+      <dt>By</dt><dd>{{ site.author }}</dd>
+      <dt>Published</dt><dd><time datetime="{{ brief.published }}">{{ brief.published | longdate }}</time></dd>
+      {% if brief.entity %}<dt>Who</dt><dd>{{ brief.entity }}</dd>{% endif %}
+      {% if brief.source_type %}<dt>Source</dt><dd>{{ brief.source_type }}</dd>{% endif %}
+    </dl>
+    </div>
+  </aside>
+  <div class="body">
   {% if brief.corrections %}
   <div class="corrections" role="note">
     <h2>Corrections</h2>
@@ -25,13 +40,6 @@
     assert a live result, and nothing in it should be cited.
   </p>
   {% endif %}
-
-  <h1>{{ brief.title }}</h1>
-  <p class="dateline">
-    By {{ site.author }} · <time datetime="{{ brief.published }}">{{ brief.published | longdate }}</time>
-    {% if brief.entity %} · {{ brief.entity }}{% endif %}
-    {% if brief.source_type %} · {{ brief.source_type }}{% endif %}
-  </p>
 
   {{ brief.body_html | safe }}
 
@@ -61,10 +69,14 @@
     </p>
   </section>
 
+  {{ related(brief) }}
+
   <p class="frozen-note">
     Briefs are frozen after publication. If something here is wrong, the
     correction appears as a dated note at the top of this page rather than as a
     silent edit.
   </p>
+  </div>
+  </div>
 </article>
 {% endblock %}

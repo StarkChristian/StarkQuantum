@@ -181,7 +181,11 @@
     return node;
   }
 
-  var state = { d: 3, errors: {} };
+  // The home page shows a smaller version: the board, two buttons and the
+  // verdict. data-compact holds its code distance, and one error to start from.
+  var compact = parseInt(root.getAttribute("data-compact"), 10) || 0;
+  var state = { d: compact || 3, errors: {} };
+  if (compact) { state.errors[(compact * compact - 1) / 2] = true; }
   var nodes = {};
 
   function pos(d, r, c) { return [MARGIN + STEP * c, MARGIN + STEP * r]; }
@@ -231,10 +235,15 @@
       '<label class="pg-field">Error chance per qubit <output id="pg-rate-out">8%</output>' +
       '<input id="pg-rate" type="range" min="1" max="30" value="8"></label>' +
       '<button type="button" class="tool" id="pg-trials">Run 2,000 trials</button>';
-    root.appendChild(controls);
+    if (!compact) { root.appendChild(controls); }
 
     svgHost = document.createElement("div");
     root.appendChild(svgHost);
+    if (compact) {
+      controls.innerHTML = '<button type="button" class="tool" id="pg-random">Add random errors</button>' +
+        '<button type="button" class="tool" id="pg-clear">Clear</button>';
+      root.appendChild(controls);
+    }
     summary = document.createElement("div");
     summary.className = "calc-result";
     summary.setAttribute("aria-live", "polite");
@@ -242,24 +251,30 @@
     liveRegion = document.createElement("p");
     liveRegion.className = "pg-note muted";
     liveRegion.textContent = "This toy has only bit-flip errors and perfect measurements, so its threshold is far higher than the one on the threshold page.";
-    root.appendChild(liveRegion);
+    if (!compact) { root.appendChild(liveRegion); }
 
-    document.getElementById("pg-d").value = String(state.d);
-    document.getElementById("pg-d").addEventListener("change", function (e) {
-      state.d = parseInt(e.target.value, 10); state.errors = {}; build();
-    });
+    if (!compact) {
+      document.getElementById("pg-d").value = String(state.d);
+      document.getElementById("pg-d").addEventListener("change", function (e) {
+        state.d = parseInt(e.target.value, 10); state.errors = {}; build();
+      });
+    }
     document.getElementById("pg-clear").addEventListener("click", function () { state.errors = {}; draw(); });
     var rate = document.getElementById("pg-rate");
-    rate.addEventListener("input", function () {
-      document.getElementById("pg-rate-out").textContent = rate.value + "%";
-    });
+    if (rate) {
+      rate.addEventListener("input", function () {
+        document.getElementById("pg-rate-out").textContent = rate.value + "%";
+      });
+    }
     document.getElementById("pg-random").addEventListener("click", function () {
-      var p = parseInt(rate.value, 10) / 100;
+      var p = rate ? parseInt(rate.value, 10) / 100 : 0.1;
       state.errors = {};
       for (var q = 0; q < state.d * state.d; q++) { if (Math.random() < p) { state.errors[q] = true; } }
       draw();
     });
-    document.getElementById("pg-trials").addEventListener("click", function () { runTrials(parseInt(rate.value, 10) / 100); });
+    if (rate) {
+      document.getElementById("pg-trials").addEventListener("click", function () { runTrials(parseInt(rate.value, 10) / 100); });
+    }
 
     var svg = el("svg", { viewBox: "0 0 " + size + " " + size, "class": "pg-svg", role: "group",
       "aria-label": "Surface code patch of distance " + state.d + ". Activate a data qubit to flip it." });

@@ -29,14 +29,23 @@
   </p>
 
   <h2>{{ claims | length }} claims</h2>
-  <ol class="claims-list">
+  <div class="filters" data-filter-for="claims" hidden>
+    <div class="filter-group" role="group" aria-label="Show claims by status">
+      <button type="button" class="chip" data-key="status" data-value="" aria-pressed="true">All</button>
+      {% for key, label in [("checked", "Checked"), ("vendor", "Vendor-reported"), ("derived", "Derived here"), ("standard", "Standard result")] %}
+      <button type="button" class="chip" data-key="status" data-value="{{ key }}" aria-pressed="false">{{ label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="filter-count" id="claims-count" role="status"></p>
+  <ol class="claims-list" id="claims" data-noun="claim">
     {% for c in claims %}
-    <li id="claim-{{ loop.index }}" class="claim claim-{{ c.status }}">
+    <li id="claim-{{ loop.index }}" class="claim claim-{{ c.status }}" data-status="{{ c.status }}">
       <p class="claim-text">{{ c.claim }}</p>
       <p class="claim-meta">
         <span class="claim-status">{{ {"checked": "Checked", "vendor": "Vendor-reported", "derived": "Derived here", "standard": "Standard result"}[c.status] }}</span>
-        {% if c.get('checked_on') %}· Read {{ c.checked_on | longdate_iso }}{% endif %}
-        · Used on
+        {% if c.get('checked_on') %}, read {{ c.checked_on | longdate_iso }}{% endif %}
+        Used on
         {% for w in c.where %}<a href="{{ w }}">{{ w }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
       </p>
       <p class="claim-source">
@@ -47,4 +56,5 @@
     {% endfor %}
   </ol>
 </article>
+<script src="{{ asset('filter.js') }}" defer></script>
 {% endblock %}

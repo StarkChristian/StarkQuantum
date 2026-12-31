@@ -12,34 +12,43 @@
 {% endblock %}
 
 {% block content %}
+{% from "_parts.html" import sources, related, history %}
 <div class="progress" aria-hidden="true"></div>
 <article class="wrap prose" data-pagefind-body data-pagefind-meta="type:Essay" data-pagefind-filter="type:Essay">
-  <p class="crumbs"><a href="/articles/">Essays</a> / {{ essay.category_label }}</p>
-  <h1>{{ essay.title }}</h1>
-  <p class="standfirst">{{ essay.summary }}</p>
-  <p class="dateline">
-    By {{ site.author }} · Published {{ essay.published | longdate }}
-    {% if essay.reviewed %} · Reviewed {{ essay.reviewed | longdate }}{% endif %}
-    · {{ essay.difficulty }}
-    · {{ essay.minutes }} min read
-    {% if essay.living %} · Living essay{% endif %}
-  </p>
-
-  {% if essay.toc | length >= 3 %}
-  <nav class="toc" aria-label="In this essay" data-pagefind-ignore>
-    <p class="toc-title">In this essay</p>
-    <ol>
-      {% for entry in essay.toc %}
-      <li><a href="#{{ entry.id }}">{{ entry.name }}</a></li>
-      {% endfor %}
-    </ol>
-  </nav>
-  {% endif %}
-
+  <header class="page-head">
+    <p class="crumbs"><a href="/articles/">Essays</a> / <a href="/articles/#{{ essay.category }}">{{ essay.category_label }}</a></p>
+    <h1>{{ essay.title }}</h1>
+    <p class="standfirst">{{ essay.summary }}</p>
+  </header>
+  <div class="layout">
+  <aside class="rail" aria-label="About this essay" data-pagefind-ignore>
+    <div class="rail-inner">
+    <dl class="facts">
+      <dt>By</dt><dd>{{ site.author }}</dd>
+      <dt>Published</dt><dd>{{ essay.published | longdate }}</dd>
+      {% if essay.reviewed %}<dt>Reviewed</dt><dd>{{ essay.reviewed | longdate }}</dd>{% endif %}
+      <dt>Level</dt><dd>{{ essay.difficulty }}</dd>
+      <dt>Length</dt><dd>{{ essay.minutes }} min read</dd>
+      {% if essay.living %}<dt>Status</dt><dd>Living essay</dd>{% endif %}
+    </dl>
+    <nav class="toc" aria-label="In this essay">
+      <p class="toc-title">In this essay</p>
+      <ol>
+        {% if essay.toc | length >= 3 %}
+        {% for entry in essay.toc %}
+        <li><a href="#{{ entry.id }}">{{ entry.name }}</a></li>
+        {% endfor %}
+        {% endif %}
+        <li><a href="#short-version">The short version</a></li>
+      </ol>
+    </nav>
+    </div>
+  </aside>
+  <div class="body">
   {{ essay.body_html | safe }}
 
   <aside class="footer-box" aria-label="Claim, evidence, missing piece, so what">
-    <h2>The short version</h2>
+    <h2 id="short-version">The short version</h2>
     <dl>
       <dt>Claim</dt>
       <dd>{{ essay.footer.claim }}</dd>
@@ -52,20 +61,7 @@
     </dl>
   </aside>
 
-  {% if essay.sources %}
-  <section class="essay-sources">
-    <h2>Sources</h2>
-    <ul>
-      {% for source in essay.sources %}
-      <li>
-        {% if source.get('url') %}<a href="{{ source.get('url') }}" rel="noopener">{{ source.name }}</a>
-        {% else %}{{ source.name }}{% endif %}
-        {% if source.get('note') %} — {{ source.get('note') }}{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
+  {{ sources(essay.sources) }}
 
   {% if essay.living and essay.category == 'foundations' %}
   <p class="living-note">
@@ -74,24 +70,8 @@
   </p>
   {% endif %}
 
-
-
-  {% if essay.revisions %}
-  <details class="cite" data-pagefind-ignore>
-    <summary>Revision history</summary>
-    <ol class="revisions">
-      {% for r in essay.revisions %}
-      <li><time datetime="{{ r.date }}">{{ r.date }}</time> {{ r.note }}</li>
-      {% endfor %}
-    </ol>
-  </details>
-  {% endif %}
-
-  <details class="cite" data-pagefind-ignore>
-    <summary>Cite this</summary>
-    <pre><code>{{ cite }}</code></pre>
-    <p class="muted">A living page changes. Cite the reviewed date, and the page keeps its earlier wording in the repository history.</p>
-  </details>
+  {{ related(essay) }}
+  {{ history(essay.revisions, cite) }}
 
   {% if newer or older %}
   <nav class="pager" aria-label="More essays" data-pagefind-ignore>
@@ -109,5 +89,7 @@
     {% endif %}
   </nav>
   {% endif %}
+  </div>
+  </div>
 </article>
 {% endblock %}

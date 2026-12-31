@@ -142,9 +142,9 @@ def reading_minutes(words: int, per_minute: int = 230) -> int:
 # ---------------------------------------------------------------------------
 
 OG_SIZE = (1200, 630)
-_PAPER, _INK, _MUTED = "#f6f2e8", "#1f1c17", "#8a8173"
-_RULE, _ACCENT = "#ddd5c6", "#8c3a22"
-_SERIF = ROOT / "og" / "SourceSerif4-Variable.ttf"
+_PAPER, _INK, _MUTED = "#0c3b36", "#f2f8f6", "#b9d6cf"
+_RULE, _ACCENT = "#2c6259", "#f0b429"
+_TILES = ("#58b3a1", "#f0b429")
 _SANS = ROOT / "og" / "Inter-Variable.ttf"
 
 
@@ -168,24 +168,19 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, font, width: int) -> list[str]:
     return lines
 
 
-def _tracked(draw, xy, text, font, fill, spacing: float) -> None:
-    x, y = xy
-    for ch in text:
-        draw.text((x, y), ch, font=font, fill=fill)
-        x += draw.textlength(ch, font=font) + spacing
-
-
 def write_og_image(path: Path, title: str, eyebrow: str) -> None:
     img = Image.new("RGB", OG_SIZE, _PAPER)
     draw = ImageDraw.Draw(img)
     left, width = 84, OG_SIZE[0] - 168
 
-    draw.rectangle([0, 0, OG_SIZE[0], 10], fill=_ACCENT)
-    _tracked(draw, (left, 78), eyebrow.upper(), _font(_SANS, 22, 600), _ACCENT, 3.2)
+    # A row of the two kinds of check along the top edge.
+    for i in range(30):
+        draw.rectangle([i * 40, 0, i * 40 + 39, 27], fill=_TILES[i % 2])
+    draw.text((left, 78), eyebrow, font=_font(_SANS, 28, 600), fill=_ACCENT)
 
     # Largest size at which the title fits in four lines.
     for size in range(76, 38, -2):
-        font = _font(_SERIF, size, 480)
+        font = _font(_SANS, size, 700)
         lines = _wrap(draw, title, font, width)
         if len(lines) <= 4 and (len(lines) * size * 1.2) <= 340:
             break
@@ -198,7 +193,7 @@ def write_og_image(path: Path, title: str, eyebrow: str) -> None:
         y += int(size * 1.2)
 
     draw.line([left, 530, left + width, 530], fill=_RULE, width=2)
-    draw.text((left, 556), "Stark Quantum", font=_font(_SERIF, 34, 620), fill=_INK)
+    draw.text((left, 556), "Stark Quantum", font=_font(_SANS, 32, 700), fill=_INK)
     tag = "Quantum, without the press release."
     tag_font = _font(_SANS, 22, 450)
     draw.text((left + width - draw.textlength(tag, font=tag_font), 566), tag,

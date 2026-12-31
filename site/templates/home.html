@@ -2,10 +2,10 @@
 {% block title %}{{ site.name }} — independent notes on quantum hardware and error correction{% endblock %}
 
 {% block content %}
+{% from "_parts.html" import answer %}
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-inner">
-      {% from "_mark.html" import mark %}{{ mark("hero-mark") }}
+  <div class="wrap hero-inner">
+    <div>
       <p class="hero-tagline">{{ site.tagline }}</p>
       <h1>Independent analysis of quantum computing.</h1>
       <p class="hero-body">
@@ -17,12 +17,20 @@
         <li><a class="hero-path" href="/learn/">Start learning</a></li>
       </ul>
     </div>
+    <div class="hero-patch">
+      <p class="patch-intro">This is a working error-correcting code. Click a white
+        qubit to flip it, and see which checks notice.
+        <a href="/learn/error-correction-in-one-page/">How it works</a></p>
+      <div id="qec-playground" data-compact="5">{{ hero_patch | safe }}
+        <div class="calc-result"><strong>1 error, 2 checks flagged, 1 decoder flip.</strong></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="wrap band">
+<section class="wrap band" aria-labelledby="board-h">
   <div class="band-head">
-    <h2>Reality Board</h2>
+    <h2 id="board-h">Reality Board</h2>
     <a class="more" href="/reality/">Open the Reality Board</a>
   </div>
   <p class="band-note">
@@ -36,111 +44,120 @@
   <ul class="board-mini">
     {% for cell in cells %}
     <li class="status-{{ cell.status }}">
-      <span class="status-tag">{{ cell.status_label }}</span>
-      <span class="board-q">{{ cell.question }}</span>
+      <a href="/reality/#{{ cell.anchor }}">
+        {{ answer(cell) }}
+        <span class="board-q">{{ cell.question }}</span>
+      </a>
     </li>
     {% endfor %}
   </ul>
 </section>
 
-{% if updates %}
-{# The three newest dated changes, drawn from the same records as
-   /corrections/. Wording-only changes (marked 'editorial') and build dates
-   never appear here. #}
-<section class="wrap band" aria-labelledby="updates-h">
+<div class="band-tint">
+<section class="wrap band" aria-labelledby="learn-h">
   <div class="band-head">
-    <h2 id="updates-h">Latest reviews and updates</h2>
-    <a class="more" href="/corrections/">All changes</a>
-  </div>
-  <ul class="updates">
-    {% for u in updates %}
-    <li>
-      <div class="entry-meta">
-        <span>{{ u.kind }}</span>
-        <time datetime="{{ u.date }}">{{ u.date | longdate }}</time>
-      </div>
-      <a class="entry-title" href="{{ u.url }}">{{ u.title }}</a>
-      <p>{{ u.summary }}</p>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
-
-{% if lessons %}
-<section class="wrap band">
-  <div class="band-head">
-    <h2>Learn</h2>
-    <a class="more" href="/learn/">All {{ lessons | length }} lessons</a>
+    <h2 id="learn-h">Learn</h2>
+    <a class="more" href="/practice/">Practise the questions</a>
   </div>
   <p class="band-note">
     New to the subject? {{ lessons | length }} short lessons, in order: from what
     a qubit is, through why it goes wrong and how error correction works, to what
     quantum computers are believed to be for.
   </p>
-</section>
-{% endif %}
-
-<section class="wrap band">
-  <div class="band-head">
-    <h2>Essential essays</h2>
-    <a class="more" href="/articles/">All essays</a>
-  </div>
-  <ol class="start-list">
-    {% for essay in start_here %}
-    <li>
-      <div>
-        <a class="entry-title" href="{{ essay.url }}">{{ essay.title }}</a>
-        <p>{{ essay.summary }}</p>
-      </div>
-    </li>
-    {% endfor %}
-  </ol>
-</section>
-
-<section class="wrap band band-split">
-  <div>
-    <div class="band-head">
-      <h2>Recent briefs</h2>
-      <a class="more" href="/news/">All briefs</a>
+  <div class="courses">
+    {% for url, title, summary, items in [
+      ("/learn/", "Quantum computing", "A short path from what a qubit is to why error correction decides everything, in order.", lessons),
+      ("/pqc/", "Post-quantum cryptography", pqc_page.summary, pqc_lessons)] %}
+    <div class="course">
+      <h3><a href="{{ url }}">{{ title }}</a></h3>
+      <p>{{ summary }}</p>
+      <ol class="outline">
+        {% for lesson in items %}<li><a href="{{ lesson.url }}">{{ lesson.title }}</a></li>
+        {% endfor %}
+      </ol>
     </div>
-    {% if briefs %}
-    <ul class="entry-list compact">
-      {% for brief in briefs %}
+    {% endfor %}
+  </div>
+</section>
+</div>
+
+<div class="wrap band home-cols">
+  <section aria-labelledby="latest-h">
+    <div class="band-head">
+      <h2 id="latest-h">Latest essays and briefs</h2>
+      <span class="more"><a href="/news/">All briefs</a> &nbsp; <a href="/topics/">Browse by topic</a></span>
+    </div>
+    <ul class="entry-list">
+      {% for item in latest %}
       <li>
         <div class="entry-meta">
-          <time datetime="{{ brief.published }}">{{ brief.published | longdate }}</time>
-          {% if brief.example %}<span class="pill pill-example">Example</span>{% endif %}
+          <time datetime="{{ item.published }}">{{ item.published | longdate }}</time>
+          <span>{{ item.kind_label }}</span>
+          {% if item.kind == "brief" and item.example %}<span class="pill pill-example">Example</span>{% endif %}
         </div>
-        <a class="entry-title" href="{{ brief.url }}">{{ brief.title }}</a>
-        <p class="muted">{{ brief.source_name }}</p>
+        <a class="entry-title" href="{{ item.url }}">{{ item.title }}</a>
+        <p>{{ item.summary if item.kind == "essay" else item.source_name }}</p>
       </li>
       {% endfor %}
     </ul>
-    {% else %}
-    <p class="quiet-day">
-      Nothing this week. Quiet weeks are normal and are not a failure of the
-      field or of this site.
-    </p>
+  </section>
+
+  <div>
+    <section aria-labelledby="start-h">
+      <div class="band-head">
+        <h2 id="start-h">Essential essays</h2>
+        <a class="more" href="/articles/">All essays</a>
+      </div>
+      <ol class="start-list">
+        {% for essay in start_here %}
+        <li>
+          <div>
+            <a class="entry-title" href="{{ essay.url }}">{{ essay.title }}</a>
+            <p>{{ essay.summary }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    {% if updates %}
+    {# The three newest dated changes, drawn from the same records as
+       /corrections/. Wording-only changes (marked 'editorial') and build dates
+       never appear here. #}
+    <section class="band" aria-labelledby="updates-h">
+      <div class="band-head">
+        <h2 id="updates-h">Latest reviews and updates</h2>
+        <a class="more" href="/corrections/">All changes</a>
+      </div>
+      <ul class="updates">
+        {% for u in updates %}
+        <li>
+          <div class="entry-meta">
+            <time datetime="{{ u.date }}">{{ u.date | longdate }}</time>
+            <span>{{ u.kind }}</span>
+          </div>
+          <a class="entry-title" href="{{ u.url }}">{{ u.title }}</a>
+          <p>{{ u.summary }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
     {% endif %}
   </div>
+</div>
 
-  <div>
-    <div class="band-head">
-      <h2>Latest essays</h2>
-      <a class="more" href="/articles/">All essays</a>
-    </div>
-    <ul class="entry-list compact">
-      {% for essay in essays %}
-      <li>
-        <div class="entry-meta">
-          <span>{{ essay.category_label }}</span>
-          <span>{{ essay.difficulty }}</span>
-        </div>
-        <a class="entry-title" href="{{ essay.url }}">{{ essay.title }}</a>
-      </li>
-      {% endfor %}
-    </ul>
+<div class="band-tint">
+<section class="wrap band" aria-labelledby="tools-h">
+  <div class="band-head">
+    <h2 id="tools-h">Tools</h2>
+    <a class="more" href="/tools/">All tools</a>
   </div>
+  <ul class="tool-index three">
+    {% for t in tools[:3] %}
+    <li><a class="entry-title" href="{{ t.url }}">{{ t.title }}</a><p>{{ t.summary }}</p></li>
+    {% endfor %}
+  </ul>
 </section>
+</div>
+<script src="{{ asset('qec.js') }}" defer></script>
 {% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Topics — {{ site.name }}{% endblock %}
+{% block description %}Every lesson, essay, brief and tool on this site, grouped by subject.{% endblock %}
+
+{% block content %}
+<div class="wrap prose">
+  <h1>Topics</h1>
+  <p class="standfirst">Every lesson, essay, brief and tool, grouped by subject.</p>
+</div>
+<div class="wrap band">
+  <div class="filters" data-filter-for="topics" hidden>
+    {% for key, label, options in [("kind", "Type", ["Lesson", "Essay", "Brief", "Tool"]), ("level", "Level", ["Intro", "Intermediate", "Advanced"])] %}
+    <div class="filter-group" role="group" aria-label="{{ label }}">
+      <span>{{ label }}</span>
+      <button type="button" class="chip" data-key="{{ key }}" data-value="" aria-pressed="true">All</button>
+      {% for o in options %}<button type="button" class="chip" data-key="{{ key }}" data-value="{{ o }}" aria-pressed="false">{{ o }}</button>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <p class="filter-count" id="topics-count" role="status"></p>
+  <div id="topics" data-noun="page">
+    {% for topic in topics %}
+    <section class="category">
+      <h2 id="{{ topic.slug }}">{{ topic.title }}</h2>
+      <ul class="entry-list">
+        {% for p in topic["items"] %}
+        <li data-kind="{{ p.kind_label }}" data-level="{{ p.level }}">
+          <div class="entry-meta">
+            <span>{{ p.kind_label }}</span>
+            {% if p.level %}<span>{{ p.level }}</span>{% endif %}
+          </div>
+          <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
+          {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+<script src="{{ asset('filter.js') }}" defer></script>
+{% endblock %}

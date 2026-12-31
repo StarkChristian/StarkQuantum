@@ -54,12 +54,17 @@
     the claims register, this page, the glossary, the Reality Board and Sources.
   </p>
 
+  <p>
+    The site was redesigned in December 2026. The audit above was run on the
+    earlier design and has not been repeated on this one.
+  </p>
+
   <h2>What it uses</h2>
   <ul>
     <li><strong>Static pages.</strong> Every page is generated at build time from Markdown, with Python and Jinja2. No server code runs when you read a page.</li>
     <li><strong>Hosting.</strong> Cloudflare Pages, built from a public GitHub repository.</li>
     <li><strong>Type.</strong> Source Serif 4 and Inter, as self-hosted variable fonts. Nothing is fetched from a font service.</li>
-    <li><strong>Modern CSS.</strong> OKLCH colours, <code>light-dark()</code>, <code>color-mix()</code>, <code>text-wrap: pretty</code>, scroll-driven animation for the reading bar, and cross-document view transitions. Each one is optional: a browser that lacks it shows the page without it.</li>
+    <li><strong>Modern CSS.</strong> <code>light-dark()</code>, <code>color-mix()</code>, <code>text-wrap: pretty</code>, scroll-driven animation for the reading bar, and cross-document view transitions. Each one is optional: a browser that lacks it shows the page without it.</li>
     <li><strong>Mathematics.</strong> MathML, drawn by the browser. There is no maths script.</li>
     <li><strong>Charts and figures.</strong> SVG generated at build time from data, such as the <a href="/threshold/">threshold simulation</a> run with Stim, Sinter and PyMatching. The data and the script are published.</li>
     <li><strong>Search.</strong> Pagefind, an index stored as static files and searched inside your browser. Your queries are not sent anywhere.</li>

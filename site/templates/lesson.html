@@ -7,17 +7,35 @@
 {% endblock %}
 
 {% block content %}
+{% from "_parts.html" import sources, related, history %}
 <div class="progress" aria-hidden="true"></div>
 <article class="wrap prose" data-pagefind-body data-pagefind-meta="type:Lesson" data-pagefind-filter="type:Lesson">
-  <p class="crumbs"><a href="{{ lesson.track_url }}">{{ lesson.track_title }}</a> / Lesson {{ lesson.number }}</p>
-  <h1>{{ lesson.title }}</h1>
-  <p class="standfirst">{{ lesson.summary }}</p>
-  <p class="dateline">
-    By {{ site.author }} · {{ lesson.level }} · {{ lesson.minutes }} min read
-    · Published {{ lesson.published | longdate }}
-    {% if lesson.reviewed %} · Reviewed {{ lesson.reviewed | longdate }}{% endif %}
-  </p>
-
+  <header class="page-head">
+    <p class="crumbs"><a href="{{ lesson.track_url }}">{{ lesson.track_title }}</a> / Lesson {{ lesson.number }} of {{ track | length }}</p>
+    <h1>{{ lesson.title }}</h1>
+    <p class="standfirst">{{ lesson.summary }}</p>
+  </header>
+  <div class="layout">
+  <aside class="rail" aria-label="About this lesson" data-pagefind-ignore>
+    <div class="rail-inner">
+    <dl class="facts">
+      <dt>By</dt><dd>{{ site.author }}</dd>
+      <dt>Level</dt><dd>{{ lesson.level }}</dd>
+      <dt>Length</dt><dd>{{ lesson.minutes }} min read</dd>
+      <dt>Published</dt><dd>{{ lesson.published | longdate }}</dd>
+      {% if lesson.reviewed %}<dt>Reviewed</dt><dd>{{ lesson.reviewed | longdate }}</dd>{% endif %}
+    </dl>
+    <nav class="course-nav" aria-label="Lessons in this course">
+      <p class="toc-title">All {{ track | length }} lessons</p>
+      <ol class="outline">
+        {% for item in track %}
+        <li{% if item.url == lesson.url %} class="here"{% endif %}><a href="{{ item.url }}"{% if item.url == lesson.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+    </div>
+  </aside>
+  <div class="body">
   {{ lesson.body_html | safe }}
 
   <section class="check" aria-labelledby="check-h">
@@ -35,20 +53,7 @@
     </ol>
   </section>
 
-  {% if lesson.sources %}
-  <section class="essay-sources">
-    <h2>Sources</h2>
-    <ul>
-      {% for source in lesson.sources %}
-      <li>
-        {% if source.get('url') %}<a href="{{ source.get('url') }}" rel="noopener">{{ source.name }}</a>
-        {% else %}{{ source.name }}{% endif %}
-        {% if source.get('note') %} — {{ source.get('note') }}{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
+  {{ sources(lesson.sources) }}
 
   {% if lesson.further %}
   <section class="further">
@@ -61,24 +66,8 @@
   </section>
   {% endif %}
 
-
-
-  {% if lesson.revisions %}
-  <details class="cite" data-pagefind-ignore>
-    <summary>Revision history</summary>
-    <ol class="revisions">
-      {% for r in lesson.revisions %}
-      <li><time datetime="{{ r.date }}">{{ r.date }}</time> {{ r.note }}</li>
-      {% endfor %}
-    </ol>
-  </details>
-  {% endif %}
-
-  <details class="cite" data-pagefind-ignore>
-    <summary>Cite this</summary>
-    <pre><code>{{ cite }}</code></pre>
-    <p class="muted">A living page changes. Cite the reviewed date, and the page keeps its earlier wording in the repository history.</p>
-  </details>
+  {{ related(lesson) }}
+  {{ history(lesson.revisions, cite) }}
 
   <nav class="pager" aria-label="More lessons" data-pagefind-ignore>
     {% if previous %}
@@ -106,6 +95,8 @@
     {% endif %}
     {% endif %}
   </nav>
+  </div>
+  </div>
 </article>
 {% if lesson.script %}<script src="{{ asset(lesson.script) }}" defer></script>{% endif %}
 {% endblock %}
