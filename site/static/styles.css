@@ -528,6 +528,50 @@ a.term:hover { color: var(--accent); text-decoration-style: solid; }
 .pqc-status strong { display: block; font: 650 var(--step-1)/1.3 var(--sans); letter-spacing: -0.015em; margin-bottom: 0.3rem; }
 .pqc-status a { display: block; font: 500 var(--step--1)/1.5 var(--sans); margin-top: 0.4rem; }
 
+/* Deadlines by country. A mark fills up as more has moved: outline, half, full. */
+.dl-key { list-style: none !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; font: 500 var(--step--1)/1.5 var(--sans); }
+.dl-key li { margin: 0; }
+.dl-mark { display: inline-block; width: 1rem; height: 1rem; border: 2px solid var(--accent); vertical-align: -0.15em; }
+.dl-priority { background: linear-gradient(to top, var(--accent) 50%, transparent 50%); }
+.dl-all { background: var(--accent); }
+.dl-force { font: 500 var(--step--2)/1.4 var(--sans); color: var(--ink-3); }
+.dl-grid { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 1.25rem 0 3rem; font: 450 0.9375rem/1.35 var(--sans); }
+.dl-grid th, .dl-grid td { padding: 0.6rem 0; text-align: center; border-bottom: 1px solid var(--rule-2); }
+.dl-grid thead th { border-bottom: 2px solid var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.dl-grid th:first-child { width: 34%; text-align: left; font-weight: 650; padding-right: 0.75rem; }
+.dl-grid td:nth-child(odd) { background: var(--paper-2); }
+.dl-grid tbody .dl-force { display: block; }
+.dl-part { padding-block-end: 0; }
+.dl-list { margin-bottom: 1rem; }
+.dl-entry { padding: 1.5rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; font: 450 1rem/1.5 var(--sans); }
+.dl-entry:target { box-shadow: inset 0 3px var(--tile-z); }
+.dl-entry h3 { margin: 0; font: 650 var(--step-2)/1.25 var(--sans); letter-spacing: -0.015em; }
+.dl-who p { margin: 0.35rem 0 0; color: var(--ink-2); font-size: 0.9375rem; }
+.dl-who .dl-force { color: var(--ink); font-weight: 650; }
+.dl-label { color: var(--ink-3); }
+.dl-what dl { margin: 1rem 0 0; }
+.dl-what dl > div { padding: 0.5rem 0; }
+.dl-what dt { font-weight: 650; }
+.dl-what dt .dl-mark { margin-right: 0.6rem; }
+.dl-what dd { margin: 0.1rem 0 0 1.6rem; color: var(--ink-2); }
+.dl-note { margin: 0.6rem 0 0; font-size: 0.9375rem; color: var(--ink-2); max-width: var(--measure); }
+.dl-source { margin: 0.75rem 0 0; font-size: var(--step--1); overflow-wrap: anywhere; }
+.dl-source a { display: block; padding: 0.15rem 0; }
+@media (min-width: 56rem) {
+  .dl-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 3rem; }
+  .dl-what dl { margin-top: 0; }
+  .dl-what dl > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); padding: 0.35rem 0; }
+  .dl-what dl > div:first-child { padding-top: 0.15rem; }
+  .dl-what dd { margin: 0; }
+}
+@media (max-width: 40rem) {
+  .dl-century { display: none; }
+  .dl-grid { font-size: 0.8125rem; }
+  .dl-grid th:first-child { width: 36%; padding-right: 0.4rem; }
+  .dl-grid .dl-mark { width: 0.85rem; height: 0.85rem; }
+  .dl-force { font-size: 0.75rem; }
+}
+
 /* 10. Tools and figures --------------------------------------------------- */
 
 .tool-index { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem clamp(1.5rem, 4vw, 3rem); }

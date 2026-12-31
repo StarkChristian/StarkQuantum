@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Post-quantum deadlines by country — {{ site.name }}{% endblock %}
+{% block description %}{{ summary }}{% endblock %}
+
+{% set mark_text = {"step": "a step on the way", "priority": "priority systems moved", "all": "everything in scope moved"} %}
+{% set force_text = {"required": "Required", "target": "Government target", "standard": "Standards plan", "recommended": "Recommended", "proposed": "Proposed"} %}
+
+{% block content %}
+<div class="wrap prose dl-part">
+  <h1>Post-quantum deadlines by country</h1>
+  <p class="standfirst">
+    When governments want post-quantum cryptography in place, who each date
+    covers, and whether it is a rule or advice. Every date links to its source.
+  </p>
+  <p>
+    Two dates recur. Every authority here that sets a separate date for its
+    most important systems puts it at 2031 or earlier. For everything else, 2035
+    is the most common answer, and several have gone earlier. These are policy
+    deadlines. None of them predicts when a quantum computer will exist.
+  </p>
+
+  <h2 id="overview">Overview</h2>
+  <ul class="dl-key">
+    <li><span class="dl-mark dl-step" aria-hidden="true"></span> A step on the way</li>
+    <li><span class="dl-mark dl-priority" aria-hidden="true"></span> Priority systems moved</li>
+    <li><span class="dl-mark dl-all" aria-hidden="true"></span> Everything in scope moved</li>
+  </ul>
+</div>
+<div class="wrap">
+  <table class="dl-grid">
+    <caption class="visually-hidden">Post-quantum deadlines by country and year. Details follow below the table.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Authority</th>
+        {% for y in years %}<th scope="col"><span class="dl-century">20</span>{{ y - 2000 }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in entries %}
+      <tr>
+        <th scope="row"><a href="#{{ e.id }}">{{ e.short or e.place }}</a><span class="dl-force">{{ force_text[e.force] }}</span></th>
+        {% for y in years %}
+        <td>{% for d in e.dates if d.year == y %}<span class="dl-mark dl-{{ d.mark }}" title="{{ d.when }}"></span><span class="visually-hidden">{{ mark_text[d.mark] }}</span>{% endfor %}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="wrap prose dl-part">
+  <h2 id="details">Each deadline</h2>
+  <p>
+    The word beside each name says how strong the date is. <strong>Required</strong>
+    binds the systems it names. A <strong>government target</strong> is a goal a
+    government has set. A <strong>standards plan</strong> says which algorithms a
+    standards body will stop allowing. <strong>Recommended</strong> is advice from the national
+    authority. <strong>Proposed</strong> has not been adopted as policy.
+  </p>
+</div>
+<div class="wrap dl-list">
+  {% for e in entries %}
+  <section class="dl-entry" id="{{ e.id }}">
+    <div class="dl-who">
+      <h3>{{ e.place }}</h3>
+      <p class="dl-force">{{ force_text[e.force] }}{% if e.force_note %}, {{ e.force_note }}{% endif %}</p>
+      <p>{{ e.body }}</p>
+      <p><span class="dl-label">Applies to</span> {{ e.applies_to }}</p>
+    </div>
+    <div class="dl-what">
+      <dl>
+        {% for d in e.dates %}
+        <div>
+          <dt><span class="dl-mark dl-{{ d.mark }}" aria-hidden="true"></span>{{ d.when }}</dt>
+          <dd>{{ d.text }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+      {% if e.note %}<p class="dl-note">{{ e.note }}</p>{% endif %}
+      <p class="dl-source">{% for s in e.sources %}<a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% endfor %}</p>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<div class="wrap prose">
+  <h2 id="limits">What this table leaves out</h2>
+  <ul>
+    <li>It covers only authorities whose dated document we found and read. A country that is missing has not been checked, or we found no dated document. That does not show it has no deadline.</li>
+    <li>It leaves out rules for single sectors, such as banking or telecoms, and dates that companies set for themselves.</li>
+    <li>“Priority systems” means something different in each place. The source defines it.</li>
+    <li>It is a reading aid, not legal advice. If a date binds you, read the source.</li>
+  </ul>
+  <p>
+    To judge which date matters for your own data, start with
+    <a href="/pqc/are-you-already-late/">Are you already late?</a> If a
+    date here is wrong or has changed, write to the address in the footer.
+    Changes are logged under <a href="/corrections/">Corrections</a>, and each
+    entry is also in the <a href="/claims/">claims register</a>.
+  </p>
+  <p class="muted">All sources read on {{ checked_on | longdate }}.</p>
+</div>
+{% endblock %}

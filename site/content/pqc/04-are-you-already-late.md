@@ -12,6 +12,9 @@ revisions:
     note: "Added NIST's statement of 3 December 2026 that the deprecation timeline will be brought forward."
   - date: 2026-12-31
     note: "Replaced the 2030 and 2035 dates with the timeline NIST published on 30 December 2026: 2027 for elliptic curves smaller than 384 bits, 2028 and 2032 for RSA and larger curves."
+  - date: 2026-12-31
+    editorial: true
+    note: "Added a link to the table of deadlines by country."
 summary: >-
   Mosca's inequality turns the migration question into three numbers: how long
   data must stay secret, how long migration takes, and how long you have.
@@ -113,7 +116,8 @@ quantum-resistant key establishment by 31 December 2030. Some organisations have
 set earlier dates of their own: Cloudflare aims to be fully post-quantum in 2027,
 and Anthropic and OpenAI said they would migrate their own systems in the first
 half of 2027. Where such rules apply, the compliance deadline binds before any
-machine does.
+machine does. Other governments have dates of their own, listed in the
+[table of deadlines by country](/pqc/deadlines/).
 
 ## A worked example
 

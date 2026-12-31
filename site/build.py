@@ -332,6 +332,49 @@ def load_claims() -> dict:
     return data
 
 
+DEADLINES_URL = "/pqc/deadlines/"
+DEADLINES_SUMMARY = ("When eleven countries and the European Union want post-quantum cryptography in place, "
+                     "who each date covers, and whether it is a rule or advice.")
+
+
+def load_deadlines() -> dict:
+    """Government dates for the post-quantum transition, from data/deadlines.yml."""
+    name = "data/deadlines.yml"
+    try:
+        data = yaml.safe_load((ROOT / name).read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        fail(name, f"cannot read: {exc}")
+        return {"entries": [], "years": [], "checked_on": dt.date.today(), "changes": []}
+    for e in data["entries"]:
+        label = e.get("id", "?")
+        for optional in ("short", "note", "force_note"):
+            e.setdefault(optional, "")
+        for field in ("id", "place", "body", "applies_to", "force", "dates", "sources"):
+            if not e.get(field):
+                fail(name, f"{label} is missing '{field}'")
+        if e.get("force") not in {"required", "target", "standard", "recommended", "proposed"}:
+            fail(name, f"{label} has unknown force '{e.get('force')}'")
+        for d in e.get("dates", []):
+            if d.get("mark") not in {"step", "priority", "all"}:
+                fail(name, f"{label} has unknown mark '{d.get('mark')}'")
+            if d.get("year") not in data["years"]:
+                fail(name, f"{label} has a year outside the table: {d.get('year')}")
+    return data
+
+
+def deadline_claims(deadlines: dict) -> list[dict]:
+    """One entry per authority for the claims register, so the dates live once."""
+    return [{
+        "claim": f"{e['place']}: " + " ".join(f"{d['when']}: {d['text']}" for d in e["dates"]),
+        "where": [DEADLINES_URL],
+        "source": "; ".join(s["name"] for s in e["sources"]),
+        "url": e["sources"][0]["url"],
+        "status": "checked",
+        "checked_on": e.get("checked_on", deadlines["checked_on"]),
+        "note": e.get("claim_note", "Passages with the dates read."),
+    } for e in deadlines["entries"]]
+
+
 # Listed on /tools/, and the first three on the home page.
 TOOLS = [
     {"url": "/overhead/", "title": "Overhead calculator",
@@ -429,6 +472,9 @@ def group_topics(essays, briefs, lessons) -> list[dict]:
             "summary": item.get("summary") or item.get("source_name", "")})
     for tool in TOOLS:
         groups[tool["topic"]].append({**tool, "kind_label": "Tool", "level": ""})
+    groups["cryptography"].append({
+        "url": DEADLINES_URL, "title": "Post-quantum deadlines by country",
+        "kind_label": "Table", "level": "", "summary": DEADLINES_SUMMARY})
     return [{"slug": key, "title": title, "items": groups[key]}
             for key, title in TOPICS if groups[key]]
 
@@ -626,7 +672,7 @@ def load_reality() -> list[dict]:
     return cells
 
 
-def collect_corrections(essays, briefs, lessons, cells) -> list[dict]:
+def collect_corrections(essays, briefs, lessons, cells, deadlines) -> list[dict]:
     """Every dated change after publication, newest first.
 
     Entries whose note only records first publication are left out. Each source
@@ -655,6 +701,9 @@ def collect_corrections(essays, briefs, lessons, cells) -> list[dict]:
         for c in b["corrections"]:
             out.append(entry(c["date"], "Brief correction", b["title"], b["url"], c["note"],
                              c.get("editorial"), c.get("summary")))
+    for c in deadlines.get("changes") or []:
+        out.append(entry(c["date"], "Table", "Post-quantum deadlines by country",
+                         DEADLINES_URL, c["note"], c.get("editorial"), c.get("summary")))
     for cell in cells:
         for c in cell["changes"]:
             out.append(entry(c["date"], "Reality Board", cell["question"],
@@ -897,6 +946,8 @@ def main() -> int:
     lessons = learn_lessons + pqc_lessons
     threshold = load_threshold()
     claims = load_claims()
+    deadlines = load_deadlines()
+    claims["claims"] += deadline_claims(deadlines)
     cells = load_reality()
     sources = load_sources()
     about = load_page("about")
@@ -953,7 +1004,7 @@ def main() -> int:
 
     write_og_images(essays, briefs, lessons)
 
-    corrections = collect_corrections(essays, briefs, lessons, cells)
+    corrections = collect_corrections(essays, briefs, lessons, cells, deadlines)
     updates = [u for u in corrections if not u["editorial"]][:3]
     latest = sorted(essays + briefs, key=lambda i: i["published"], reverse=True)[:7]
     write(env, "/", "home.html", latest=latest, cells=cells, start_here=start_here,
@@ -996,7 +1047,9 @@ def main() -> int:
     write(env, "/claims/", "claims.html", claims=claims["claims"],
           checked_on=claims["checked_on"])
     write(env, "/learn/", "learn_index.html", lessons=learn_lessons)
-    write(env, "/pqc/", "pqc_index.html", page=pqc_page, lessons=pqc_lessons)
+    write(env, "/pqc/", "pqc_index.html", page=pqc_page, lessons=pqc_lessons,
+          deadlines_summary=DEADLINES_SUMMARY)
+    write(env, DEADLINES_URL, "deadlines.html", summary=DEADLINES_SUMMARY, **deadlines)
     for track_lessons in (learn_lessons, pqc_lessons):
         for i, lesson in enumerate(track_lessons):
             write(env, lesson["url"], "lesson.html", lesson=lesson, track=track_lessons,
@@ -1092,7 +1145,7 @@ def main() -> int:
     pages = [
         ("/about/", about["updated"]),
         ("/methodology/", methodology["updated"]),
-        ("/corrections/", newest([e["date"] for e in collect_corrections(essays, briefs, lessons, cells)])),
+        ("/corrections/", newest([e["date"] for e in corrections])),
         ("/articles/", newest(essay_dates)),
         ("/news/", newest(brief_dates)),
         ("/reality/", newest(cell_dates)),
@@ -1105,6 +1158,7 @@ def main() -> int:
         ("/colophon/", dt.date(2026, 10, 22)),
         ("/learn/", newest([l["reviewed"] or l["published"] for l in learn_lessons])),
         ("/pqc/", newest([l["reviewed"] or l["published"] for l in pqc_lessons] + [pqc_page["updated"]])),
+        (DEADLINES_URL, newest([deadlines["checked_on"]])),
         ("/tools/", dt.date(2026, 12, 31)),
         ("/practice/", newest([l["reviewed"] or l["published"] for l in lessons])),
         ("/topics/", newest(essay_dates + brief_dates + [l["reviewed"] or l["published"] for l in lessons])),

@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% block title %}Topics — {{ site.name }}{% endblock %}
-{% block description %}Every lesson, essay, brief and tool on this site, grouped by subject.{% endblock %}
+{% block description %}Every lesson, essay, brief, table and tool on this site, grouped by subject.{% endblock %}
 
 {% block content %}
 <div class="wrap prose">
   <h1>Topics</h1>
-  <p class="standfirst">Every lesson, essay, brief and tool, grouped by subject.</p>
+  <p class="standfirst">Every lesson, essay, brief, table and tool, grouped by subject.</p>
 </div>
 <div class="wrap band">
   <div class="filters" data-filter-for="topics" hidden>
-    {% for key, label, options in [("kind", "Type", ["Lesson", "Essay", "Brief", "Tool"]), ("level", "Level", ["Intro", "Intermediate", "Advanced"])] %}
+    {% for key, label, options in [("kind", "Type", ["Lesson", "Essay", "Brief", "Table", "Tool"]), ("level", "Level", ["Intro", "Intermediate", "Advanced"])] %}
     <div class="filter-group" role="group" aria-label="{{ label }}">
       <span>{{ label }}</span>
       <button type="button" class="chip" data-key="{{ key }}" data-value="" aria-pressed="true">All</button>

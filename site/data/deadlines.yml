@@ -1,0 +1,208 @@
+# Dates that governments and their agencies have set for the move to
+# post-quantum cryptography. One entry per authority. Read the official page
+# before changing a date, then update checked_on.
+#
+# force:  required     binding on the systems named in "applies_to"
+#         target       a government's own goal
+#         standard     a standards body's plan for which algorithms it allows
+#         recommended  advice from the national authority
+#         proposed     a report or draft, not adopted policy
+# mark:   step         plan, start, purchasing rule or partial cut-off
+#         priority     the most important systems have moved
+#         all          everything in scope has moved
+# year is the year the source names. "Before 1 January 2031" stays 2031.
+checked_on: 2026-12-31
+# Every change after publication, as {date, note}. Shown on /corrections/.
+changes: []
+years: [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035]
+entries:
+  - id: australia
+    place: Australia
+    body: Australian Signals Directorate (ASD)
+    applies_to: Organisations in Australia, starting with critical systems and data
+    force: recommended
+    dates:
+      - {year: 2026, mark: step, when: End of 2026, text: Have a refined transition plan.}
+      - {year: 2028, mark: step, when: End of 2028, text: "Have started the transition, critical systems and data first."}
+      - {year: 2030, mark: all, when: End of 2030, text: "Have completed it. ASD recommends that RSA, Diffie-Hellman, ECDH and ECDSA are no longer used after this."}
+    note: The earliest finishing date in this table for everything in scope.
+    sources:
+      - {name: "ASD, Planning for post-quantum cryptography", url: "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography"}
+
+  - id: canada
+    place: Canada
+    body: Canadian Centre for Cyber Security
+    applies_to: Federal departments and agencies, non-classified systems
+    force: recommended
+    dates:
+      - {year: 2026, mark: step, when: April 2026, text: "Have a first departmental plan, then report progress every year."}
+      - {year: 2031, mark: priority, when: End of 2031, text: Have moved the high-priority systems.}
+      - {year: 2035, mark: all, when: End of 2035, text: Have moved the remaining systems.}
+    note: The document calls itself a recommended roadmap. In December 2026 the Cyber Centre asked organisations outside government to meet the same two dates.
+    sources:
+      - {name: "Cyber Centre, ITSM.40.001", url: "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001"}
+      - {name: "Cyber Centre, December 2026 guidance", url: "https://cyber.gc.ca/en/guidance/advances-artificial-intelligence-reinforce-need-prepare-future-cryptographic-threats"}
+
+  - id: denmark
+    place: Denmark
+    body: Kvantesikker, run by the Danish Defence Intelligence Service and the Danish Resilience Agency with the Alexandra Institute
+    applies_to: Danish companies and organisations
+    force: recommended
+    dates:
+      - {year: 2029, mark: priority, when: End of 2029, text: Have moved the high-priority systems. Each organisation decides which those are.}
+      - {year: 2034, mark: all, when: End of 2034, text: Have moved all systems.}
+    note: Both dates are a year ahead of the European Union roadmap it builds on.
+    sources:
+      - {name: "Kvantesikker, National Roadmap (PDF)", url: "https://kvantesikker.dk/wp-content/uploads/2026/09/National_Roadmap_for_the_Transition_to_Post-Quantum_Cryptography.pdf"}
+
+  - id: european-union
+    place: European Union
+    body: NIS Cooperation Group, work stream on post-quantum cryptography
+    applies_to: Member States, which turn it into national plans
+    force: recommended
+    dates:
+      - {year: 2026, mark: step, when: 31 December 2026, text: Every Member State has a first national roadmap and has begun pilots for high-risk and medium-risk uses.}
+      - {year: 2030, mark: priority, when: 31 December 2030, text: High-risk uses have moved.}
+      - {year: 2035, mark: all, when: 31 December 2035, text: "Medium-risk uses have moved, and low-risk uses as far as feasible."}
+    sources:
+      - {name: "EU roadmap, version 1.1, June 2025 (PDF)", url: "https://ec.europa.eu/newsroom/dae/redirection/document/117507"}
+      - {name: "European Commission, policy page", url: "https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography"}
+
+  - id: france
+    place: France
+    body: ANSSI
+    applies_to: All organisations; the purchasing steps apply to products ANSSI qualifies
+    force: recommended
+    dates:
+      - {year: 2027, mark: step, when: From 2027, text: The most critical products must address the quantum threat to be qualified by ANSSI.}
+      - {year: 2028, mark: step, when: From 2028, text: The same rule extends to all other products seeking qualification.}
+      - {year: 2030, mark: priority, when: End of 2030, text: "Have moved all sensitive systems, and stop deploying products without post-quantum cryptography."}
+    note: The qualification steps are requirements; the 2030 date is a recommendation. We found no ANSSI date for systems that are not sensitive.
+    sources:
+      - {name: "ANSSI notice, 4 December 2026 (in French)", url: "https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/"}
+      - {name: "ANSSI, questions and answers (in French)", url: "https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/faq-pqc/"}
+
+  - id: germany
+    place: Germany
+    body: Federal Office for Information Security (BSI), with two federal ministries for the national guideline
+    applies_to: Users of the BSI technical guideline and organisations in Germany
+    force: recommended
+    dates:
+      - {year: 2030, mark: priority, when: End of 2030, text: "High-risk uses have moved. For the most sensitive ones, classical key agreement is no longer used alone."}
+      - {year: 2031, mark: step, when: End of 2031, text: Classical key agreement and encryption are no longer used alone anywhere. BSI recommends hybrids.}
+      - {year: 2035, mark: all, when: End of 2035, text: The move is largely complete. Classical signatures are no longer used alone.}
+    sources:
+      - {name: "BSI, 11 February 2026 (in German)", url: "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/260211_Ende_klassischer_Verschluesselungsverfahren.html"}
+      - {name: "BSI, 12 October 2026 (in German)", url: "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261012_Leitlinie-PQC.html"}
+
+  - id: india
+    place: India
+    body: Task force of the National Quantum Mission, Department of Science and Technology
+    applies_to: Critical information infrastructure first, then other enterprises
+    force: proposed
+    dates:
+      - {year: 2027, mark: step, when: 31 December 2027, text: "Critical infrastructure has its inventory and risk analysis. Other enterprises follow a year later."}
+      - {year: 2028, mark: step, when: 31 December 2028, text: Critical infrastructure has moved its high-priority systems.}
+      - {year: 2029, mark: priority, when: 31 December 2029, text: Critical infrastructure has moved completely.}
+      - {year: 2030, mark: step, when: 31 December 2030, text: Other enterprises have moved their high-priority systems.}
+      - {year: 2033, mark: all, when: 31 December 2033, text: Other enterprises have moved completely.}
+    note: These are recommendations in a report of May 2026. We found no document that makes them binding.
+    sources:
+      - {name: "Department of Science and Technology, task force report (PDF)", url: "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf"}
+
+  - id: japan
+    place: Japan
+    body: Prime Minister's Office and National Cybersecurity Office
+    applies_to: Government bodies
+    force: target
+    dates:
+      - {year: 2027, mark: step, when: By 31 March 2027, text: "Publish the government roadmap, due within fiscal year 2026."}
+      - {year: 2031, mark: priority, when: By 2031, text: "Move the high-priority information systems. The Prime Minister gave this instruction on 25 December 2026."}
+      - {year: 2035, mark: all, when: By 2035, text: "Move government systems, as a general rule."}
+    note: The roadmap will set the detail, so these dates may change in the first quarter of 2027.
+    sources:
+      - {name: "Prime Minister's Office, 25 December 2026 (in Japanese)", url: "https://www.kantei.go.jp/jp/105/actions/202612/25security.html"}
+      - {name: "National Cybersecurity Office, document 4 (PDF, in Japanese)", url: "https://www.cyber.go.jp/pdf/council/cs/n08/08document4.pdf"}
+
+  - id: singapore
+    place: Singapore
+    body: Cyber Security Agency (CSA)
+    applies_to: Critical information infrastructure, and other organisations exposed to the threat
+    force: required
+    force_note: for critical infrastructure; recommended for others
+    dates:
+      - {year: 2027, mark: step, when: End of 2027, text: Other organisations have a migration plan.}
+      - {year: 2031, mark: priority, when: End of 2031, text: Owners of critical information infrastructure have moved those systems. CSA says they are required to.}
+      - {year: 2035, mark: all, when: By 2035, text: Other organisations are encouraged to have finished.}
+    sources:
+      - {name: "CSA, 14 October 2026", url: "https://www.csa.gov.sg/news-events/press-releases/csa-sets-out-quantum-safe-migration-timeline-for-organisations-and-launches-new-grant/"}
+      - {name: "CSA advisory", url: "https://www.csa.gov.sg/alerts-and-advisories/advisories/advisory-on-quantum-safe-migration-for-organisations/"}
+
+  - id: south-korea
+    place: South Korea
+    body: Presidential Office and National Intelligence Service (NIS)
+    applies_to: Important systems, such as state secrets and national infrastructure
+    force: target
+    dates:
+      - {year: 2031, mark: priority, when: "2031", text: "Move the important systems. The earlier target was 2035, and the Presidential Office wants to go faster than 2031 where it can."}
+    claim_note: The Presidential Office release gives 2031. The scope and the earlier target come from the Yonhap report; the NIS drafts were not read.
+    note: The NIS guides are drafts, due to be final in the first half of 2027. The scope and the change from 2035 come from a news agency report, not from the NIS documents, which we did not read. We could not establish whether 2035 still applies to other systems.
+    sources:
+      - {name: "Presidential Office, 11 December 2026 (in Korean)", url: "https://www.president.go.kr/actually/4c4hz7GJ"}
+      - {name: "Yonhap, 16 November 2026 (in Korean)", url: "https://www.yna.co.kr/view/AKR20261116067000017"}
+
+  - id: united-kingdom
+    place: United Kingdom
+    body: National Cyber Security Centre (NCSC)
+    applies_to: All organisations, large ones and critical infrastructure above all
+    force: recommended
+    dates:
+      - {year: 2028, mark: step, when: By 2028, text: "Have set goals, found where cryptography is used, and written a first plan."}
+      - {year: 2031, mark: priority, when: By 1 January 2031, text: Have done the highest-priority work.}
+      - {year: 2035, mark: all, when: By 2035, text: "Have moved all systems, services and products."}
+    note: The guidance says "by 2031". An NCSC statement of 2 December 2026 gives the day.
+    sources:
+      - {name: "NCSC, migration timelines", url: "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"}
+      - {name: "NCSC, 2 December 2026", url: "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography"}
+
+  - id: us-agencies
+    place: United States, civilian agencies
+    short: US, agencies
+    body: White House and Office of Management and Budget (OMB)
+    applies_to: Federal agencies, except national security systems
+    force: required
+    dates:
+      - {year: 2030, mark: priority, when: 31 December 2030, text: High-value assets and high-impact systems use post-quantum key establishment.}
+      - {year: 2031, mark: priority, when: 31 December 2031, text: The same systems use post-quantum signatures.}
+      - {year: 2035, mark: all, when: By 2035, text: "The remaining systems have moved, as risk and available products allow."}
+    note: The OMB memo is from June 2026 and tells agencies to align with NIST. NIST has since moved its own general cut-off to the end of 2032. We found no newer OMB date.
+    sources:
+      - {name: "Executive Order 14412, June 2026", url: "https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks"}
+      - {name: "OMB memorandum M-26-15 (PDF)", url: "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf"}
+
+  - id: us-national-security
+    place: United States, national security systems
+    short: US, national security
+    body: National Security Agency (NSA)
+    applies_to: National security systems and the products sold for them
+    force: required
+    dates:
+      - {year: 2027, mark: step, when: 1 January 2027, text: New purchases must use the CNSA 2.0 algorithms.}
+      - {year: 2030, mark: step, when: 31 December 2030, text: "Equipment and services that cannot support them are phased out, unless an exception is granted."}
+      - {year: 2031, mark: all, when: 31 December 2031, text: "The algorithms are mandatory, unless otherwise noted."}
+    sources:
+      - {name: "NSA, CNSA 2.0 questions and answers, version 2.2 (PDF)", url: "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"}
+
+  - id: us-nist
+    place: United States, NIST standards
+    short: US, NIST
+    body: National Institute of Standards and Technology (NIST)
+    applies_to: Which algorithms the US standards allow, and so many products used elsewhere
+    force: standard
+    dates:
+      - {year: 2027, mark: step, when: 31 December 2027, text: "Elliptic curves smaller than 384 bits, such as P-256, are disallowed for new use after this date."}
+      - {year: 2028, mark: step, when: 31 December 2028, text: "RSA of 2048 bits or more, and P-384 and larger curves, are deprecated after this date."}
+      - {year: 2032, mark: all, when: 31 December 2032, text: Quantum-vulnerable public-key algorithms are generally disallowed after this date.}
+    note: Published on 30 December 2026. It replaces the 2030 and 2035 dates in NIST IR 8547.
+    sources:
+      - {name: "NIST, Cryptographic Algorithm Transitions", url: "https://csrc.nist.gov/projects/crypto-transitions/timelines"}
