@@ -12,3 +12,7 @@
   title: Methodology
   url: /methodology/
   note: "The page said cryptography timelines are out of scope, although the table of government deadlines was published on 31 December 2026. It now says that the site lists published deadlines and does not predict when cryptography will be broken. About says the same."
+- date: 2027-01-01
+  title: How this site is built
+  url: /colophon/
+  note: "Says that the accessibility audit has been repeated on the December 2026 design. The page still said that it had not."

@@ -230,6 +230,14 @@ claims:
     status: derived
     note: Automated rules only. Not a statement of conformance to WCAG, which needs manual and assistive-technology testing.
 
+  - id: axe-audit-january-2027
+    claim: "All 50 pages in the sitemap pass axe-core 4.10.3's default rules at 1280 and 390 pixels wide, in a light and a dark theme."
+    where: [/colophon/]
+    source: "An audit run on 1 January 2027 on a local build of the redesigned site"
+    url:
+    status: derived
+    note: Automated rules only. Not a statement of conformance to WCAG, which needs manual and assistive-technology testing.
+
   - id: bell-experiments
     claim: "Experiments with entangled photons established the violation of Bell inequalities; the 2022 Nobel Prize in Physics went to Aspect, Clauser and Zeilinger for them."
     where: [/learn/entanglement/]

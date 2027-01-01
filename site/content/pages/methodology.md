@@ -83,8 +83,8 @@ mean that the author has checked every number against its source a second time.
 An assistant can misread a source and sound sure of it, so the link to the source
 is there to be used.
 
-The site also writes about Anthropic: one brief and one essay cover a quantum
-algorithm the company published. Anthropic has no say in what appears here and
+The site also writes about Anthropic: several pages cover a quantum algorithm and
+security weaknesses the company reported. Anthropic has no say in what appears here and
 does not pay for it, but a reader should know that its product helped to write
 about it.
 

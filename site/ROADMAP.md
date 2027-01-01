@@ -1,3 +1,75 @@
+# Roadmap, version 4
+
+Written 1 January 2027, after an outside review of the public pages. The aim is
+narrower than "a reference for the whole field": be the best source on two
+things, whether error correction works yet (the Reality Board) and what has to
+move to post-quantum cryptography by when. Version 3 is kept below. The doctrine
+still wins over both.
+
+Every phase has a test for being finished. Nothing merges to `main` without the
+editor.
+
+## Phase 1: say what is true (January 2027)
+
+- [x] Disclose the AI assistant, and that its maker is a subject of the site
+- [x] Bring the stated scope in line with the deadlines table
+- [x] Repeat the accessibility audit on the new design and record it
+- [x] Correct the resource estimates on board question 4 and in one essay
+- [x] Log changes to pages that had no record (`data/page_changes.yml`)
+- [ ] Search Console: submit the sitemap, inspect the home page and any old
+      addresses (needs the editor's account)
+- [ ] A reading of the home page, the board and one lesson with a screen reader
+
+Done when no page describes the site differently from how it is made.
+
+## Phase 2: data that can be cited (January 2027)
+
+- [x] `/data/`: the board, the claims and the deadlines as JSON and CSV
+- [x] A permanent id for every claim
+- [x] Evidence on every board question, marked peer-reviewed or preprint
+- [ ] A licence for the data and the text (editor's decision; CC BY 4.0 is usual)
+- [ ] DOIs through Zenodo, after the licence (needs the editor's account)
+- [ ] Read the full text behind the claims that rest on an abstract, the ones on
+      the board first
+
+Done when a paper could cite a fixed version of any file here.
+
+## Phase 3: the error-correction experiments (February to March 2027)
+
+- [ ] One table of experiments, not of companies: platform, code, distance,
+      physical and logical qubits, cycles, logical error rate with its unit,
+      post-selection, real-time decoding, review status, limits
+- [ ] Start with 15 papers, each read in full. A number the paper does not give is
+      "not reported", never zero or a guess
+- [ ] No ranking, and no sorting by qubit count. Different protocols are not
+      compared in one column without their conditions
+- [ ] The same JSON and CSV export, and links from the board
+
+Done when every number has a unit, its conditions and a place in the paper.
+
+## Phase 4: outside eyes (start asking now, results by April 2027)
+
+- [ ] Two or three named reviewers for the board and the core lessons, with date,
+      scope and interests, published with their consent
+- [ ] Five beginners: can they say what the site is, find lesson 1 and add an
+      error to the model, each without help?
+- [ ] A monthly board review that is recorded even when nothing changes
+
+Done when at least one page carries a review by someone other than the editor.
+
+## Considered and not taken up
+
+- **A post-quantum readiness tool.** It would sit close to consulting, which the
+  doctrine excludes. A checklist inside the existing lesson is enough.
+- **A German edition.** The site is English only, and one person cannot keep two
+  languages correct.
+- **Filters on the board.** It has four questions.
+- **A newsletter.** The feeds do this without holding anyone's address.
+- **A page on quantum against AI-assisted cryptanalysis.** The essay on the end of
+  2026 covers it; extend that when there is something new.
+
+---
+
 # Roadmap, version 3
 
 Written 22 October 2026. The aim: a publication that reads like 2026, uses the
