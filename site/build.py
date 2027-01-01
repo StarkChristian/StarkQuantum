@@ -494,6 +494,7 @@ TOPIC_OF = {
     "error-correction-in-one-page": "error-correction",
     "reading-a-hardware-spec-sheet": "reading-claims",
     "what-quantum-computers-are-for": "applications",
+    "reading-a-resource-estimate": "reading-claims",
     "physical-qubit-is-not-a-computer": "reading-claims",
     "what-a-logical-qubit-actually-is": "error-correction",
     "how-to-read-a-quantum-claim": "reading-claims",

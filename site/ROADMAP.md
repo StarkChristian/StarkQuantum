@@ -126,7 +126,7 @@ advertising, no tracking, no monetisation, no futurist artwork, English only.
 **Explainers**
 - [ ] Threshold explorer: toggle distances; add a second decoder (union-find) and
       an unequal-noise model and show how far the crossing moves
-- [ ] A lesson on reading a resource estimate
+- [x] A lesson on reading a resource estimate (1 January 2027)
 
 **Post-quantum section (`/pqc/`, merged 8 November 2026)**
 - [x] Four lessons, ten glossary entries and a reading list, re-checked against
