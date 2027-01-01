@@ -44,7 +44,7 @@ Done when a paper could cite a fixed version of any file here.
 - [x] No ranking, and no sorting by qubit count. Different protocols are not
       compared in one column without their conditions
 - [x] The same JSON and CSV export, and links from the board
-- [ ] Add the experiments known to be missing: arXiv:2112.13505 and
+- [x] Add the experiments known to be missing: arXiv:2112.13505 and
       arXiv:2211.09116
 
 Done when every number has a unit, its conditions and a place in the paper.

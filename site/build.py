@@ -387,7 +387,7 @@ def deadline_claims(deadlines: dict) -> list[dict]:
 
 
 EXPERIMENTS_URL = "/experiments/"
-EXPERIMENTS_SUMMARY = ("Fifteen experiments that kept encoded information alive with repeated error correction: "
+EXPERIMENTS_SUMMARY = ("Seventeen experiments that kept encoded information alive with repeated error correction: "
                        "the code, its size, the error it reached, and under which conditions.")
 EXPERIMENT_FACTS = ("code", "distance", "physical", "logical", "cycles", "result",
                     "decoding_note", "discards_note", "size_effect")

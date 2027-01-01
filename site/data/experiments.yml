@@ -10,6 +10,8 @@
 checked_on: 2027-01-01
 changes:
   - date: 2027-01-01
+    note: "Added two experiments that the first version named as missing: a distance-3 surface code on Zuchongzhi 2.1 (arXiv:2112.13505) and a cavity qubit past break-even (arXiv:2211.09116)."
+  - date: 2027-01-01
     note: "First version, with 15 experiments. The numbers come from the full text of each paper, not from abstracts."
 entries:
   - id: steane-trapped-ion-2021
@@ -58,6 +60,29 @@ entries:
     size_effect: ["Only one code size was run.", p. 1]
     limits: "The error rate applies to the runs that were kept. With every run counted it is 5.4(1)% and 4.9(2)% (p. 35)."
 
+  - id: surface-zuchongzhi-2021
+    short: "Surface code, distance 3"
+    platform: Superconducting qubits
+    machine: "Zuchongzhi 2.1 processor"
+    group: "University of Science and Technology of China, which built the machine"
+    title: "Realization of an error-correcting surface code with superconducting qubits"
+    read: 2112.13505v2
+    released: 2021-12-27
+    kind: peer-reviewed
+    journal: "Physical Review Letters 129, 030501 (2022)"
+    code: ["Surface code", p. 1]
+    distance: ["3", p. 1]
+    physical: ["17", "p. 2: 9 data, 8 measurement"]
+    logical: ["1", p. 2]
+    cycles: ["up to 11", p. 3]
+    result: ["26% error per cycle, the same for the two kinds of stored state", "p. 4, figure 5"]
+    decoding: after
+    decoding_note: ["Corrections are applied in post-processing, with minimum-weight perfect matching.", "p. 1, 5"]
+    discards: not-stated
+    discards_note: ["For the corrected figure the paper does not say. A separate test, over up to 5 cycles, drops every run with a detected error. It reaches about 3%, but that is error detection, not correction.", p. 4]
+    size_effect: ["Only one code size was run.", p. 2]
+    limits: "Correction lowered the error from 32% and 33% to 26% (p. 4). The authors say the error is still higher than the physical one (p. 5)."
+
   - id: surface-sycamore-2022
     short: "Surface code, distance 5"
     platform: Superconducting qubits
@@ -80,6 +105,29 @@ entries:
     discards_note: ["No selection on leakage or high-energy events.", p. 5]
     size_effect: ["The average of four distance-3 codes was 3.028(23)%, so the larger code was about 4% better.", p. 5]
     limits: "Two of the distance-3 codes did slightly better than the distance-5 code on their own (p. 5)."
+
+  - id: gkp-cavity-2022
+    short: "GKP qubit in a cavity"
+    platform: Microwave cavity
+    machine: "Microwave cavity with a superconducting ancilla qubit"
+    group: "Yale University and partners"
+    title: "Real-time quantum error correction beyond break-even"
+    read: 2211.09116v1
+    released: 2022-11-16
+    kind: peer-reviewed
+    journal: "Nature 616, 50 (2023)"
+    code: ["Gottesman-Kitaev-Preskill code, held in one cavity", p. 1]
+    distance: ["does not apply", "p. 1: one cavity, no lattice"]
+    physical: ["does not apply", "p. 1: one cavity and one ancilla qubit"]
+    logical: ["1", p. 1]
+    cycles: ["at least 100,000, as the paper counts them", p. 5]
+    result: ["Lifetime of 1.82 ms at best, which is 2.27(7) times the best physical qubit in the system", "p. 4, 5"]
+    decoding: live
+    decoding_note: ["Each cycle includes measurement, real-time processing and feedback.", "p. 1, 3"]
+    discards: not-stated
+    discards_note: ["For the best figure the paper does not say. While the circuit was being tuned, runs with a bad starting state were left out. A separate test that selects runs is reported apart.", "p. 6, 22, 32"]
+    size_effect: ["There is no larger version of this code in the paper to compare with.", p. 1]
+    limits: "This is the highest gain reached. Over a week the median was 2.0 (p. 40). The comparison is with a qubit in the same cavity without a code (0.80 ms, p. 4). The longest run followed the error checks, not the lifetime, and the paper often counts half-cycles of 4.9 µs as cycles (p. 3, 32)."
 
   - id: binomial-cavity-2022
     short: "Binomial code in a cavity"
