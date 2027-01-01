@@ -1,6 +1,10 @@
 # Dated changes to pages that keep no record of their own: About, Methodology,
 # the colophon and the index pages. Shown on /corrections/. Newest first.
 - date: 2027-01-01
+  title: Data
+  url: /data/#licence
+  note: "The text, diagrams and data files are now under CC BY 4.0. The code stays under the MIT licence."
+- date: 2027-01-01
   title: Claims register
   url: /claims/
   note: "Eighteen entries that rested on an abstract, a title or memory were checked against the full text of the paper. Ten were reworded and every note now says what was read and where."

@@ -27,7 +27,7 @@ Done when no page describes the site differently from how it is made.
 - [x] `/data/`: the board, the claims and the deadlines as JSON and CSV
 - [x] A permanent id for every claim
 - [x] Evidence on every board question, marked peer-reviewed or preprint
-- [ ] A licence for the data and the text (editor's decision; CC BY 4.0 is usual)
+- [x] A licence for the data and the text: CC BY 4.0, decided on 1 January 2027
 - [ ] DOIs through Zenodo, after the licence (needs the editor's account)
 - [x] Read the full text behind the claims that rest on an abstract, the ones on
       the board first. Two IACR papers are left: the site blocks automated download

@@ -55,4 +55,6 @@ Discussions are welcome once enabled.
 
 ## License
 
-MIT License. Content is provided for educational purposes.
+- **Code:** [MIT](LICENSE)
+- **Text, diagrams and data:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- **Fonts:** SIL Open Font License 1.1, with the licence texts next to the files in `site/static/fonts/`.

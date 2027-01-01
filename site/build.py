@@ -784,7 +784,9 @@ def write_data(cells: list[dict], claims: dict, deadlines: dict, experiments: di
 
     def save(name: str, page: str, about: str, updated, key: str, rows: list[dict]) -> None:
         doc = {"schema_version": 1, "name": about, "page": base + page,
-               "updated": str(updated), "methodology": base + "/methodology/", key: rows}
+               "updated": str(updated), "methodology": base + "/methodology/",
+               "license": "https://creativecommons.org/licenses/by/4.0/",
+               "credit": f"{SITE['name']}, {base + page}, CC BY 4.0", key: rows}
         (out / f"{name}.json").write_text(
             json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
