@@ -1,0 +1,358 @@
+# Experiments that kept an encoded memory alive with repeated error correction
+# on real hardware. Every number is as the paper gives it, with its page in the
+# arXiv version named in `read`. A value of "not stated" means we did not find
+# it in the paper; it is never a zero or an estimate of ours. Ordered by first
+# release. Shown on /experiments/ and exported to /data/experiments.*
+#
+# Each fact is [text, place]. An empty place is allowed only for "not stated".
+# decoding: live | after | both | none-needed | not-stated
+# discards: none | start (only runs with a good start are used) | some | not-stated
+checked_on: 2027-01-01
+changes:
+  - date: 2027-01-01
+    note: "First version, with 15 experiments. The numbers come from the full text of each paper, not from abstracts."
+entries:
+  - id: steane-trapped-ion-2021
+    short: "Color code, distance 3"
+    platform: Trapped ions
+    machine: "Honeywell ion-trap processor"
+    group: "Honeywell Quantum Solutions, which built the machine"
+    title: "Realization of real-time fault-tolerant quantum error correction"
+    read: 2107.07505v1
+    released: 2021-07-15
+    kind: peer-reviewed
+    journal: "Physical Review X 11, 041058 (2021)"
+    code: ["[[7,1,3]] color code, also called the Steane code", p. 2]
+    distance: ["3", p. 2]
+    physical: ["10", "p. 2: 7 data, 3 ancilla"]
+    logical: ["1", p. 2]
+    cycles: ["up to 6", "p. 4, figure 3"]
+    result: ["1.75(4)% error per cycle, averaged over six stored states", "p. 5, table I"]
+    decoding: live
+    decoding_note: ["Corrections are worked out and tracked after each cycle, while the circuit runs.", p. 3]
+    discards: not-stated
+    discards_note: ["The paper names no rule for dropping runs, and goes on whether or not the first check passes.", p. 3]
+    size_effect: ["Only one code size was run.", p. 2]
+    limits: "The paper also gives 2.70(6)%, which adds up three types of error (p. 4, 7). Other entries here do not count that way. A cycle takes up to 200 ms (p. 4)."
+
+  - id: surface-eth-2021
+    short: "Surface code, distance 3"
+    platform: Superconducting qubits
+    machine: "17-qubit superconducting device"
+    group: "ETH Zurich and partners"
+    title: "Realizing repeated quantum error correction in a distance-three surface code"
+    read: 2112.03708v1
+    released: 2021-12-07
+    kind: peer-reviewed
+    journal: "Nature 605, 669 (2022)"
+    code: ["Surface code", p. 1]
+    distance: ["3", p. 1]
+    physical: ["17", "p. 1: 9 data, 8 auxiliary"]
+    logical: ["1", p. 1]
+    cycles: ["up to 16", p. 5]
+    result: ["3.2(1)% and 2.9(1)% error per cycle, for the two kinds of stored state", p. 7]
+    decoding: after
+    decoding_note: ["Corrections are applied in postprocessing.", p. 1]
+    discards: some
+    discards_note: ["Runs with detected leakage are rejected. 92% of the data is kept per cycle, so the loss grows with the number of cycles.", p. 7]
+    size_effect: ["Only one code size was run.", p. 1]
+    limits: "The error rate applies to the runs that were kept. With every run counted it is 5.4(1)% and 4.9(2)% (p. 35)."
+
+  - id: surface-sycamore-2022
+    short: "Surface code, distance 5"
+    platform: Superconducting qubits
+    machine: "72-qubit Sycamore device"
+    group: "Google Quantum AI, which built the machine"
+    title: "Suppressing quantum errors by scaling a surface code logical qubit"
+    read: 2207.06431v2
+    released: 2022-07-13
+    kind: peer-reviewed
+    journal: "Nature 614, 676 (2023)"
+    code: ["Surface code", p. 1]
+    distance: ["5", p. 1]
+    physical: ["49", "p. 2: 25 data, 24 measure"]
+    logical: ["1", p. 2]
+    cycles: ["25", p. 1]
+    result: ["2.914(16)% error per cycle", p. 5]
+    decoding: not-stated
+    decoding_note: ["The best figure uses a tensor-network decoder that the paper calls slow but accurate. With a faster decoder it is 3.056(15)%.", "p. 4, 5"]
+    discards: none
+    discards_note: ["No selection on leakage or high-energy events.", p. 5]
+    size_effect: ["The average of four distance-3 codes was 3.028(23)%, so the larger code was about 4% better.", p. 5]
+    limits: "Two of the distance-3 codes did slightly better than the distance-5 code on their own (p. 5)."
+
+  - id: binomial-cavity-2022
+    short: "Binomial code in a cavity"
+    platform: Microwave cavity
+    machine: "Microwave cavity with a superconducting ancilla qubit"
+    group: "Southern University of Science and Technology, Shenzhen, and partners"
+    title: "Beating the break-even point with a discrete-variable-encoded logical qubit"
+    read: 2211.09319v2
+    released: 2022-11-17
+    kind: peer-reviewed
+    journal: "Nature 616, 56 (2023)"
+    code: ["Lowest-order binomial code, held in the photons of one cavity", p. 2]
+    distance: ["does not apply", "p. 2: one cavity, no lattice"]
+    physical: ["does not apply", "p. 2: one cavity and one ancilla qubit"]
+    logical: ["1", p. 2]
+    cycles: ["not stated", ""]
+    result: ["Lifetime of 805(18) µs, about 16% longer than the best physical qubit in the system", "p. 2, 4"]
+    decoding: live
+    decoding_note: ["The correction follows each measurement in real time.", p. 2]
+    discards: start
+    discards_note: ["Runs are selected for a correct starting state. The share kept is not stated.", p. 16]
+    size_effect: ["There is no larger version of this code in the paper to compare with.", p. 2]
+    limits: "The gain is over a qubit in the same cavity (694(10) µs, p. 4). The code does not catch the loss of two photons in one waiting period (p. 3)."
+
+  - id: carbon-trapped-ion-2024
+    short: "Carbon code, distance 4"
+    platform: Trapped ions
+    machine: "Quantinuum H2"
+    group: "Microsoft and Quantinuum, which built the machine"
+    title: "Demonstration of logical qubits and repeated error correction with better-than-physical error rates"
+    read: 2404.02280v3
+    released: 2024-04-02
+    kind: preprint
+    journal: ""
+    code: ["[[12,2,4]] Carbon code", p. 6]
+    distance: ["4", p. 6]
+    physical: ["not stated as one total", "p. 8: two blocks of 12 at a time, plus ancilla"]
+    logical: ["2", p. 6]
+    cycles: ["1 to 3", p. 7]
+    result: ["0.3(1)% error per round, from a fit to three points", p. 8]
+    decoding: not-stated
+    decoding_note: ["For a shorter test with the same code, decoding was done by table lookup after the data were collected. For the repeated correction the paper does not say.", p. 5]
+    discards: some
+    discards_note: ["Runs are selected both before and after. For three rounds, 3,588 of 10,000 runs were kept.", p. 9]
+    size_effect: ["Only one code size was run.", p. 6]
+    limits: "The comparable physical circuit, two CNOT gates, had 0.42(2)% per round. The authors say the difference is not statistically significant (p. 7, 8)."
+
+  - id: surface-willow-2024
+    short: "Surface code, distance 7"
+    platform: Superconducting qubits
+    machine: "105-qubit Google processor"
+    group: "Google Quantum AI, which built the machine"
+    title: "Quantum error correction below the surface code threshold"
+    read: 2408.13687v1
+    released: 2024-08-24
+    kind: peer-reviewed
+    journal: "Nature 638, 920 (2025)"
+    code: ["Surface code", p. 1]
+    distance: ["7", p. 1]
+    physical: ["101", "p. 2: 49 data, 48 measure, 4 for leakage removal"]
+    logical: ["1", p. 2]
+    cycles: ["up to 250", p. 2]
+    result: ["0.143(3)% error per cycle", p. 1]
+    decoding: both
+    decoding_note: ["The distance-7 figure was decoded offline. A distance-5 code on a 72-qubit processor was decoded in real time at 0.35(1)% per cycle, measured over up to 250 cycles. In a separate timing test that decoder kept pace for up to a million cycles.", "p. 2, 6, 22"]
+    discards: not-stated
+    discards_note: ["not stated", ""]
+    size_effect: ["The error fell by a factor of 2.14(2) for each step of two in distance.", p. 1]
+    limits: "Repetition codes on the smaller processor showed rare correlated errors about once an hour, which set a floor (p. 1)."
+
+  - id: cat-repetition-2024
+    short: "Cat qubits in a repetition code, distance 5"
+    platform: Microwave cavity
+    machine: "Five microwave modes with superconducting ancilla qubits"
+    group: "AWS Center for Quantum Computing, which built the device, and partners"
+    title: "Hardware-efficient quantum error correction via concatenated bosonic qubits"
+    read: 2409.13025v2
+    released: 2024-09-19
+    kind: peer-reviewed
+    journal: "Nature 638, 927 (2025)"
+    code: ["Cat qubits inside a repetition code", p. 1]
+    distance: ["5, against phase flips only", "p. 2, 3"]
+    physical: ["9", "p. 3: 5 cat qubits, 4 ancilla transmons"]
+    logical: ["1", p. 7]
+    cycles: ["varied; one data set used 135", "p. 7, 43"]
+    result: ["1.65(3)% error per cycle", p. 1]
+    decoding: after
+    decoding_note: ["Syndromes are decoded after the run, and corrections are applied in software.", "p. 6, 7"]
+    discards: not-stated
+    discards_note: ["not stated", ""]
+    size_effect: ["The two distance-3 sections gave 1.83(3)% and 1.67(4)%. The authors call the distance-5 result comparable to these.", p. 8]
+    limits: "The repetition code corrects phase flips only. Bit flips are suppressed by the cat qubits and are not corrected, so one bit flip anywhere is a logical error (p. 7)."
+
+  - id: gkp-qudit-2024
+    short: "GKP qutrit and ququart in a cavity"
+    platform: Microwave cavity
+    machine: "Microwave cavity with a superconducting ancilla qubit"
+    group: "Yale University"
+    title: "Quantum error correction of qudits beyond break-even"
+    read: 2409.15065v2
+    released: 2024-09-23
+    kind: peer-reviewed
+    journal: "Nature 641, 612 (2025)"
+    code: ["Gottesman-Kitaev-Preskill code for systems of three and four levels", p. 1]
+    distance: ["does not apply", "p. 1: one cavity, no lattice"]
+    physical: ["does not apply", "p. 1: one cavity and one ancilla qubit"]
+    logical: ["1, with 3 or 4 levels", p. 1]
+    cycles: ["not stated", ""]
+    result: ["Lifetime of 886(3) µs for three levels and 620(2) µs for four, which is 1.82(3) and 1.87(3) times the best physical equivalent", "p. 4, 5"]
+    decoding: none-needed
+    decoding_note: ["The protocol corrects on its own and needs only a reset of the ancilla between rounds.", p. 2]
+    discards: not-stated
+    discards_note: ["not stated", ""]
+    size_effect: ["There is no larger code to compare with. More levels did not change the gain much.", p. 6]
+    limits: "The gain is over the same cavity used without a code. A lifetime cannot be read as an error per cycle."
+
+  - id: color-willow-2024
+    short: "Color code, distance 5"
+    platform: Superconducting qubits
+    machine: "72-qubit Willow processor"
+    group: "Google Quantum AI, which built the machine, and partners"
+    title: "Scaling and logic in the color code on a superconducting quantum processor"
+    read: 2412.14256v1
+    released: 2024-12-18
+    kind: peer-reviewed
+    journal: "Nature 645, 614 (2025)"
+    code: ["Color code", p. 1]
+    distance: ["5", p. 2]
+    physical: ["37", "p. 2: 19 data, 18 auxiliary"]
+    logical: ["1", p. 2]
+    cycles: ["up to 29", p. 4]
+    result: ["1.10(2)% error per cycle", p. 4]
+    decoding: not-stated
+    decoding_note: ["A neural-network decoder was used. The paper does not say when it ran.", p. 4]
+    discards: not-stated
+    discards_note: ["not stated for the memory; other parts of the paper do select runs, and say so", "p. 6"]
+    size_effect: ["The distance-3 codes averaged 1.71(3)%, a factor of 1.56(4).", "p. 4, 5"]
+    limits: "There is one step in distance, from 3 to 5."
+
+  - id: ldpc-kunlun-2025
+    short: "Bivariate bicycle code, distance 4"
+    platform: Superconducting qubits
+    machine: "32-qubit Kunlun processor"
+    group: "Zhejiang University, Tsinghua University and partners"
+    title: "Demonstration of low-overhead quantum error correction codes"
+    read: 2505.09684v1
+    released: 2025-05-14
+    kind: peer-reviewed
+    journal: "Nature Physics 22, 308 (2026)"
+    code: ["[[18,4,4]] bivariate bicycle code", p. 3]
+    distance: ["4", p. 1]
+    physical: ["32", "p. 3: 18 data, 14 check"]
+    logical: ["4", p. 1]
+    cycles: ["up to 6", p. 4]
+    result: ["8.91(17)% error per logical qubit per cycle", p. 6]
+    decoding: after
+    decoding_note: ["Inferred errors are corrected in post-processing.", p. 6]
+    discards: some
+    discards_note: ["Any run with detected leakage is rejected. 31.5% of the data is kept after one cycle and 1.0% after six. Without rejection the rate is 10.5% to 11.0%.", "p. 23, 24"]
+    size_effect: ["A second code, [[18,6,3]], gave 7.77(12)%. It is a different code, so this does not show what size does.", p. 6]
+    limits: "The logical error is well above the error of a physical two-qubit gate, about 0.8% (p. 3). What the code gains is size: it needs about a quarter of the qubits of a distance-4 surface code (p. 3)."
+
+  - id: surface-neutral-atom-2025
+    short: "Surface code, distance 5"
+    platform: Neutral atoms
+    machine: "Processor with up to 448 rubidium atoms"
+    group: "Harvard University, MIT, QuEra Computing and partners"
+    title: "A fault-tolerant neutral-atom architecture for universal quantum computation"
+    read: 2506.20661v1
+    released: 2025-06-25
+    kind: peer-reviewed
+    journal: "Nature 649, 39 (2026)"
+    code: ["Surface code", p. 1]
+    distance: ["5", p. 2]
+    physical: ["not stated as one total", "p. 13: a 5 × 5 block of data atoms and five 6 × 6 blocks of ancilla atoms"]
+    logical: ["1", p. 2]
+    cycles: ["4", p. 3]
+    result: ["0.62(3)% error per round", p. 3]
+    decoding: after
+    decoding_note: ["A machine-learning decoder that knows which atoms were lost. All atoms were read at the end of the circuit, so decoding came after.", "p. 3, 13"]
+    discards: start
+    discards_note: ["Only runs in which the atoms were placed correctly at the start are used. No run is dropped after that.", p. 22]
+    size_effect: ["The error was 2.14(13) times lower than at distance 3.", p. 3]
+    limits: "Four rounds is short. The authors note that the threshold can be about 1.15 times worse in theory over many rounds (p. 3)."
+
+  - id: surface-willow-learned-2025
+    short: "Surface code, distance 7, with learned control"
+    platform: Superconducting qubits
+    machine: "Willow processor"
+    group: "Google Quantum AI, which built the machine, and Google DeepMind"
+    title: "Reinforcement learning control of quantum error correction"
+    read: 2511.08493v4
+    released: 2025-11-11
+    kind: preprint
+    journal: ""
+    code: ["Surface code", p. 3]
+    distance: ["7", p. 3]
+    physical: ["not stated", ""]
+    logical: ["1", p. 3]
+    cycles: ["10 to 150", p. 18]
+    result: ["0.0772(9)% error per cycle", p. 3]
+    decoding: after
+    decoding_note: ["Decoded with a neural network, AlphaQubit2, once the data had been taken.", "p. 3, 25"]
+    discards: not-stated
+    discards_note: ["not stated", ""]
+    size_effect: ["The authors give no suppression factor, because only the distance-7 code was tuned and the factor could come out too high.", p. 18]
+    limits: "A distance-5 color code in the same paper reached 0.819(14)% per cycle (p. 3), on a different processor (p. 18)."
+
+  - id: toric-neutral-atom-2026
+    short: "Toric code, distances 4 and 6"
+    platform: Neutral atoms
+    machine: "Ytterbium-atom processor"
+    group: "Atom Computing, which built the machine, and partners"
+    title: "Quantum error correction with the toric code"
+    read: 2606.04079v1
+    released: 2026-06-02
+    kind: preprint
+    journal: ""
+    code: ["[[32,1,(6,4)]] twisted toric code", p. 3]
+    distance: ["6 and 4, one for each type of error", p. 3]
+    physical: ["64", "p. 2: 32 data, 32 ancilla"]
+    logical: ["1", p. 3]
+    cycles: ["up to 8 without reloading atoms, up to 70 with", p. 5]
+    result: ["With atom reloading, 0.64(4)% error per cycle for the Z type of stored state and 3.0(2)% for the X type", "p. 5, 6"]
+    decoding: not-stated
+    decoding_note: ["Minimum-weight matching, weighted for lost atoms. The paper does not say when it ran.", p. 5]
+    discards: not-stated
+    discards_note: ["not stated", ""]
+    size_effect: ["A code of half the size gave 0.63(3)% and 3.4(3)%. In short runs without reloading, the larger code did better: 0.56(1)% against 0.74(1)% for the Z type.", "p. 5, 6"]
+    limits: "In the short runs the larger code does not follow a fixed error per cycle, and the authors advise care in extrapolating (p. 5)."
+
+  - id: surface-nighthawk-2026
+    short: "Surface code, rectangular, distances 6 and 3"
+    platform: Superconducting qubits
+    machine: "IBM Nighthawk r2, used over the cloud"
+    group: "Pacific Northwest National Laboratory and partners"
+    title: "Demonstration of logical error suppression in a surface code memory on a cloud-accessible IBM superconducting processor"
+    read: 2610.23840v1
+    released: 2026-10-16
+    kind: preprint
+    journal: ""
+    code: ["Rotated surface code on rectangular patches", p. 1]
+    distance: ["6 against one type of error, 3 against the other", p. 2]
+    physical: ["not stated for the patches used", "p. 10: the chip has 120"]
+    logical: ["1", p. 2]
+    cycles: ["3 to 13 for the main figure, up to 150 in a separate test", "p. 3, 9"]
+    result: ["0.24% and 0.22% error per round, for the two kinds of stored state", p. 2]
+    decoding: not-stated
+    decoding_note: ["Exact maximum-likelihood decoding. The paper does not say when it ran.", p. 2]
+    discards: none
+    discards_note: ["The main figure uses all 20,000 shots. A separate test that discards 40% is reported apart.", "p. 2, 9"]
+    size_effect: ["From 3 to 6 in the protected distance, the error fell from 0.53% to 0.24% and from 0.52% to 0.22%.", p. 2]
+    limits: "Measured on the patches that did best among those tested (p. 15). Only one distance grew, so this is not a full distance-6 code. With a simpler decoder, the error over rounds 61 to 101 rose to about 0.8%, and most of the advantage was gone (p. 9)."
+
+  - id: color-helios-2026
+    short: "Color code, distance 7"
+    platform: Trapped ions
+    machine: "Quantinuum Helios"
+    group: "Quantinuum, which built the machine"
+    title: "Quantum error correction well below the color code threshold"
+    read: 2610.24077v1
+    released: 2026-10-16
+    kind: preprint
+    journal: ""
+    code: ["Triangular color code", p. 1]
+    distance: ["7", p. 1]
+    physical: ["73", p. 3]
+    logical: ["1", p. 1]
+    cycles: ["20", p. 4]
+    result: ["0.0005% error per cycle, with a range of 0.0003% to 0.0009%", "p. 1, 4: 5 (+4, −2) × 10⁻⁶"]
+    decoding: after
+    decoding_note: ["All decoding was done offline. The authors also timed decoders fast enough for real-time use.", p. 4]
+    discards: not-stated
+    discards_note: ["not stated", ""]
+    size_effect: ["Distances 3, 5 and 7 gave 0.055%, 0.0038% and 0.0005%, a factor of about 12 for each step.", p. 1]
+    limits: "The distance-7 figure rests on 3 failures in 29,000 runs, all at 20 cycles (p. 4)."

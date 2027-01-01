@@ -4,7 +4,7 @@ question: Stable, repeated error correction below threshold
 status: early
 status_label: Early
 reviewed: 2026-11-08
-plain: "Encoding can now make errors rarer as the code grows, on two kinds of machine, but for seconds rather than hours."
+plain: "Encoding can now make errors rarer as the code grows, on three kinds of machine, but for seconds rather than hours."
 evidence:
   - name: "Quantum error correction below the surface code threshold, Nature 638, 920 (2025), arXiv:2408.13687"
     url: https://arxiv.org/abs/2408.13687
@@ -14,7 +14,14 @@ evidence:
     url: https://arxiv.org/abs/2610.24077
     kind: preprint
     shows: "On a trapped-ion processor, color codes of distance 3, 5 and 7 gave a factor of about 12 per step."
+  - name: "A fault-tolerant neutral-atom architecture for universal quantum computation, Nature 649, 39 (2026), arXiv:2506.20661"
+    url: https://arxiv.org/abs/2506.20661
+    kind: peer-reviewed
+    shows: "On neutral atoms, a distance-5 surface code had 2.14 times less error per round than distance 3, over four rounds."
 changes:
+  - date: 2027-01-01
+    summary: "The summary now says three kinds of machine, not two. Neutral atoms were missing. The answer stays Early."
+    note: "Wording and evidence corrected while making the table of experiments. A neutral-atom experiment (arXiv:2506.20661, Nature 649, 39) had shown a lower error at distance 5 than at distance 3, over four rounds, and the board did not list it. The answer was not reviewed again and stays Early."
   - date: 2026-11-08
     summary: "A trapped-ion color-code preprint (arXiv:2610.24077) shows below-threshold suppression on a second platform, but not operation over hours. The answer stays Early."
     note: "Raised 8 November, reviewed 8 November, not applied. A preprint (arXiv:2610.24077) reports below-threshold color-code operation on a trapped-ion processor at distances 3, 5 and 7, with error suppression of about 12 per distance step. That is a second platform, with a suppression factor of about 12 against 2.14 for the earlier surface-code memory (arXiv:2408.13687), but it is a preprint, it uses a different code from the surface code, and the abstract does not report operation over hours. The answer stays Early."
@@ -36,7 +43,8 @@ whether any of this scales.
 
 There is now published work in which increasing the code distance lowered the
 logical error rate, on real hardware, over repeated correction cycles. That is
-a genuine result and it is why this cell reads early rather than not yet.
+a genuine result and it is why this cell reads early rather than not yet. The
+[table of experiments](/experiments/) gives the conditions behind each number.
 
 What it is not is a solved problem. The demonstrations are short relative to the
 duration of a real computation, they run on a small number of logical qubits,

@@ -386,6 +386,70 @@ def deadline_claims(deadlines: dict) -> list[dict]:
     } for e in deadlines["entries"]]
 
 
+EXPERIMENTS_URL = "/experiments/"
+EXPERIMENTS_SUMMARY = ("Fifteen experiments that kept encoded information alive with repeated error correction: "
+                       "the code, its size, the error it reached, and under which conditions.")
+EXPERIMENT_FACTS = ("code", "distance", "physical", "logical", "cycles", "result",
+                    "decoding_note", "discards_note", "size_effect")
+
+
+def load_experiments() -> dict:
+    """Error-correction memory experiments, from data/experiments.yml.
+
+    Every fact is a pair of text and place in the paper. Only a fact the paper
+    does not state may go without a place.
+    """
+    name = "data/experiments.yml"
+    try:
+        data = yaml.safe_load((ROOT / name).read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        fail(name, f"cannot read: {exc}")
+        return {"entries": [], "checked_on": dt.date.today(), "changes": []}
+    seen = set()
+    for e in data["entries"]:
+        label = e.get("id", "?")
+        for field in ("id", "short", "platform", "machine", "group", "title", "read",
+                      "released", "kind", "limits"):
+            if not e.get(field):
+                fail(name, f"{label} is missing '{field}'")
+        if label in seen:
+            fail(name, f"{label} is used twice")
+        seen.add(label)
+        if e.get("kind") not in EVIDENCE_KINDS:
+            fail(name, f"{label} has unknown kind '{e.get('kind')}'")
+        if e.get("kind") == "peer-reviewed" and not e.get("journal"):
+            fail(name, f"{label} is peer-reviewed but names no journal")
+        if e.get("decoding") not in {"live", "after", "both", "none-needed", "not-stated"}:
+            fail(name, f"{label} has unknown decoding '{e.get('decoding')}'")
+        if e.get("discards") not in {"none", "start", "some", "not-stated"}:
+            fail(name, f"{label} has unknown discards '{e.get('discards')}'")
+        for field in EXPERIMENT_FACTS:
+            fact = e.get(field)
+            if not isinstance(fact, list) or len(fact) != 2 or not fact[0]:
+                fail(name, f"{label}: '{field}' must be a text and its place")
+            elif not fact[1] and fact[0] != "not stated":
+                fail(name, f"{label}: '{field}' has no place in the paper")
+        e["url"] = f"https://arxiv.org/abs/{e['read']}"
+    if [e["released"] for e in data["entries"]] != sorted(e["released"] for e in data["entries"]):
+        fail(name, "entries must be in order of first release")
+    return data
+
+
+def experiment_claims(experiments: dict) -> list[dict]:
+    """One entry per experiment for the claims register."""
+    return [{
+        "id": f"experiment-{e['id']}",
+        "claim": f"{e['short']}, {e['machine']}: {e['result'][0]}.",
+        "where": [EXPERIMENTS_URL],
+        "source": f"{e['title']}, arXiv:{e['read']}" + (f", {e['journal']}" if e["journal"] else ""),
+        "url": e["url"],
+        "status": "checked",
+        "checked_on": experiments["checked_on"],
+        "note": f"Taken from the full text, {e['result'][1]}. "
+                + ("Peer reviewed." if e["kind"] == "peer-reviewed" else "A preprint."),
+    } for e in experiments["entries"]]
+
+
 # Listed on /tools/, and the first three on the home page.
 TOOLS = [
     {"url": "/overhead/", "title": "Overhead calculator",
@@ -483,6 +547,9 @@ def group_topics(essays, briefs, lessons) -> list[dict]:
             "summary": item.get("summary") or item.get("source_name", "")})
     for tool in TOOLS:
         groups[tool["topic"]].append({**tool, "kind_label": "Tool", "level": ""})
+    groups["error-correction"].append({
+        "url": EXPERIMENTS_URL, "title": "Error-correction experiments",
+        "kind_label": "Table", "level": "", "summary": EXPERIMENTS_SUMMARY})
     groups["cryptography"].append({
         "url": DEADLINES_URL, "title": "Post-quantum deadlines by country",
         "kind_label": "Table", "level": "", "summary": DEADLINES_SUMMARY})
@@ -699,7 +766,7 @@ def load_reality() -> list[dict]:
     return cells
 
 
-def write_data(cells: list[dict], claims: dict, deadlines: dict) -> None:
+def write_data(cells: list[dict], claims: dict, deadlines: dict, experiments: dict) -> None:
     """The registers as files, written from the same records as the pages.
 
     Dates are those of the records, never of the build, so a rebuild without a
@@ -768,6 +835,23 @@ def write_data(cells: list[dict], claims: dict, deadlines: dict) -> None:
         "checked_on": e["checked_on"], "sources": " ".join(s["url"] for s in e["sources"]),
     } for e in entries for d in e["dates"]])
 
+    runs = [{
+        "id": e["id"], "url": f"{base}{EXPERIMENTS_URL}#{e['id']}", "name": e["short"],
+        "platform": e["platform"], "machine": e["machine"], "group": e["group"],
+        "paper": text(e["title"]), "paper_url": e["url"], "version_read": e["read"],
+        "journal": e["journal"], "first_released": str(e["released"]), "kind": e["kind"],
+        "decoding": e["decoding"], "discards": e["discards"],
+        **{f: {"text": text(e[f][0]), "place": text(e[f][1])} for f in EXPERIMENT_FACTS},
+        "limits": text(e["limits"]), "checked_on": str(experiments["checked_on"]),
+    } for e in experiments["entries"]]
+    save("experiments", EXPERIMENTS_URL, "Error-correction experiments",
+         experiments["checked_on"], "experiments", runs)
+    save_csv("experiments", [
+        {k: v for key, value in r.items() for k, v in (
+            ((key, value["text"]), (f"{key}_place", value["place"]))
+            if isinstance(value, dict) else ((key, value),))}
+        for r in runs])
+
 
 def claims_date(claims: dict):
     """The newest date on which a claim in the register was checked."""
@@ -790,7 +874,7 @@ def load_page_changes() -> list[dict]:
     return changes
 
 
-def collect_corrections(essays, briefs, lessons, cells, deadlines, page_changes) -> list[dict]:
+def collect_corrections(essays, briefs, lessons, cells, deadlines, experiments, page_changes) -> list[dict]:
     """Every dated change after publication, newest first.
 
     Entries whose note only records first publication are left out. Each source
@@ -822,6 +906,9 @@ def collect_corrections(essays, briefs, lessons, cells, deadlines, page_changes)
     for c in deadlines.get("changes") or []:
         out.append(entry(c["date"], "Table", "Post-quantum deadlines by country",
                          DEADLINES_URL, c["note"], c.get("editorial"), c.get("summary")))
+    for c in experiments.get("changes") or []:
+        out.append(entry(c["date"], "Table", "Error-correction experiments",
+                         EXPERIMENTS_URL, c["note"], c.get("editorial"), c.get("summary")))
     for c in page_changes:
         out.append(entry(c["date"], "Page", c["title"], c["url"], c["note"],
                          c.get("editorial"), c.get("summary")))
@@ -1069,6 +1156,8 @@ def main() -> int:
     claims = load_claims()
     deadlines = load_deadlines()
     claims["claims"] += deadline_claims(deadlines)
+    experiments = load_experiments()
+    claims["claims"] += experiment_claims(experiments)
     cells = load_reality()
     sources = load_sources()
     page_changes = load_page_changes()
@@ -1126,7 +1215,7 @@ def main() -> int:
 
     write_og_images(essays, briefs, lessons)
 
-    corrections = collect_corrections(essays, briefs, lessons, cells, deadlines, page_changes)
+    corrections = collect_corrections(essays, briefs, lessons, cells, deadlines, experiments, page_changes)
     updates = [u for u in corrections if not u["editorial"]][:3]
     latest = sorted(essays + briefs, key=lambda i: i["published"], reverse=True)[:7]
     write(env, "/", "home.html", latest=latest, cells=cells, start_here=start_here,
@@ -1169,10 +1258,11 @@ def main() -> int:
     write(env, "/decoder/", "decoder.html")
     write(env, "/claims/", "claims.html", claims=claims["claims"],
           checked_on=claims["checked_on"])
-    write_data(cells, claims, deadlines)
+    write_data(cells, claims, deadlines, experiments)
+    write(env, EXPERIMENTS_URL, "experiments.html", summary=EXPERIMENTS_SUMMARY, **experiments)
     write(env, "/data/", "data.html", counts={
         "questions": len(cells), "claims": len(claims["claims"]),
-        "authorities": len(deadlines["entries"])})
+        "authorities": len(deadlines["entries"]), "experiments": len(experiments["entries"])})
     write(env, "/learn/", "learn_index.html", lessons=learn_lessons)
     write(env, "/pqc/", "pqc_index.html", page=pqc_page, lessons=pqc_lessons,
           deadlines_summary=DEADLINES_SUMMARY)
@@ -1287,6 +1377,7 @@ def main() -> int:
         ("/learn/", newest([l["reviewed"] or l["published"] for l in learn_lessons])),
         ("/pqc/", newest([l["reviewed"] or l["published"] for l in pqc_lessons] + [pqc_page["updated"]])),
         (DEADLINES_URL, newest([deadlines["checked_on"]])),
+        (EXPERIMENTS_URL, newest([experiments["checked_on"]])),
         ("/tools/", dt.date(2026, 12, 31)),
         ("/practice/", newest([l["reviewed"] or l["published"] for l in lessons])),
         ("/topics/", newest(essay_dates + brief_dates + [l["reviewed"] or l["published"] for l in lessons])),

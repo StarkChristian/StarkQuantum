@@ -36,14 +36,16 @@ Done when a paper could cite a fixed version of any file here.
 
 ## Phase 3: the error-correction experiments (February to March 2027)
 
-- [ ] One table of experiments, not of companies: platform, code, distance,
+- [x] One table of experiments, not of companies: platform, code, distance,
       physical and logical qubits, cycles, logical error rate with its unit,
       post-selection, real-time decoding, review status, limits
-- [ ] Start with 15 papers, each read in full. A number the paper does not give is
+- [x] Start with 15 papers, each taken from the full text. A number the paper does not give is
       "not reported", never zero or a guess
-- [ ] No ranking, and no sorting by qubit count. Different protocols are not
+- [x] No ranking, and no sorting by qubit count. Different protocols are not
       compared in one column without their conditions
-- [ ] The same JSON and CSV export, and links from the board
+- [x] The same JSON and CSV export, and links from the board
+- [ ] Add the experiments known to be missing: arXiv:2112.13505 and
+      arXiv:2211.09116
 
 Done when every number has a unit, its conditions and a place in the paper.
 

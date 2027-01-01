@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Error-correction experiments — {{ site.name }}{% endblock %}
+{% block description %}{{ summary }}{% endblock %}
+
+{% set discard_text = {"none": "No", "start": "At the start only", "some": "Yes", "not-stated": "Not stated"} %}
+{% set decode_text = {"live": "During the run", "after": "After the run", "both": "Both, in separate runs", "none-needed": "Not needed", "not-stated": "Time not stated"} %}
+{% macro fact(f) %}{{ f[0] }}{% if f[1] %} <span class="ex-place">{{ f[1] }}</span>{% endif %}{% endmacro %}
+
+{% block content %}
+<div class="wrap prose dl-part">
+  <h1>Error-correction experiments</h1>
+  <p class="standfirst">
+    What each experiment stored, how long it kept it, the error it reached, and
+    the conditions behind that number. Every figure has its page in the paper.
+  </p>
+  <p>
+    Each of these experiments kept encoded information alive on real hardware by
+    correcting it again and again. They are listed by date. They are not ranked,
+    because the numbers do not measure the same thing: an error of 3% that
+    counts every run is a different result from one that leaves out the runs
+    that went wrong.
+  </p>
+
+  <h2 id="overview">Overview</h2>
+  <p>“Not stated” means we searched the full text of the paper and did not find it. It does not mean zero.</p>
+</div>
+<div class="wrap">
+  <div class="table-scroll ex-scroll" role="group" aria-label="Overview table" tabindex="0">
+  <table class="ex-grid">
+    <caption class="visually-hidden">Error-correction experiments in order of first release. Conditions and limits follow below the table.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Experiment</th>
+        <th scope="col">Released</th>
+        <th scope="col">Result</th>
+        <th scope="col">Physical qubits</th>
+        <th scope="col">Logical qubits</th>
+        <th scope="col">Cycles</th>
+        <th scope="col">Runs left out?</th>
+        <th scope="col">Published</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in entries %}
+      <tr>
+        <th scope="row"><a href="#{{ e.id }}">{{ e.short }}</a><span class="dl-force">{{ e.platform }}</span></th>
+        <td>{{ e.released.year }}</td>
+        <td>{{ e.result[0] }}</td>
+        <td>{{ e.physical[0] }}</td>
+        <td>{{ e.logical[0] }}</td>
+        <td>{{ e.cycles[0] }}</td>
+        <td>{{ discard_text[e.discards] }}</td>
+        <td>{{ "Peer reviewed" if e.kind == "peer-reviewed" else "Preprint" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="wrap prose dl-part">
+  <h2 id="reading">How to read a result</h2>
+  <ul>
+    <li><strong>Error per cycle</strong> is the chance that the stored information is spoiled in one round of correction. A cycle takes about a microsecond on a superconducting chip and up to 200 milliseconds in one ion trap here, so the same error per cycle can mean very different lifetimes.</li>
+    <li><strong>Runs left out</strong> means that some runs were thrown away before the error was worked out. This lowers the error, and it costs more runs as circuits grow. “At the start only” means that runs with a bad start were set aside, and every run after that counts.</li>
+    <li><strong>Decoding after the run</strong> is enough to show that a code can store information. A computation also needs answers while it is running. <a href="/decoder/">Why that is hard</a>.</li>
+    <li><strong>Larger and smaller codes</strong> compared on one machine are the best evidence here. That a larger code does better is the sign of being <a href="/threshold/">below the threshold</a>.</li>
+  </ul>
+  <p>Figures in brackets are the uncertainty in the last digits, so 1.75(4)% means 1.75% give or take 0.04.</p>
+
+  <h2 id="details">Each experiment</h2>
+</div>
+<div class="wrap dl-list">
+  {% for e in entries %}
+  <section class="dl-entry" id="{{ e.id }}">
+    <div class="dl-who">
+      <h3>{{ e.short }}</h3>
+      <p>{{ e.platform }}</p>
+      <p>{{ e.machine }}</p>
+      <p><span class="dl-label">Run by</span> {{ e.group }}</p>
+      <p><span class="dl-label">First released</span> {{ e.released | longdate }}</p>
+    </div>
+    <div class="dl-what">
+      <dl>
+        <div><dt>Result</dt><dd>{{ fact(e.result) }}</dd></div>
+        <div><dt>Code</dt><dd>{{ fact(e.code) }}</dd></div>
+        <div><dt>Distance</dt><dd>{{ fact(e.distance) }}</dd></div>
+        <div><dt>Physical qubits</dt><dd>{{ fact(e.physical) }}</dd></div>
+        <div><dt>Logical qubits</dt><dd>{{ fact(e.logical) }}</dd></div>
+        <div><dt>Cycles</dt><dd>{{ fact(e.cycles) }}</dd></div>
+        <div><dt>Decoding</dt><dd>{{ decode_text[e.decoding] }}.{% if e.decoding_note[1] %} {{ fact(e.decoding_note) }}{% endif %}</dd></div>
+        <div><dt>Runs left out</dt><dd>{{ discard_text[e.discards] }}.{% if e.discards_note[1] %} {{ fact(e.discards_note) }}{% endif %}</dd></div>
+        <div><dt>Against other sizes</dt><dd>{{ fact(e.size_effect) }}</dd></div>
+        <div><dt>Limits</dt><dd>{{ e.limits }}</dd></div>
+      </dl>
+      <p class="dl-source"><a href="{{ e.url }}" rel="noopener">{{ e.title }}, arXiv:{{ e.read }}</a> {{ e.journal ~ ", peer reviewed" if e.journal else "Preprint, not peer reviewed" }}</p>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<div class="wrap prose">
+  <h2 id="limits">What this table leaves out</h2>
+  <ul>
+    <li>It has experiments that store information. It leaves out those that only compute with logical qubits, that correct once, or that detect errors without correcting them.</li>
+    <li>It is not complete. We know of at least two that belong here and that we have not worked through yet: a distance-3 surface code on the Zuchongzhi processor (<a href="https://arxiv.org/abs/2112.13505" rel="noopener">arXiv:2112.13505</a>) and an earlier cavity experiment past break-even (<a href="https://arxiv.org/abs/2211.09116" rel="noopener">arXiv:2211.09116</a>).</li>
+    <li>Page numbers are those of the arXiv version named, which is the one we read. The journal version can differ.</li>
+    <li>Many of these groups built the machine they report on. The entry says so.</li>
+  </ul>
+  <p>
+    What this adds up to is a question for the <a href="/reality/#error-correction-below-threshold">Reality Board</a>.
+    If a number here is wrong, or an experiment is missing, write to the address
+    in the footer. The table is also available as <a href="/data/experiments.json">JSON</a>
+    or <a href="/data/experiments.csv">CSV</a>, and changes are logged under
+    <a href="/corrections/">Corrections</a>.
+  </p>
+  <p class="muted">All numbers taken from the papers on {{ checked_on | longdate }}.</p>
+</div>
+{% endblock %}

@@ -576,6 +576,17 @@ a.term:hover { color: var(--accent); text-decoration-style: solid; }
   .dl-force { font-size: 0.75rem; }
 }
 
+/* Error-correction experiments: the overview scrolls sideways when narrow. */
+.ex-grid { width: 100%; min-width: 62rem; border-collapse: collapse; font: 450 0.9375rem/1.4 var(--sans); }
+.ex-grid th, .ex-grid td { padding: 0.65rem 1rem 0.65rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule-2); }
+.ex-grid thead th { border-bottom: 2px solid var(--ink); font-weight: 650; vertical-align: bottom; }
+.ex-grid th:first-child { width: 15rem; font-weight: 650; }
+.ex-grid td:nth-child(3) { width: 17rem; }
+.ex-grid .dl-force { display: block; }
+.ex-place { color: var(--ink-3); font-size: 0.875em; }
+.ex-place::before { content: "("; }
+.ex-place::after { content: ")"; }
+
 /* 10. Tools and figures --------------------------------------------------- */
 
 .tool-index { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem clamp(1.5rem, 4vw, 3rem); }

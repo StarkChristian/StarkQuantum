@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Data — {{ site.name }}{% endblock %}
-{% block description %}The Reality Board, the claims register and the table of post-quantum deadlines as JSON and CSV files, with what each field means.{% endblock %}
+{% block description %}The Reality Board, the claims register, the error-correction experiments and the post-quantum deadlines as JSON and CSV files, with what each field means.{% endblock %}
 
 {% block content %}
 <article class="wrap prose">
   <h1>Data</h1>
   <p class="standfirst">
-    The records behind three pages, as files. The build writes each file and its
+    The records behind four pages, as files. The build writes each file and its
     page from the same source, so they cannot disagree.
   </p>
 
@@ -14,6 +14,7 @@
   <ul>
     <li><strong><a href="/reality/">Reality Board</a></strong>, {{ counts.questions }} questions: <a href="/data/reality.json">reality.json</a></li>
     <li><strong><a href="/claims/">Claims register</a></strong>, {{ counts.claims }} claims: <a href="/data/claims.json">claims.json</a>, <a href="/data/claims.csv">claims.csv</a></li>
+    <li><strong><a href="/experiments/">Error-correction experiments</a></strong>, {{ counts.experiments }} papers: <a href="/data/experiments.json">experiments.json</a>, <a href="/data/experiments.csv">experiments.csv</a></li>
     <li><strong><a href="/pqc/deadlines/">Post-quantum deadlines</a></strong>, {{ counts.authorities }} authorities: <a href="/data/deadlines.json">deadlines.json</a>, <a href="/data/deadlines.csv">deadlines.csv</a>, with one row for each date</li>
     <li><strong><a href="/threshold/">Threshold simulation</a></strong>: <a href="/threshold.json">threshold.json</a></li>
   </ul>
@@ -27,7 +28,13 @@
     <dt>status, in the register</dt>
     <dd><code>checked</code>, <code>vendor</code>, <code>derived</code> or <code>standard</code>, as defined on the <a href="/claims/">register</a>.</dd>
     <dt>kind</dt>
-    <dd>How a source on the board was published: <code>peer-reviewed</code>, <code>preprint</code> or <code>vendor</code>.</dd>
+    <dd>How a source on the board or an experiment was published: <code>peer-reviewed</code>, <code>preprint</code> or <code>vendor</code>.</dd>
+    <dt>place</dt>
+    <dd>Where a fact about an experiment stands in the version of the paper named in <code>version_read</code>. It is empty only where the fact is <code>not stated</code>.</dd>
+    <dt>decoding</dt>
+    <dd>When errors were decoded: <code>live</code> while the circuit ran, <code>after</code> it, <code>both</code> in separate runs, <code>none-needed</code> or <code>not-stated</code>.</dd>
+    <dt>discards</dt>
+    <dd>Whether runs were thrown away before the error was worked out: <code>none</code>, <code>start</code> if only runs with a good start were used, <code>some</code> or <code>not-stated</code>.</dd>
     <dt>force</dt>
     <dd>Whether a deadline is a rule or advice, as defined on the <a href="/pqc/deadlines/">deadlines page</a>.</dd>
     <dt>updated</dt>
