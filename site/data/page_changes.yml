@@ -4,3 +4,11 @@
   title: Data
   url: /data/
   note: "New page. The Reality Board, the claims register and the deadlines can be downloaded as JSON or CSV, and every claim has a permanent address."
+- date: 2027-01-01
+  title: Methodology
+  url: /methodology/#the-ai-assistant
+  note: "Says that an AI assistant helps to make the site, what it does, and that the site also writes about the company that makes it. The page used to say that a person writes each brief, which was not accurate for the briefs of December 2026."
+- date: 2027-01-01
+  title: Methodology
+  url: /methodology/
+  note: "The page said cryptography timelines are out of scope, although the table of government deadlines was published on 31 December 2026. It now says that the site lists published deadlines and does not predict when cryptography will be broken. About says the same."

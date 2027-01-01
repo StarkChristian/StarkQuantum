@@ -296,7 +296,7 @@ def llms_txt(site: dict, essays: list[dict], briefs: list[dict],
     """An index for language-model readers, in the llmstxt.org layout."""
     base = site["base_url"]
     out = [f"# {site['name']}", "", f"> {site['description']}", "",
-           "Independent, unpaid writing by one person. Every essay ends with the "
+           "Independent, unpaid writing by one person with an AI assistant. Every essay ends with the "
            "claim, the evidence, the missing piece and why it matters, and cites "
            "primary sources. Each page below has a plain Markdown copy.", "",
            "## Learn (read in order)", ""]

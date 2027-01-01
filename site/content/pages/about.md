@@ -1,12 +1,12 @@
 ---
 title: About
 summary: Who writes Stark Quantum, what it tries to do, and what it refuses to be.
-updated: 2026-11-08
+updated: 2027-01-01
 ---
 
 Stark Quantum is written by Christian Stark. It is a small independent
-project: one person reading primary sources and writing down what they
-actually say. There is no newsroom behind it, no vendor paying for it, and
+project: one person, helped by an AI assistant, reading primary sources and
+writing down what they actually say. There is no newsroom behind it, no vendor paying for it, and
 nothing on the site for sale.
 
 The tagline is *quantum, without the press release*. That is the whole
@@ -28,6 +28,11 @@ What that does not make me. I am not a lab, not a vendor, and not a
 consultant. I do not present other people's experiments as my own results:
 everything measured here was measured by someone else, and the citation says
 who.
+
+The site is made with an AI assistant, Claude, which writes code, reads sources
+and drafts text. I choose what is covered, approve each change and answer for it.
+The [methodology](/methodology/#the-ai-assistant) says what that does and does not
+guarantee.
 
 Contact: <!--email_off-->[info@starkquantum.com](mailto:info@starkquantum.com)<!--/email_off-->
 
@@ -107,7 +112,8 @@ opinion at all about whether you should buy anything.
 
 It does not cover hiring announcements, partnership announcements, contract
 awards, funding rounds, or national strategy documents that contain no
-technical number. Quantum sensing, quantum key distribution, and quantum
+technical number. The dates governments set for moving to post-quantum
+cryptography are the exception, and have [their own table](/pqc/deadlines/). Quantum sensing, quantum key distribution, and quantum
 networking are outside its scope — not because they are unimportant, but
 because they are different fields and pretending otherwise would make the
 writing worse.
@@ -121,9 +127,9 @@ accommodate them.
 ## How results get onto the site
 
 Automated tools are used to watch a small allowlist of sources and to flag
-candidates. They are sieves. They do not report, they do not teach, and they
-do not publish. Every brief on this site was read and approved by a person
-before it appeared, and the Reality Board is only ever changed by hand.
+candidates. They are sieves, and they do not publish. Every brief on this site
+was approved by a person before it appeared, and an answer on the Reality Board
+changes only when a person decides it.
 
 After a brief is published it is frozen. If something in it turns out to be
 wrong, the correction appears as a dated note at the top of that brief, and the

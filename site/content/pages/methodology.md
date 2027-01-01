@@ -1,7 +1,7 @@
 ---
 title: Methodology
 summary: How Stark Quantum chooses what to read, how claims are checked, how the Reality Board changes, and what none of this guarantees.
-updated: 2026-11-07
+updated: 2027-01-01
 ---
 
 This page describes how the site is made, so that a reader can judge how far to
@@ -24,8 +24,9 @@ the primary source rather than a description of it.
 ## How a brief is made
 
 A script collects candidates from the listed sources and sorts them with a fixed
-set of rules. It does not write the brief. A person reads the paper, writes the
-text, and approves it before it is published.
+set of rules. It does not write the brief. The text may be drafted with an AI
+assistant, as described [below](#the-ai-assistant), and the author approves it
+before it is published.
 
 A brief gives the number, the conditions under which it was obtained, and the
 limits stated by the authors. After publication a brief is frozen. If it turns
@@ -67,6 +68,26 @@ was, that is recorded too, with the reason.
 The date shown on a cell is the date of its last review. Funding, headcount,
 partnerships and the timing of any cryptographic threat are not on the board.
 
+## The AI assistant
+
+An AI assistant, Claude, made by Anthropic, works on this site. It writes code,
+reads sources, drafts and revises pages, and compares claims with their sources.
+Some pages were mostly drafted by it, including the table of
+[post-quantum deadlines](/pqc/deadlines/) and the briefs of December 2026. The
+public [repository](https://github.com/StarkChristian/StarkQuantum) names it in
+the changes it worked on.
+
+It does not decide. The author chooses what the site covers, approves each change
+before it is published, and answers for what the site says. Approval does not
+mean that the author has checked every number against its source a second time.
+An assistant can misread a source and sound sure of it, so the link to the source
+is there to be used.
+
+The site also writes about Anthropic: one brief and one essay cover a quantum
+algorithm the company published. Anthropic has no say in what appears here and
+does not pay for it, but a reader should know that its product helped to write
+about it.
+
 ## What is automated
 
 Two scheduled jobs run on the author's server, one every week and a longer one
@@ -88,13 +109,16 @@ footer.
 
 ## What this method does not give you
 
-- **One person.** The site is written, checked and approved by one author. No
-  outside expert reviews a page before it is published, and the claims register
-  records what the author checked, not what anyone else confirmed.
+- **One person.** One author, working with an AI assistant, is responsible for
+  the site. No outside expert reviews a page before it is published, and the
+  claims register records checks made by the author or the assistant, not what
+  anyone else confirmed.
 - **Preprints.** Most sources are preprints, which have not been peer reviewed.
   A preprint can be revised or withdrawn after it is cited.
 - **Currency.** A page that was accurate when written may not describe the field
   today. Check its dates and the primary source.
 - **Selection.** The site covers hardware, error and evidence, and leaves out
-  quantum sensing, networking and cryptography timelines unless a hardware result
-  moves them. Absence from the site is not a judgement on anything left out.
+  quantum sensing and networking. It does not predict when a quantum computer will
+  break today's cryptography. It does list the dates by which governments want
+  systems moved, because those are published facts and not forecasts. Absence from
+  the site is not a judgement on anything left out.
