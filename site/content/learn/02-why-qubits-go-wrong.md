@@ -10,6 +10,8 @@ revisions:
     note: Published.
   - date: 2026-10-22
     note: "Replaced a range of gate errors given from memory with one sourced figure and an explicit illustration; fixed the wording on coherence times."
+  - date: 2027-01-01
+    note: "Checked against the full papers. The trapped-ion gate error was measured on one isolated pair of ions, and the source gives the exponential cost for one error-mitigation method, not several."
 summary: >-
   Every operation on a qubit has a small chance of failing, and a useful
   computation has an enormous number of operations. That arithmetic is the whole
@@ -77,7 +79,8 @@ a device.
 Reported error rates for a two-qubit gate differ by platform, by device and by
 day, so a number quoted without those three is not comparable with anything. At
 the good end, one vendor reported an error of $8.4 \times 10^{-5}$ for a
-trapped-ion gate on a laboratory prototype in October 2025. That is the vendor's
+trapped-ion gate on a laboratory prototype in October 2025, measured on one isolated
+pair of ions. That is the vendor's
 own estimate for one gate, not a figure for a commercial machine. For a
 commercial device, read the vendor's current calibration data.
 
@@ -107,8 +110,8 @@ correction.
 **Error mitigation** runs the circuit many times, perhaps with deliberately
 altered noise, and combines the results to estimate what a noiseless run would
 have given. It needs no extra qubits. It works for averages, such as an energy.
-For several well-known methods the number of runs needed grows exponentially with
-the amount of noise in the circuit. It does not make any single run correct.
+For one well-known method, probabilistic error cancellation, the number of runs
+needed grows exponentially with the amount of noise in the circuit. It does not make any single run correct.
 
 **Error correction** encodes each logical qubit across many physical ones and
 detects and repairs errors while the computation runs. It does protect the

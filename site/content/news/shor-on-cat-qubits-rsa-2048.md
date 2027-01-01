@@ -15,7 +15,9 @@ limits:
 - A cat qubit is a physical qubit with a built-in bias against bit-flips. The count is not comparable one for one with transmon or atom counts.
 - A resource estimate, not a device. By the authors' own description, the phase-up step is estimated more coarsely than the adder they compile in full.
 example: false
-corrections: []
+corrections:
+- date: 2027-01-01
+  note: "Checked against the full paper. Removed the remark that this result fits a pattern of elliptic curves being cheaper: here they need more qubits than RSA, though less time. Added how far the bit-flip assumption is from measured values."
 ---
 
 A preprint compiles Shor's algorithm onto cat qubits, superconducting qubits
@@ -23,8 +25,11 @@ built so that bit-flips are strongly suppressed, and lays out chips and schedule
 for RSA-2048. Its headline is about 23,000 cat qubits and 3.14 days, assuming a 1
 microsecond cycle, a phase-flip probability of $5 \times 10^{-4}$ and no
 bit-flips. Reusing the same operations, the elliptic-curve problem behind
-secp256k1 takes at most 30,000 cat qubits and an hour. That fits a pattern seen
-through 2026: elliptic curves look cheaper to attack than RSA. The estimate rests
-on a noise model no device has shown at this scale, and its qubits are a
+secp256k1 takes at most 30,000 cat qubits and an hour. Here the elliptic curve
+needs somewhat more qubits than RSA but far less time. No bit-flips means, in
+practice, about one per qubit in a century; the
+longest times measured so far, as the paper lists them, are under a minute, on a single qubit. With one bit-flip an hour the estimate rises to
+about 45,000 cat qubits. The estimate rests on a noise model no device has come
+close to, and its qubits are a
 different kind of object from those in other estimates, so the number belongs
 beside them, not in a ranking with them.

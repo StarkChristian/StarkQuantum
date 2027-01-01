@@ -6,6 +6,11 @@ difficulty: Intermediate
 published: 2026-09-08
 reviewed: 2026-09-08
 living: true
+revisions:
+  - date: 2026-09-08
+    note: Published.
+  - date: 2027-01-01
+    note: "Corrected the statement that distillation dominates the cost in many resource estimates. In a 2025 estimate for RSA-2048, storage takes more qubits."
 summary: >-
   The word “logical qubit” is now used for at least four different things,
   only one of which is the thing that matters. This is how to tell which one an
@@ -131,8 +136,11 @@ at least one non-Clifford gate, and in most schemes that is supplied through
 magic state distillation, which consumes a large number of additional physical
 qubits and a great deal of time to produce a single usable resource state.
 
-In many resource estimates, distillation dominates the cost of the machine. The
-memory is not the expensive part. Doing something with it is.
+In older resource estimates, distillation was often the largest cost. That is no
+longer a safe assumption: in a 2025 estimate for RSA-2048, [storage takes more
+qubits than magic states do](https://arxiv.org/abs/2505.15917). What stays true is
+that storing a qubit well is not enough. The machine also has to do something with
+it.
 
 ## How to read the next announcement
 

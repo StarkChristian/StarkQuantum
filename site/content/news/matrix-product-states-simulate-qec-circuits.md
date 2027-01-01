@@ -23,7 +23,9 @@ limits:
   a replacement for them.
 example: false
 approved_by: christian
-corrections: []
+corrections:
+- date: 2027-01-01
+  note: "Checked against the full paper (version 2). Removed the remark that the result constrains resource estimates, which the paper does not say. Added that the 40-second circuit has distance 3 and no noise, and that two other simulators were about a thousand times faster on it."
 ---
 
 A matrix-product-state simulator ran a 15-to-1 magic state distillation
@@ -32,8 +34,7 @@ circuit with hundreds of error-correction rounds using 11 logical qubits and
 alongside rotated surface code memory to distance 11 and logical Bell-state
 preparation to distance 9. The authors attribute several orders of magnitude
 of that gain to implementation choices rather than to the method, which is
-the useful part: the cost of simulating these circuits is not fixed, and
-published resource estimates inherit whatever assumption was made about it.
-None of this ran on hardware. It is a classical simulation of the circuits a
-fault-tolerant machine would have to execute, so it constrains resource
-estimates rather than saying anything about a device.
+the useful part: the cost of simulating these circuits is not fixed. The circuit was
+simulated at distance 3 and without noise. On it, two recent near-Clifford
+simulators were about a thousand times faster. The authors expect their method to
+help on other circuits. None of this ran on hardware.

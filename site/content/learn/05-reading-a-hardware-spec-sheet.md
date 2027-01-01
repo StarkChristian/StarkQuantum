@@ -88,7 +88,8 @@ number is the one that limits you. Then check:
 $T_1$ and $T_2$ are meaningful only relative to how fast the gates are. The
 useful number is roughly $T_2$ divided by the two-qubit gate time: about how many
 operations fit before the state is gone. For example, a 2024 paper from Google
-Quantum AI reports a mean $T_2$ of 89 microseconds and a controlled-Z gate
+Quantum AI reports a mean $T_2$ of 89 microseconds, measured with a pulse
+sequence that cancels slow noise, and a controlled-Z gate
 duration of 42 nanoseconds on its 105-qubit processor, a ratio of about 2,000.
 That is a ratio of two averages, not a count of gates you can run. Platforms
 differ by orders of magnitude in both quantities, so neither one compares across

@@ -15,6 +15,8 @@ revisions:
     note: "Noted that NIST moved its dates on 30 December 2026, and that part of its reasoning is not about hardware."
   - date: 2027-01-01
     note: "Corrected the body text, which still said that estimates have consistently landed in the millions of physical qubits. The evidence box was corrected on 12 December; this paragraph was missed."
+  - date: 2027-01-01
+    note: "Added the run times that go with the falling qubit counts. Corrected the statement that a run must have no uncorrected logical error at all: the estimates allow some runs to fail and repeat them."
 summary: >-
   Migration deadlines for post-quantum cryptography are real and worth meeting.
   They are not predictions about when a quantum computer will exist, and
@@ -27,7 +29,8 @@ footer:
   evidence: >-
     Resource estimates for breaking widely deployed public-key cryptography have
     fallen from about 20 million physical qubits in 2019 to under one million in
-    2025 and under 100,000 in one 2026 preprint, all with error correction
+    2025 and under 100,000 in one 2026 preprint, while the run time rose from
+    eight hours to under a week to about a month, all with error correction
     sustained throughout a long run. No device within orders of magnitude of that
     exists, and the estimates move when algorithms or codes improve, not when
     qubit counts do.
@@ -55,7 +58,7 @@ sources:
     note: The 2025 estimate.
   - name: Webster et al., "The Pinnacle Architecture", arXiv:2602.11457
     url: https://arxiv.org/abs/2602.11457
-    note: A 2026 preprint estimating fewer than 100,000 physical qubits with qLDPC codes. Abstract read.
+    note: A 2026 preprint estimating fewer than 100,000 physical qubits and about a month with qLDPC codes. Results and assumptions read in the full text.
 ---
 
 Two clocks are routinely confused. One is a migration schedule: the dates by
@@ -103,12 +106,13 @@ computer and also recent cryptanalytic advances against the older algorithms. Th
 
 The threat to RSA and elliptic-curve cryptography is Shor's algorithm, and Shor's
 algorithm needs a fault-tolerant machine. Not a large noisy one — a corrected
-one, running deep circuits for hours without accumulating a single uncorrected
-logical error.
+one, running deep circuits for hours at a time with so few logical errors that most
+runs succeed.
 
 Published resource estimates for factoring a 2048-bit RSA modulus have fallen
 from about 20 million physical qubits in 2019 to under a million in 2025, and to
-under 100,000 in one 2026 preprint. All of them assume error rates below
+under 100,000 in one 2026 preprint. The run time rose at the same time, from eight
+hours to under a week to about a month. All of them assume error rates below
 threshold and error correction running throughout. The estimates have come down
 as algorithms and codes improved, and they may come down further. No machine
 exists that could run any of them.

@@ -1,6 +1,18 @@
 # Dated changes to pages that keep no record of their own: About, Methodology,
 # the colophon and the index pages. Shown on /corrections/. Newest first.
 - date: 2027-01-01
+  title: Claims register
+  url: /claims/
+  note: "Eighteen entries that rested on an abstract, a title or memory were checked against the full text of the paper. Ten were reworded and every note now says what was read and where."
+- date: 2027-01-01
+  title: Glossary
+  url: /glossary/
+  note: "Corrected four entries against the full papers: CRQC (run times added to the qubit counts), magic state (distillation is not the largest cost in recent estimates), T gate and NISQ."
+- date: 2027-01-01
+  title: Threshold
+  url: /threshold/
+  note: "Says that the 0.78% threshold of Wang and colleagues was found for the toric code. The page did not say so."
+- date: 2027-01-01
   title: Data
   url: /data/
   note: "New page. The Reality Board, the claims register and the deadlines can be downloaded as JSON or CSV, and every claim has a permanent address."

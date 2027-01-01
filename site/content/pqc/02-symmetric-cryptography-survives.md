@@ -31,7 +31,7 @@ sources:
     note: The algorithm. The result is standard and is cited, not re-derived.
   - name: 'Zalka, "Grover''s quantum searching algorithm is optimal", arXiv:quant-ph/9711070'
     url: https://arxiv.org/abs/quant-ph/9711070
-    note: The square-root speed-up cannot be improved for unstructured search, including when the work is spread over many machines.
+    note: No quantum method needs fewer steps for unstructured search. Using S machines at once cuts the time by at most the square root of S.
 further:
   - title: What a quantum computer breaks
     url: /pqc/what-a-quantum-computer-breaks/

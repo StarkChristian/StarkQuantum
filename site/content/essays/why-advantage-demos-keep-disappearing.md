@@ -6,6 +6,11 @@ difficulty: Intermediate
 published: 2026-09-08
 reviewed: 2026-09-08
 living: true
+revisions:
+  - date: 2026-09-08
+    note: Published.
+  - date: 2027-01-01
+    note: "Added the figures from the 2021 paper the essay cites, and removed a statement about how such estimates are made that did not fit the 2019 one."
 summary: >-
   Quantum advantage claims have a habit of shrinking after publication. The
   reason is structural, not scandalous, and understanding it tells you how much
@@ -34,7 +39,7 @@ sources:
     note: The result that set the pattern for everything since.
   - name: Pan, Chen and Zhang, "Solving the sampling problem of the Sycamore quantum circuits"
     url: https://arxiv.org/abs/2111.03011
-    note: One of several classical responses that cut the estimated cost sharply.
+    note: One of several classical responses that cut the estimated cost sharply. One million samples in about 15 hours on 512 graphics processors, at an estimated fidelity of 0.0037.
 ---
 
 A pattern has repeated often enough in this field to be worth stating as a
@@ -42,7 +47,9 @@ general rule. A laboratory announces that a quantum processor has performed a
 task that would take a classical supercomputer an implausible length of time.
 Within a year or two, somebody demonstrates the same task classically in far
 less time than the announcement estimated. The quantum experiment is not
-retracted and was not wrong. The claim built on top of it quietly deflates.
+retracted and was not wrong. The claim built on top of it quietly deflates. In 2019
+Google estimated 10,000 years for its sampling task. In 2021 one team did a version
+of it in about 15 hours on 512 graphics processors.
 
 This is not a story about dishonesty. It is a story about what kind of claim an
 advantage claim is.
@@ -76,10 +83,9 @@ Afterwards, a number of very capable groups are. Algorithmic work that was
 worth nobody's time becomes worth several people's time, and the constants
 improve quickly.
 
-**The simulation problem is usually easier than the general case.** The estimate
-often assumes a method that computes the entire output state. But the task is
-only to sample from the distribution, or to compute a limited set of
-amplitudes, and those are cheaper. Tensor-network contraction with a
+**The simulation problem is usually easier than the general case.** The task is
+only to sample from the distribution, or to compute a limited set of amplitudes, and
+that is cheaper than computing the entire output state. Tensor-network contraction with a
 well-chosen ordering, slicing the computation to fit in memory, and trading
 fidelity for speed all attack the estimate rather than the physics.
 

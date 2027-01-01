@@ -11,6 +11,8 @@ revisions:
     note: Published.
   - date: 2026-12-31
     note: "Added the US government's follow-up statement and NIST's new dates, both of 30 December 2026. The statement names algorithms to replace first; the essay had said none was named."
+  - date: 2027-01-01
+    note: "Checked three estimates against the full papers. Added run times, and corrected what the zero-knowledge proof covers: the main building block of the circuit, not the whole estimate."
 summary: >-
   A rumour about RSA-2048, a quantum algorithm for the lattices under the new
   standards, undisclosed weaknesses reported by two AI labs, and cheaper
@@ -64,13 +66,13 @@ sources:
     note: The first post was read for the description of the rumours and the 73% figure; the second, at blog.cloudflare.com/project-quantum-leap/, for the 2027 target. Both are the company's own statements.
   - name: 'Webster et al., "The Pinnacle Architecture", arXiv:2602.11457 (v2, May 2026)'
     url: https://arxiv.org/abs/2602.11457
-    note: Abstract read.
+    note: Results and assumptions read in the full text.
   - name: 'Babbush et al., "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities", arXiv:2603.28846 (v2, April 2026)'
     url: https://arxiv.org/abs/2603.28846
-    note: Abstract read.
+    note: Results and assumptions read in the full text.
   - name: 'Pappalardo et al., "Shor''s algorithm compiled on cat qubits", arXiv:2610.37839 (v2, November 2026)'
     url: https://arxiv.org/abs/2610.37839
-    note: Abstract read.
+    note: Results and assumptions read in the full text.
 ---
 
 At the end of November a claim spread on social media that an AI lab had broken
@@ -152,18 +154,21 @@ The third thread is older and quieter. During 2026 the published cost of running
 Shor's algorithm fell again.
 
 - **February, revised May.** The Pinnacle Architecture estimates that RSA-2048
-  can be factored with fewer than 100,000 physical qubits, using qLDPC codes, a
-  physical error rate of $10^{-3}$, a 1 microsecond code cycle and a 10 microsecond
-  reaction time.
-- **March.** Babbush and colleagues estimate that a 256-bit elliptic-curve
-  discrete logarithm needs fewer than 1,200 logical qubits and 90 million Toffoli
-  gates, or fewer than 1,450 and 70 million. On superconducting hardware at the
-  same error rate that is fewer than half a million physical qubits, for minutes.
-  They validated the circuits with a zero-knowledge proof instead of publishing
-  them.
+  can be factored with fewer than 100,000 physical qubits in about a month, using
+  qLDPC codes, a physical error rate of $10^{-3}$, a 1 microsecond code cycle and a
+  10 microsecond reaction time.
+- **March.** Babbush and colleagues estimate that breaking the 256-bit
+  curve secp256k1 needs at most 1,200 logical qubits and 90 million Toffoli gates, or
+  1,450 and 70 million. On superconducting hardware at the same error rate that is
+  fewer than half a million physical qubits for about 20 minutes. They withheld the
+  circuits. A zero-knowledge proof shows that the main building block has the stated
+  size and worked on about 9,000 test inputs; the physical figures are separate
+  estimates.
 - **October, revised November.** A compilation onto cat qubits estimates about
   23,000 cat qubits and 3.14 days for RSA-2048, assuming no bit-flips and a
-  phase-flip probability of $5 \times 10^{-4}$.
+  phase-flip probability of $5 \times 10^{-4}$. In practice that means about one
+  bit-flip per qubit in a century; the
+  longest times measured so far, as the paper lists them, are under a minute.
 
 Each is an estimate under stated assumptions, and each assumes error rates and
 cycle times held across a device far larger than any built. None is a machine,

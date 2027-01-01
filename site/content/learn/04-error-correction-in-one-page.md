@@ -13,6 +13,8 @@ revisions:
     note: "Corrected the definition of code distance; replaced the threshold range with the values in Fowler et al. and Wang et al.; added the playground and the single-flip assumption of the three-qubit code."
   - date: 2026-12-09
     note: "Added a worked example that opens the overhead calculator: the same model and physical error rate, two different targets."
+  - date: 2027-01-01
+    note: "Corrected what a decoder must do. It must keep up on average; it does not have to finish each round before the next arrives. Also said that the 0.78% threshold was found for the toric code."
 summary: >-
   Quantum error correction measures a pattern of agreements between qubits, not
   the qubits themselves. If the hardware is good enough, adding more qubits makes
@@ -45,7 +47,7 @@ sources:
     note: The empirical fit for the logical error rate (equation 11) and a circuit-level threshold of 0.57%.
   - name: 'Wang, Fowler, Stephens and Hollenberg, "Threshold error rates for the toric and surface codes", arXiv:0905.0531'
     url: https://arxiv.org/abs/0905.0531
-    note: About 0.78% with imperfect syndrome extraction, for matching-based decoding.
+    note: About 0.78% for the toric code with imperfect syndrome extraction, for matching-based decoding. The paper puts the surface code near that value and gives no separate figure.
 further:
   - title: Overhead calculator
     url: /overhead/
@@ -114,8 +116,9 @@ where $p$ is the physical error rate, $p_{\mathrm{th}}$ is the threshold and $A$
 a constant found by fitting simulations. Fowler and colleagues fitted
 $A \approx 0.03$ with a threshold of 0.57% for their circuit model. The
 threshold depends on the noise model and the decoder. The simulation on the
-[threshold page](/threshold/) finds about 0.7% for a different noise model, and a
-earlier study of matching-based decoding found about 0.78%.
+[threshold page](/threshold/) finds about 0.7% for a different noise model, and an
+earlier study of matching-based decoding found about 0.78% for the toric code, a
+close relative of the surface code.
 
 Each step up in distance multiplies the logical error rate by a constant factor
 less than one, so it falls exponentially. If $p$ is above the threshold, the same
@@ -136,8 +139,9 @@ code distance 11, which is 241 physical qubits. At 1 in a trillion it needs
 distance 27, which is 1,457. Six more orders of magnitude cost six times the
 qubits, for one logical qubit, under one fitted model.
 
-Two further costs are absent from that formula. The decoder must finish each
-round before the next arrives, or the backlog grows. And operations beyond the
+Two further costs are absent from that formula. The decoder must process
+rounds at least as fast, on average, as they arrive, or the backlog grows. It may
+take many rounds to answer, if it works on several at once. And operations beyond the
 cheap gates need magic states, covered in the previous lesson.
 
 ## What this tells you

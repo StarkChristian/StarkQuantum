@@ -10,6 +10,8 @@ revisions:
     note: Published.
   - date: 2026-12-12
     note: "Added the 2026 estimates for RSA-2048 with qLDPC codes and with cat qubits, and the March 2026 estimate for 256-bit elliptic curves; added a note on the November 2026 quantum algorithm for module lattices."
+  - date: 2027-01-01
+    note: "Checked against the full papers, not only abstracts. Run times are now given next to the smallest qubit counts: about a month for the 100,000-qubit estimate, and almost three years for an elliptic curve on 10,000 atoms. Before, the text said only that run times were longer, or gave none."
 summary: >-
   Shor's algorithm breaks the two problems under almost all public-key
   cryptography in use. It does not break everything, and the machine it needs
@@ -43,13 +45,13 @@ sources:
     note: A theoretical estimate and a preprint. The authors state that substantial engineering challenges remain.
   - name: 'Webster et al., "The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes", arXiv:2602.11457 (v2, May 2026)'
     url: https://arxiv.org/abs/2602.11457
-    note: Abstract read. Fewer than 100,000 physical qubits at a physical error rate of 10^-3, a 1 microsecond code cycle and a 10 microsecond reaction time.
+    note: Results and assumptions read in the full text. Fewer than 100,000 physical qubits for about a month, at a physical error rate of 10^-3, a 1 microsecond code cycle and a 10 microsecond reaction time.
   - name: 'Babbush et al., "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations", arXiv:2603.28846 (v2, April 2026)'
     url: https://arxiv.org/abs/2603.28846
-    note: Abstract read. 256-bit elliptic-curve discrete logarithms; the circuits are validated by a zero-knowledge proof rather than published.
+    note: Results and assumptions read in the full text. The circuits are not published. A zero-knowledge proof covers the main building block, tested on about 9,000 inputs, not the physical qubit count or the run time.
   - name: 'Pappalardo et al., "Shor''s algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days", arXiv:2610.37839 (v2, November 2026)'
     url: https://arxiv.org/abs/2610.37839
-    note: Abstract read. Assumes no bit-flips and a phase-flip probability of 5 × 10^-4.
+    note: Results and assumptions read in the full text. Assumes no bit-flips and a phase-flip probability of 5 × 10^-4. With one bit-flip an hour the estimate rises to about 45,000 cat qubits.
   - name: 'Cryptography Incident Review Group, "Initial Assessment of Anthropic''s Findings on Lattice Cryptography" (30 November 2026)'
     url: https://cirg.org/statements/1/
     note: Read in full. The cost estimate for the new quantum lattice algorithm against the smallest standard parameter sets.
@@ -102,21 +104,28 @@ not the algorithm.
 Those estimates have fallen. In 2019 Gidney and Ekerå estimated 20 million noisy
 qubits and eight hours. In 2025 Gidney estimated fewer than one million noisy
 qubits and under a week for a 2048-bit RSA number, under the same hardware
-assumptions. A March 2026 preprint estimates that Shor's algorithm could run on
-as few as 10,000 reconfigurable atomic qubits, with longer run times, under its
-own assumptions.
+assumptions. A March 2026 preprint estimates that about 10,000 atomic
+qubits could break a 256-bit elliptic curve, but the run would take almost three
+years; with 26,000 it would take about 10 days. For RSA-2048 its smallest machine,
+about 11,000 qubits, would need more than a century. Qubit counts mean little
+without the run time.
 
 The estimates kept falling during 2026. A February preprint, revised in May,
-estimates fewer than 100,000 physical qubits for RSA-2048 using qLDPC codes, at a
-physical error rate of $10^{-3}$ and a 1 microsecond code cycle. An October
+estimates fewer than 100,000 physical qubits and about a month for RSA-2048 using
+qLDPC codes, at a physical error rate of $10^{-3}$ and a 1 microsecond code cycle.
+It needs links between qubits that are not neighbours, and a fast decoder that the
+paper leaves to future work. An October
 preprint estimates about 23,000 cat qubits and 3.14 days, assuming no bit-flips
-at all. A cat qubit is a different kind of physical qubit, so that number does
+during the run. In practice that means about one bit-flip per qubit in a century;
+the
+longest times measured so far, as the paper lists them, are under a minute. A cat qubit is a different kind of physical qubit, so that number does
 not compare one for one with the others.
 
-Elliptic curves look cheaper still. A March 2026 paper estimates that a 256-bit
-elliptic-curve discrete logarithm needs fewer than 1,200 logical qubits and 90
-million Toffoli gates, which on superconducting hardware at the same error rate
-is fewer than half a million physical qubits and a run of minutes. ECDH and
+On comparable hardware, elliptic curves look cheaper still. A March 2026 paper
+estimates that breaking the 256-bit curve secp256k1, used by Bitcoin, needs at most
+1,200 logical qubits and 90 million Toffoli gates. On superconducting hardware at
+the same error rate that is fewer than half a million physical qubits and about 20
+minutes. ECDH and
 ECDSA are not a safer choice than RSA here.
 
 These are estimates of what a machine would need. None says when one will

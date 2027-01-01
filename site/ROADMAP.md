@@ -29,8 +29,8 @@ Done when no page describes the site differently from how it is made.
 - [x] Evidence on every board question, marked peer-reviewed or preprint
 - [ ] A licence for the data and the text (editor's decision; CC BY 4.0 is usual)
 - [ ] DOIs through Zenodo, after the licence (needs the editor's account)
-- [ ] Read the full text behind the claims that rest on an abstract, the ones on
-      the board first
+- [x] Read the full text behind the claims that rest on an abstract, the ones on
+      the board first. Two IACR papers are left: the site blocks automated download
 
 Done when a paper could cite a fixed version of any file here.
 

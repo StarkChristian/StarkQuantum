@@ -11,7 +11,8 @@ claims:
     source: 'Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits", arXiv:2505.15917, 21 May 2025'
     url: https://arxiv.org/abs/2505.15917
     status: checked
-    note: Title and abstract read.
+    note: 'Read in the full text. The count is 897,864 qubits, rounded up. The time is an expected total of about 5 days over about 9 runs, rounded up (p. 20). Assumes a 0.1% gate error, a 1 microsecond cycle and a 10 microsecond reaction time.'
+    checked_on: 2027-01-01
 
   - id: surface-code-error-model
     claim: "For the surface code, the logical error rate per cycle is fitted by P_L = 0.03 (p / p_th)^((d + 1) / 2) with a per-step threshold of 0.57%."
@@ -27,7 +28,8 @@ claims:
     source: 'Wang, Fowler, Stephens and Hollenberg, "Threshold error rates for the toric and surface codes", arXiv:0905.0531'
     url: https://arxiv.org/abs/0905.0531
     status: checked
-    note: Abstract read.
+    note: 'Read in the full text. Simulated for the toric code: 7.8 x 10^-3 (p. 9, 10). For the surface code the paper gives no figure, says only that the threshold is near that of the toric code, and notes behaviour it cannot explain (p. 10).'
+    checked_on: 2027-01-01
 
   - id: simulated-threshold
     claim: "The simulated curves for surface codes of distance 5 and 9 cross at about 0.73% physical error rate per operation."
@@ -46,20 +48,22 @@ claims:
     note: Recomputed on 9 December 2026 from the formula on the page. Smallest odd distance whose logical error rate is at or below the target.
 
   - id: rsa-2048-qldpc
-    claim: "RSA-2048 can be factored with fewer than 100,000 physical qubits using qLDPC codes, given a physical error rate of 10^-3, a 1 microsecond code cycle and a 10 microsecond reaction time."
+    claim: "RSA-2048 can be factored with fewer than 100,000 physical qubits in about a month using qLDPC codes, given a physical error rate of 10^-3, a 1 microsecond code cycle and a 10 microsecond reaction time."
     where: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/, /articles/a-deadline-in-cryptography-is-not-a-deadline-in-hardware/]
     source: 'Webster et al., "The Pinnacle Architecture", arXiv:2602.11457 (v2, 5 May 2026)'
     url: https://arxiv.org/abs/2602.11457
     status: checked
-    note: Abstract read on 12 December 2026. A preprint and a resource estimate, not a demonstration.
+    note: 'Read in the full text. The run time is on p. 17 and 18; a one-week run needs about 139,000 qubits. Needs connections beyond nearest neighbours (p. 2), and a real-time decoder is left to future work (p. 13). A preprint and a resource estimate, not a demonstration.'
+    checked_on: 2027-01-01
 
   - id: ecc-256-resources
-    claim: "Shor's algorithm for a 256-bit elliptic-curve discrete logarithm needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 1,450 and 70 million; on superconducting hardware at a 10^-3 error rate, fewer than half a million physical qubits and minutes."
+    claim: "Shor's algorithm for the discrete logarithm on the 256-bit elliptic curve secp256k1 needs at most 1,200 logical qubits and 90 million Toffoli gates, or 1,450 and 70 million; on superconducting hardware at a 10^-3 error rate, fewer than half a million physical qubits and about 20 minutes."
     where: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/]
     source: 'Babbush et al., arXiv:2603.28846 (v2, 15 April 2026)'
     url: https://arxiv.org/abs/2603.28846
     status: checked
-    note: Abstract read on 12 December 2026. The circuits are not published; the authors validate them with a zero-knowledge proof.
+    note: 'Read in the full text. The times are 23 and 18 minutes, or about half if the first part is done before the public key is known (p. 8). The circuits are not published. The zero-knowledge proof covers the point-addition step, checked on 9,024 inputs (p. 7, 54), not the physical figures.'
+    checked_on: 2027-01-01
 
   - id: rsa-2048-cat-qubits
     claim: "Factoring RSA-2048 on cat qubits requires about 23,000 cat qubits and 3.14 days, assuming a 1 microsecond cycle, a 10 microsecond reaction time, phase-flip noise of 5 x 10^-4 and no bit-flips."
@@ -67,7 +71,8 @@ claims:
     source: 'Pappalardo et al., arXiv:2610.37839 (v2, 19 November 2026)'
     url: https://arxiv.org/abs/2610.37839
     status: checked
-    note: Abstract read on 12 December 2026.
+    note: 'Read in the full text. The time is an expected total over 9.6 runs (p. 6). No bit-flips means in practice a bit-flip time of about 100 years; with about one hour the cost rises to about 45,000 cat qubits (p. 5). Measured times listed in the paper are under a minute, on single qubits (p. 105).'
+    checked_on: 2027-01-01
 
   - id: module-lattice-cost
     claim: "Even 2^1000 quantum operations would be far below the cost of the November 2026 quantum module-lattice algorithm against ML-KEM-512 and ML-DSA-44."
@@ -100,7 +105,8 @@ claims:
     source: 'IonQ, "Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling", arXiv:2510.17286'
     url: https://arxiv.org/abs/2510.17286
     status: vendor
-    note: Abstract read. The figure is the vendor's estimate and has not been independently verified. The abstract does not say whether it was measured on an isolated pair or in a full device.
+    note: 'Read in the full text. Measured on one isolated pair of ions (p. 5, 8). The figure is for sequences of up to 200 Clifford operations; a fit to all the data gives 1.16(6) x 10^-4 (p. 6, 7). It is the vendors own and has not been independently verified.'
+    checked_on: 2027-01-01
 
   - id: transmon-coherence
     claim: "A 105-qubit superconducting processor had a mean T1 of 68 microseconds, a T2 (CPMG) of 89 microseconds and a controlled-Z gate duration of 42 nanoseconds."
@@ -108,47 +114,53 @@ claims:
     source: 'Google Quantum AI, "Quantum error correction below the surface code threshold", arXiv:2408.13687 (Nature 638, 920, 2025)'
     url: https://arxiv.org/abs/2408.13687
     status: checked
-    note: Values read in the text of the paper.
+    note: 'Read in the full text. T1 and T2 (CPMG) are mean values for the 105-qubit processor (p. 2).'
+    checked_on: 2027-01-01
 
   - id: magic-state-cultivation
-    claim: "Magic state cultivation reports about an order of magnitude fewer qubit-rounds than prior approaches for the same logical error rate."
+    claim: "Magic state cultivation is estimated to need about an order of magnitude fewer qubit-rounds than prior approaches for the same logical error rate."
     where: [/learn/gates-circuits-and-the-expensive-gate/]
     source: 'Gidney, Shutty and Jones, "Magic state cultivation: growing T states as cheap as CNOT gates", arXiv:2409.17595'
     url: https://arxiv.org/abs/2409.17595
     status: checked
-    note: Abstract read. The comparison is the authors' own.
+    note: 'Read in the full text. The estimate comes from simulations, not from a run on hardware (p. 1), and part of it rests on an assumption the authors could check only for the smaller version (p. 14). The comparison is the authors'' own.'
+    checked_on: 2027-01-01
 
   - id: t-gate-simulation-cost
-    claim: "The cost of the best known classical simulation of Clifford+T circuits grows exponentially with the number of T gates."
+    claim: "The cost of Bravyi and Gosset's classical simulation of Clifford+T circuits grows exponentially with the number of T gates."
     where: [/learn/gates-circuits-and-the-expensive-gate/]
     source: 'Bravyi and Gosset, "Improved classical simulation of quantum circuits dominated by Clifford gates", Phys. Rev. Lett. 116, 250501 (2016), arXiv:1601.07601'
     url: https://arxiv.org/abs/1601.07601
     status: checked
-    note: Abstract read. Methods improve, so "best known" is as of that paper.
+    note: 'Read in the full text. Stated on p. 1. This is the cost of their method, not a proof that no method does better. Methods limited by entanglement instead can handle some circuits with many T gates.'
+    checked_on: 2027-01-01
 
   - id: quadratic-speedups
-    claim: "Small quadratic speedups are unlikely to give a practical advantage on early fault-tolerant machines, because of error-correction overhead."
+    claim: "Quadratic speedups are not expected to give a practical advantage on early fault-tolerant machines unless error correction improves significantly."
     where: [/learn/what-quantum-computers-are-for/]
     source: 'Babbush, McClean, Newman, Gidney, Boixo and Neven, "Focus beyond quadratic speedups for error-corrected quantum advantage", arXiv:2011.04149'
     url: https://arxiv.org/abs/2011.04149
     status: checked
-    note: Abstract read. This is the authors' estimate.
+    note: 'Read in the full text. The conclusion is on p. 1. The authors call it a back-of-the-envelope analysis (p. 2), and it assumes surface codes on superconducting hardware.'
+    checked_on: 2027-01-01
 
   - id: dequantised-recommendation
-    claim: "A classical algorithm matched a quantum recommendation algorithm and removed its claimed exponential speedup."
+    claim: "A classical algorithm came within a polynomial factor of a quantum recommendation algorithm and removed its claimed exponential speedup."
     where: [/learn/what-quantum-computers-are-for/]
     source: 'Tang, "A quantum-inspired classical algorithm for recommendation systems", arXiv:1807.04271'
     url: https://arxiv.org/abs/1807.04271
     status: checked
-    note: Abstract read.
+    note: 'Read in the full text. Proved, not benchmarked (p. 1). The author says direct use is infeasible in practice (p. 7).'
+    checked_on: 2027-01-01
 
   - id: ibm-certified-fidelity
-    claim: "In July 2026, IBM and collaborators reported a 64-qubit depth-73 circuit with 314 T gates, encoded in 76 physical qubits, with a certified fidelity lower bound of 0.349 at 95% confidence, and claim results beyond the classical methods they tried."
+    claim: "Version 3 (2 September 2026) of a preprint by IBM and collaborators reports a 64-qubit depth-73 circuit with 314 T gates, encoded in 76 physical qubits, with a fidelity lower bound of 0.349 at 95% confidence, and estimates that current classical methods cannot simulate it."
     where: [/learn/what-quantum-computers-are-for/]
     source: 'Martiel et al., "Sampling hard circuits with verifiably high fidelity", arXiv:2607.25941 (28 July 2026, version 3 of 2 September 2026)'
     url: https://arxiv.org/abs/2607.25941
     status: checked
-    note: Abstract read. A preprint. The claim is the authors' and is limited to the classical methods they tried.
+    note: 'Read in the full text. The circuit in the first version, on 70 qubits, was later simulated on 256 graphics processors in 37 minutes (p. 29). The bound is device dependent (p. 1) and is not a direct measurement of the final circuit (p. 2). About 4 runs in 10,000 are kept (p. 5).'
+    checked_on: 2027-01-01
 
   - id: gottesman-knill
     claim: "Clifford circuits with stabilizer inputs and Pauli measurements can be simulated efficiently on a classical computer (the Gottesman-Knill theorem)."
@@ -188,15 +200,17 @@ claims:
     source: 'Temme, Bravyi and Gambetta, "Error mitigation for short-depth quantum circuits", Phys. Rev. Lett. 119, 180509 (2017), arXiv:1612.02058'
     url: https://arxiv.org/abs/1612.02058
     status: standard
-    note: The abstract names the two methods but does not state the scaling; the scaling is a well-known property of the method, cited to the full paper and not re-read on that date.
+    note: 'Method and conditions read in the full text on 1 January 2027. The exponential growth is given for probabilistic error cancellation only.'
+    checked_on: 2027-01-01
 
   - id: lattice-surgery
-    claim: "In the surface code, Clifford gates between logical qubits can be carried out by changing which parities are measured (lattice surgery), without a magic state."
+    claim: "In the surface code, a CNOT between logical qubits can be carried out by merging and splitting patches (lattice surgery), without a magic state."
     where: [/learn/gates-circuits-and-the-expensive-gate/]
     source: 'Horsman, Fowler, Devitt and Van Meter, "Surface code quantum computing by lattice surgery", New J. Phys. 14, 123011 (2012), arXiv:1111.4022'
     url: https://arxiv.org/abs/1111.4022
     status: standard
-    note: Cited and not re-read on that date. Fowler et al., arXiv:1208.0928, show the same for braiding.
+    note: 'Read in the full text. A construction, not an experiment. The paper gives a CNOT and a Hadamard method; it says other rotations need ancilla states (p. 13). The earlier wording, that all Clifford gates can be done this way, went beyond the source.'
+    checked_on: 2027-01-01
 
   - id: shor-polynomial
     claim: "Shor's algorithm factors integers in polynomial time, and the best known classical algorithm (the general number field sieve) is sub-exponential but not polynomial."
@@ -220,7 +234,8 @@ claims:
     source: 'Google Quantum AI, "Quantum error correction below the surface code threshold", arXiv:2408.13687 (Nature 638, 920, 2025)'
     url: https://arxiv.org/abs/2408.13687
     status: checked
-    note: Abstract read. The paper's own figures; the text on the page that the decoder "must have processed rounds in parallel or in a pipeline" is an inference from them, not a statement in the abstract.
+    note: 'Read in the full text. The average is 63 microseconds, constant up to a million cycles, on a 72-qubit processor, and does not include feedback into the circuit (p. 6). The paper states that different threads work on different blocks, so this is no longer an inference.'
+    checked_on: 2027-01-01
 
   - id: axe-audit-october-2026
     claim: "Sixteen pages pass axe-core 4.10.2's WCAG 2.0, 2.1 and 2.2 level A and AA rules and its best-practice rules in a light and a dark theme."
@@ -255,12 +270,13 @@ claims:
     note: Textbook results, cited and not re-derived. The simulation on the page samples from the quantum prediction and does not test it.
 
   - id: neutral-atom-shor
-    claim: "A March 2026 preprint estimates that Shor's algorithm could run with as few as 10,000 reconfigurable neutral-atom qubits: a few days for discrete logarithms on the P-256 curve with 26,000 qubits, and one to two orders of magnitude longer for RSA-2048, under stated assumptions."
+    claim: "A March 2026 preprint estimates that about 10,000 neutral-atom qubits could break a 256-bit elliptic curve in almost three years, and 26,000 in about 10 days; RSA-2048 would take about 97 days with 102,000 qubits and more than a century with about 11,000, under stated assumptions."
     where: [/learn/what-quantum-computers-are-for/, /pqc/what-a-quantum-computer-breaks/]
     source: 'Cain, Xu, King, Picard, Levine, Endres, Preskill, Huang and Bluvstein, "Shor''s algorithm is possible with as few as 10,000 reconfigurable atomic qubits", arXiv:2603.28627 (30 March 2026)'
     url: https://arxiv.org/abs/2603.28627
     status: checked
-    note: Abstract read on 23 October 2026. A theoretical estimate and a preprint. The authors state that substantial engineering challenges remain.
+    note: 'Read in the full text. The run times are in figure 3 (p. 6) and on p. 7, for a 1 millisecond cycle; the conversion to years is ours. The fast versions assume parallel operations (p. 6). A theoretical estimate and a preprint. The authors hold shares in a company developing such machines (p. 26). An earlier version of this entry joined the count of one design to the time of another.'
+    checked_on: 2027-01-01
 
   - id: rsa-2048-in-2019
     claim: "In 2019 Gidney and Ekerå estimated that a 2048-bit RSA number could be factored in eight hours by a quantum computer with 20 million noisy qubits."
@@ -268,8 +284,8 @@ claims:
     source: 'Gidney and Ekerå, "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", arXiv:1905.09749 (2019)'
     url: https://arxiv.org/abs/1905.09749
     status: checked
-    checked_on: 2026-11-08
-    note: Title read, and the figures confirmed by the abstract of Gidney's 2025 paper, which restates them.
+    checked_on: 2027-01-01
+    note: 'Read in the full text. Eight hours is an expected time: about 5 hours per run with a 31% chance of having to repeat it (p. 16).'
 
   - id: shor-original
     claim: "Shor's algorithm factors integers and computes discrete logarithms in polynomial time on a quantum computer."
@@ -280,12 +296,13 @@ claims:
     note: Title and authorship confirmed. The result is textbook material, cited and not re-derived.
 
   - id: grover-optimality
-    claim: "Grover's algorithm searches an unstructured space of size N in about the square root of N steps, and the square root cannot be improved for unstructured search, including by running many machines in parallel."
+    claim: "Grover's algorithm searches an unstructured space of size N in about the square root of N steps, and no quantum method needs fewer for unstructured search. Using S machines at once cuts the time by at most the square root of S."
     where: [/pqc/symmetric-cryptography-survives/]
     source: 'Grover, arXiv:quant-ph/9605043; Zalka, "Grover''s quantum searching algorithm is optimal", arXiv:quant-ph/9711070'
     url: https://arxiv.org/abs/quant-ph/9711070
     status: standard
-    note: Titles and authorship confirmed. Textbook results, cited and not re-derived. The statement about parallel machines was not re-read in Zalka's paper.
+    note: 'The statement about parallel machines was read in the full text of Zalka''s paper (p. 10). The rest is textbook material, cited and not re-derived.'
+    checked_on: 2027-01-01
 
   - id: nist-curve-dates
     claim: "On 30 December 2026 NIST deprecated elliptic curves smaller than 384 bits, including P-256 and Ed25519, and set them to be disallowed after 31 December 2027 except for legacy use. RSA of 2048 bits or more and curves such as P-384 are deprecated after 31 December 2028, and quantum-vulnerable public-key algorithms are planned to be generally disallowed after 31 December 2032."

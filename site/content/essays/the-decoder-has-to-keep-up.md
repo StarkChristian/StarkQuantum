@@ -6,6 +6,11 @@ difficulty: Advanced
 published: 2026-09-20
 reviewed: 2026-09-20
 living: false
+revisions:
+  - date: 2026-09-20
+    note: Published.
+  - date: 2027-01-01
+    note: "Checked against the full paper. The 2.14 and 0.143 per cent figures were decoded afterwards; the live result, now added, came from a smaller chip. Also corrected the description of throughput, which assumed a decoder that handles one round at a time."
 summary: >-
   Error correction is usually described as a code. In operation it is a
   classical computing problem with a deadline, and the deadline is set by the
@@ -55,8 +60,8 @@ pause while the decoder thinks.
 There are two ways for the decoder to fail, and they are worth separating
 because they have different fixes.
 
-The first is throughput. If the decoder takes longer to process one round than
-the device takes to produce the next one, work accumulates. The queue does not
+The first is throughput. If the decoder completes rounds more slowly than
+the device produces them, work accumulates. The queue does not
 settle at some larger constant; it grows for as long as the machine runs. This
 is why decoding is not a problem you can solve by waiting a bit longer at the
 end, and why it gets harder rather than easier as a computation gets longer.
@@ -83,7 +88,9 @@ distance-5 code integrated with a real-time decoder. The logical error rate
 was suppressed by a factor of 2.14, plus or minus 0.02, for each increase of
 two in code distance, and the distance-7 memory reached 0.143 per cent error
 per cycle on 101 qubits. It exceeded the lifetime of its best physical qubit
-by a factor of 2.4.
+by a factor of 2.4. Those figures were decoded afterwards. The live result came
+from a second chip with 72 qubits: 0.35 per cent error per cycle at distance 5, and
+a suppression factor of 2.0.
 
 The number that matters here is a different one. Decoding in real time, the
 team reported an average decoder latency of 63 microseconds at distance 5,
@@ -92,7 +99,9 @@ microseconds.
 
 Read those two figures together. The decoder was not keeping pace with each
 individual round within that round; it was keeping pace on average across a
-long run, with latency absorbed by the frame. A million cycles at 1.1
+long run, with each answer arriving about 57 cycles late. Different processor threads
+worked on different blocks of cycles. Nothing in this memory test had to wait for
+the answer. A million cycles at 1.1
 microseconds is a little over a second of continuous operation. That is a real
 result and it is also the scale at which it was demonstrated.
 
@@ -102,8 +111,8 @@ An average latency is a reassuring number and it is not the one that decides
 whether a machine finishes a computation.
 
 Take the throughput condition first, because it has a shape worth being
-explicit about. Call the decoder's processing time for one round of syndrome
-data t_d, and the device's measurement cycle t_c. If t_d exceeds t_c, then
+explicit about. Call the average time between completed rounds t_d, counting
+all parallel workers, and the device's measurement cycle t_c. If t_d exceeds t_c, then
 each round adds t_d minus t_c to the backlog. There is no equilibrium: over a
 run of n rounds the queue grows in proportion to n, and the wait before any
 outcome can be resolved grows with it. A decoder that is five per cent too
@@ -121,7 +130,8 @@ So the interesting questions about a reported decoder are which statistic was
 reported, and what the distribution looked like behind it. An average latency
 with no tail figure describes a component that usually keeps up. Whether it
 keeps up when it matters is a different measurement, and the two are easy to
-confuse when only one is published.
+confuse when only one is published. The Google paper does show the spread: latency
+stayed steady, with brief spikes from which the decoder recovered.
 
 ## Why distance makes it worse
 
