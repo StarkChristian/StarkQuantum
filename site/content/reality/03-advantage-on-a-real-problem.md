@@ -4,6 +4,7 @@ question: Advantage on a scientific or industrial problem someone actually has
 status: not-yet
 status_label: Not yet
 reviewed: 2026-11-08
+plain: "No quantum computer has yet given a scientist or a company an answer they needed and could not get another way."
 changes:
   - date: 2026-11-08
     note: "Reviewed 8 November, not applied. No result found since 8 September meets the three conditions. The search covered arXiv and the main journals, not chemistry or materials journals specifically. The answer stays Not yet."

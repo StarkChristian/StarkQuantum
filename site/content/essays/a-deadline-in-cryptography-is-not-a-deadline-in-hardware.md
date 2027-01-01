@@ -13,6 +13,8 @@ revisions:
     note: "Corrected the evidence box. It said estimates sit in the millions of physical qubits; 2025 and 2026 estimates are below one million, and one is below 100,000. NIST has also said its deprecation dates will move earlier."
   - date: 2026-12-31
     note: "Noted that NIST moved its dates on 30 December 2026, and that part of its reasoning is not about hardware."
+  - date: 2027-01-01
+    note: "Corrected the body text, which still said that estimates have consistently landed in the millions of physical qubits. The evidence box was corrected on 12 December; this paragraph was missed."
 summary: >-
   Migration deadlines for post-quantum cryptography are real and worth meeting.
   They are not predictions about when a quantum computer will exist, and
@@ -104,12 +106,12 @@ algorithm needs a fault-tolerant machine. Not a large noisy one — a corrected
 one, running deep circuits for hours without accumulating a single uncorrected
 logical error.
 
-Published resource estimates for factoring a 2048-bit RSA modulus have
-consistently landed in the range of millions of physical qubits with error rates
-well below threshold and error correction running throughout, with runtimes of
-hours to days. The estimates have come down over time as algorithms and codes
-improved, and they may come down further. They have not come down to anything
-near what exists.
+Published resource estimates for factoring a 2048-bit RSA modulus have fallen
+from about 20 million physical qubits in 2019 to under a million in 2025, and to
+under 100,000 in one 2026 preprint. All of them assume error rates below
+threshold and error correction running throughout. The estimates have come down
+as algorithms and codes improved, and they may come down further. No machine
+exists that could run any of them.
 
 Note where the movement in those estimates comes from. It comes from better
 arithmetic circuits, better error-correcting codes, and better magic state

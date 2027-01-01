@@ -4,6 +4,20 @@ question: Logical qubits with useful operations
 status: early
 status_label: Early
 reviewed: 2026-11-08
+plain: "The hardest gates have been run on encoded qubits in small experiments, but not in long computations with steady error rates."
+evidence:
+  - name: "Fault-tolerant execution of error-corrected quantum algorithms, Phys. Rev. X (2026), arXiv:2603.04584"
+    url: https://arxiv.org/abs/2603.04584
+    kind: peer-reviewed
+    shows: "Small algorithms with a logical T gate on trapped ions, performing close to the unencoded circuits."
+  - name: "Experimental demonstration of logical magic state distillation, Nature 645, 620 (2025), arXiv:2412.15165"
+    url: https://arxiv.org/abs/2412.15165
+    kind: peer-reviewed
+    shows: "Distillation at distances 3 and 5 on neutral atoms gave better magic states than went in."
+  - name: "Early fault-tolerant magic state synthesis with color code on a superconducting processor, arXiv:2611.00404"
+    url: https://arxiv.org/abs/2611.00404
+    kind: preprint
+    shows: "Magic states cultivated and combined with real-time correction, with post-selection."
 changes:
   - date: 2026-11-08
     summary: "Three experiments ran non-Clifford operations on logical qubits, but none kept error rates flat across deep circuits. The answer stays Early."

@@ -4,6 +4,16 @@ question: Stable, repeated error correction below threshold
 status: early
 status_label: Early
 reviewed: 2026-11-08
+plain: "Encoding can now make errors rarer as the code grows, on two kinds of machine, but for seconds rather than hours."
+evidence:
+  - name: "Quantum error correction below the surface code threshold, Nature 638, 920 (2025), arXiv:2408.13687"
+    url: https://arxiv.org/abs/2408.13687
+    kind: peer-reviewed
+    shows: "On a superconducting processor, each step up in code distance cut the logical error rate by a factor of 2.14."
+  - name: "Quantum error correction well below the color code threshold, arXiv:2610.24077"
+    url: https://arxiv.org/abs/2610.24077
+    kind: preprint
+    shows: "On a trapped-ion processor, color codes of distance 3, 5 and 7 gave a factor of about 12 per step."
 changes:
   - date: 2026-11-08
     summary: "A trapped-ion color-code preprint (arXiv:2610.24077) shows below-threshold suppression on a second platform, but not operation over hours. The answer stays Early."

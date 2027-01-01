@@ -1,72 +1,84 @@
 # The register of factual and numerical claims on the learning and tool pages.
 # Each entry names the claim, where it is used, the source, and what was done
 # with the source. Statuses: checked, vendor, derived, standard.
+# The id is the address of a claim (/claims/#claim-<id>) and its key in the data
+# files. Never change or reuse one, even when the wording of the claim changes.
 checked_on: 2026-10-23
 claims:
-  - claim: "A 2048-bit RSA number can be factored with fewer than one million noisy qubits in less than a week, under the hardware assumptions in the paper."
+  - id: rsa-2048-under-one-million
+    claim: "A 2048-bit RSA number can be factored with fewer than one million noisy qubits in less than a week, under the hardware assumptions in the paper."
     where: [/learn/what-quantum-computers-are-for/, /pqc/what-a-quantum-computer-breaks/]
     source: 'Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits", arXiv:2505.15917, 21 May 2025'
     url: https://arxiv.org/abs/2505.15917
     status: checked
     note: Title and abstract read.
 
-  - claim: "For the surface code, the logical error rate per cycle is fitted by P_L = 0.03 (p / p_th)^((d + 1) / 2) with a per-step threshold of 0.57%."
+  - id: surface-code-error-model
+    claim: "For the surface code, the logical error rate per cycle is fitted by P_L = 0.03 (p / p_th)^((d + 1) / 2) with a per-step threshold of 0.57%."
     where: [/overhead/, /learn/error-correction-in-one-page/]
     source: 'Fowler, Mariantoni, Martinis and Cleland, "Surface codes: Towards practical large-scale quantum computation", arXiv:1208.0928'
     url: https://arxiv.org/abs/1208.0928
     status: checked
     note: Equation 11 and the threshold stated with Fig. 4 read in the full text. The threshold depends on the implementation.
 
-  - claim: "Matching-based decoding gives a threshold of about 0.78% with imperfect syndrome extraction (toric code), and the surface code is close to the toric code."
+  - id: toric-threshold
+    claim: "Matching-based decoding gives a threshold of about 0.78% with imperfect syndrome extraction (toric code), and the surface code is close to the toric code."
     where: [/threshold/, /learn/error-correction-in-one-page/]
     source: 'Wang, Fowler, Stephens and Hollenberg, "Threshold error rates for the toric and surface codes", arXiv:0905.0531'
     url: https://arxiv.org/abs/0905.0531
     status: checked
     note: Abstract read.
 
-  - claim: "The simulated curves for surface codes of distance 5 and 9 cross at about 0.73% physical error rate per operation."
+  - id: simulated-threshold
+    claim: "The simulated curves for surface codes of distance 5 and 9 cross at about 0.73% physical error rate per operation."
     where: [/threshold/, /overhead/, /learn/error-correction-in-one-page/]
     source: "The simulation on this site: data at /threshold.json, script tools/threshold_sim.py"
     url: /threshold.json
     status: derived
     note: One noise model, one decoder. The crossing moves with the pair of distances compared.
 
-  - claim: "With the Fowler et al. constants and a physical error rate of 0.10%, one logical qubit needs code distance 11 (241 physical qubits) for a logical error rate of 1 in a million per round, and distance 27 (1,457 physical qubits) for 1 in a trillion."
+  - id: overhead-distances
+    claim: "With the Fowler et al. constants and a physical error rate of 0.10%, one logical qubit needs code distance 11 (241 physical qubits) for a logical error rate of 1 in a million per round, and distance 27 (1,457 physical qubits) for 1 in a trillion."
     where: [/overhead/, /learn/error-correction-in-one-page/]
     source: "The overhead calculator on this site, using equation 11 of arXiv:1208.0928 and 2d^2 - 1 qubits per rotated patch"
     url: /overhead/
     status: derived
     note: Recomputed on 9 December 2026 from the formula on the page. Smallest odd distance whose logical error rate is at or below the target.
 
-  - claim: "RSA-2048 can be factored with fewer than 100,000 physical qubits using qLDPC codes, given a physical error rate of 10^-3, a 1 microsecond code cycle and a 10 microsecond reaction time."
+  - id: rsa-2048-qldpc
+    claim: "RSA-2048 can be factored with fewer than 100,000 physical qubits using qLDPC codes, given a physical error rate of 10^-3, a 1 microsecond code cycle and a 10 microsecond reaction time."
     where: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/, /articles/a-deadline-in-cryptography-is-not-a-deadline-in-hardware/]
     source: 'Webster et al., "The Pinnacle Architecture", arXiv:2602.11457 (v2, 5 May 2026)'
     url: https://arxiv.org/abs/2602.11457
     status: checked
     note: Abstract read on 12 December 2026. A preprint and a resource estimate, not a demonstration.
 
-  - claim: "Shor's algorithm for a 256-bit elliptic-curve discrete logarithm needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 1,450 and 70 million; on superconducting hardware at a 10^-3 error rate, fewer than half a million physical qubits and minutes."
+  - id: ecc-256-resources
+    claim: "Shor's algorithm for a 256-bit elliptic-curve discrete logarithm needs fewer than 1,200 logical qubits and 90 million Toffoli gates, or fewer than 1,450 and 70 million; on superconducting hardware at a 10^-3 error rate, fewer than half a million physical qubits and minutes."
     where: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/]
     source: 'Babbush et al., arXiv:2603.28846 (v2, 15 April 2026)'
     url: https://arxiv.org/abs/2603.28846
     status: checked
     note: Abstract read on 12 December 2026. The circuits are not published; the authors validate them with a zero-knowledge proof.
 
-  - claim: "Factoring RSA-2048 on cat qubits requires about 23,000 cat qubits and 3.14 days, assuming a 1 microsecond cycle, a 10 microsecond reaction time, phase-flip noise of 5 x 10^-4 and no bit-flips."
+  - id: rsa-2048-cat-qubits
+    claim: "Factoring RSA-2048 on cat qubits requires about 23,000 cat qubits and 3.14 days, assuming a 1 microsecond cycle, a 10 microsecond reaction time, phase-flip noise of 5 x 10^-4 and no bit-flips."
     where: [/pqc/what-a-quantum-computer-breaks/, /articles/what-was-broken-at-the-end-of-2026/, /news/shor-on-cat-qubits-rsa-2048/]
     source: 'Pappalardo et al., arXiv:2610.37839 (v2, 19 November 2026)'
     url: https://arxiv.org/abs/2610.37839
     status: checked
     note: Abstract read on 12 December 2026.
 
-  - claim: "Even 2^1000 quantum operations would be far below the cost of the November 2026 quantum module-lattice algorithm against ML-KEM-512 and ML-DSA-44."
+  - id: module-lattice-cost
+    claim: "Even 2^1000 quantum operations would be far below the cost of the November 2026 quantum module-lattice algorithm against ML-KEM-512 and ML-DSA-44."
     where: [/pqc/, /pqc/what-a-quantum-computer-breaks/, /pqc/key-encapsulation-and-ml-kem/, /articles/what-was-broken-at-the-end-of-2026/, /news/anthropic-quantum-algorithm-module-lattices/]
     source: 'Cryptography Incident Review Group, "Initial Assessment of Anthropic''s Findings on Lattice Cryptography", 30 November 2026, footnote 2'
     url: https://cirg.org/statements/1/
     status: checked
     note: Read in full on 12 December 2026. The group says it used AI models to help estimate the cost; the estimate is the group's, not an independent derivation by this site.
 
-  - claim: "On 30 December 2026 the US government listed algorithms to migrate first: DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and prime-field elliptic curves other than P-384 and P-521. It calls the first three the most vulnerable."
+  - id: us-migrate-first
+    claim: "On 30 December 2026 the US government listed algorithms to migrate first: DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and prime-field elliptic curves other than P-384 and P-521. It calls the first three the most vulnerable."
     where: [/articles/what-was-broken-at-the-end-of-2026/]
     source: 'US government, "USG Follow-Up Joint Statement on Post Quantum Cryptography", 30 December 2026'
     url: https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography
@@ -74,154 +86,176 @@ claims:
     checked_on: 2026-12-31
     note: Read on NIST's site. The statement describes no method and gives no size for any weakness.
 
-  - claim: "A fit of the logical error rate with threshold 0.73% gives a prefactor of about 0.008, within a factor of about 1.4 of the points used."
+  - id: fitted-prefactor
+    claim: "A fit of the logical error rate with threshold 0.73% gives a prefactor of about 0.008, within a factor of about 1.4 of the points used."
     where: [/overhead/]
     source: "The simulation on this site"
     url: /threshold.json
     status: derived
     note: The best-fit prefactor falls as the distance grows.
 
-  - claim: "A trapped-ion two-qubit gate error of 8.4(7) x 10^-5 was estimated on a laboratory prototype, without ground-state cooling."
+  - id: ion-gate-error
+    claim: "A trapped-ion two-qubit gate error of 8.4(7) x 10^-5 was estimated on a laboratory prototype, without ground-state cooling."
     where: [/learn/why-qubits-go-wrong/]
     source: 'IonQ, "Trapped-ion two-qubit gates with >99.99% fidelity without ground-state cooling", arXiv:2510.17286'
     url: https://arxiv.org/abs/2510.17286
     status: vendor
     note: Abstract read. The figure is the vendor's estimate and has not been independently verified. The abstract does not say whether it was measured on an isolated pair or in a full device.
 
-  - claim: "A 105-qubit superconducting processor had a mean T1 of 68 microseconds, a T2 (CPMG) of 89 microseconds and a controlled-Z gate duration of 42 nanoseconds."
+  - id: transmon-coherence
+    claim: "A 105-qubit superconducting processor had a mean T1 of 68 microseconds, a T2 (CPMG) of 89 microseconds and a controlled-Z gate duration of 42 nanoseconds."
     where: [/learn/reading-a-hardware-spec-sheet/]
     source: 'Google Quantum AI, "Quantum error correction below the surface code threshold", arXiv:2408.13687 (Nature 638, 920, 2025)'
     url: https://arxiv.org/abs/2408.13687
     status: checked
     note: Values read in the text of the paper.
 
-  - claim: "Magic state cultivation reports about an order of magnitude fewer qubit-rounds than prior approaches for the same logical error rate."
+  - id: magic-state-cultivation
+    claim: "Magic state cultivation reports about an order of magnitude fewer qubit-rounds than prior approaches for the same logical error rate."
     where: [/learn/gates-circuits-and-the-expensive-gate/]
     source: 'Gidney, Shutty and Jones, "Magic state cultivation: growing T states as cheap as CNOT gates", arXiv:2409.17595'
     url: https://arxiv.org/abs/2409.17595
     status: checked
     note: Abstract read. The comparison is the authors' own.
 
-  - claim: "The cost of the best known classical simulation of Clifford+T circuits grows exponentially with the number of T gates."
+  - id: t-gate-simulation-cost
+    claim: "The cost of the best known classical simulation of Clifford+T circuits grows exponentially with the number of T gates."
     where: [/learn/gates-circuits-and-the-expensive-gate/]
     source: 'Bravyi and Gosset, "Improved classical simulation of quantum circuits dominated by Clifford gates", Phys. Rev. Lett. 116, 250501 (2016), arXiv:1601.07601'
     url: https://arxiv.org/abs/1601.07601
     status: checked
     note: Abstract read. Methods improve, so "best known" is as of that paper.
 
-  - claim: "Small quadratic speedups are unlikely to give a practical advantage on early fault-tolerant machines, because of error-correction overhead."
+  - id: quadratic-speedups
+    claim: "Small quadratic speedups are unlikely to give a practical advantage on early fault-tolerant machines, because of error-correction overhead."
     where: [/learn/what-quantum-computers-are-for/]
     source: 'Babbush, McClean, Newman, Gidney, Boixo and Neven, "Focus beyond quadratic speedups for error-corrected quantum advantage", arXiv:2011.04149'
     url: https://arxiv.org/abs/2011.04149
     status: checked
     note: Abstract read. This is the authors' estimate.
 
-  - claim: "A classical algorithm matched a quantum recommendation algorithm and removed its claimed exponential speedup."
+  - id: dequantised-recommendation
+    claim: "A classical algorithm matched a quantum recommendation algorithm and removed its claimed exponential speedup."
     where: [/learn/what-quantum-computers-are-for/]
     source: 'Tang, "A quantum-inspired classical algorithm for recommendation systems", arXiv:1807.04271'
     url: https://arxiv.org/abs/1807.04271
     status: checked
     note: Abstract read.
 
-  - claim: "In July 2026, IBM and collaborators reported a 64-qubit depth-73 circuit with 314 T gates, encoded in 76 physical qubits, with a certified fidelity lower bound of 0.349 at 95% confidence, and claim results beyond the classical methods they tried."
+  - id: ibm-certified-fidelity
+    claim: "In July 2026, IBM and collaborators reported a 64-qubit depth-73 circuit with 314 T gates, encoded in 76 physical qubits, with a certified fidelity lower bound of 0.349 at 95% confidence, and claim results beyond the classical methods they tried."
     where: [/learn/what-quantum-computers-are-for/]
     source: 'Martiel et al., "Sampling hard circuits with verifiably high fidelity", arXiv:2607.25941 (28 July 2026, version 3 of 2 September 2026)'
     url: https://arxiv.org/abs/2607.25941
     status: checked
     note: Abstract read. A preprint. The claim is the authors' and is limited to the classical methods they tried.
 
-  - claim: "Clifford circuits with stabilizer inputs and Pauli measurements can be simulated efficiently on a classical computer (the Gottesman-Knill theorem)."
+  - id: gottesman-knill
+    claim: "Clifford circuits with stabilizer inputs and Pauli measurements can be simulated efficiently on a classical computer (the Gottesman-Knill theorem)."
     where: [/learn/gates-circuits-and-the-expensive-gate/]
     source: 'Gottesman, "The Heisenberg Representation of Quantum Computers", arXiv:quant-ph/9807006; Nielsen and Chuang, section 10.5.4'
     url: https://arxiv.org/abs/quant-ph/9807006
     status: standard
     note: Textbook result, cited and not re-derived.
 
-  - claim: "An unknown quantum state cannot be copied (no-cloning)."
+  - id: no-cloning
+    claim: "An unknown quantum state cannot be copied (no-cloning)."
     where: [/learn/what-a-qubit-is/]
     source: 'Wootters and Zurek, "A single quantum cannot be cloned", Nature 299, 802 (1982)'
     url:
     status: standard
     note: Textbook result, cited and not re-derived.
 
-  - claim: "T2 cannot exceed 2 T1."
+  - id: t2-limit
+    claim: "T2 cannot exceed 2 T1."
     where: [/learn/why-qubits-go-wrong/]
     source: "Nielsen and Chuang, chapter 8"
     url:
     status: standard
     note: Textbook result, cited and not re-derived.
 
-  - claim: "A rotated surface-code patch of distance d uses d^2 data qubits and d^2 - 1 check qubits, and a code of odd distance d corrects any (d - 1) / 2 errors or fewer."
+  - id: rotated-patch-qubits
+    claim: "A rotated surface-code patch of distance d uses d^2 data qubits and d^2 - 1 check qubits, and a code of odd distance d corrects any (d - 1) / 2 errors or fewer."
     where: [/overhead/, /learn/error-correction-in-one-page/]
     source: "Fowler et al., arXiv:1208.0928; Gottesman, arXiv:quant-ph/0004072"
     url: https://arxiv.org/abs/quant-ph/0004072
     status: standard
     note: The figure's layout is also checked by the site build, which verifies four X checks and four Z checks that all commute.
 
-  - claim: "For probabilistic error cancellation, the number of circuit runs needed grows exponentially with the total noise in the circuit."
+  - id: error-cancellation-cost
+    claim: "For probabilistic error cancellation, the number of circuit runs needed grows exponentially with the total noise in the circuit."
     where: [/learn/why-qubits-go-wrong/]
     source: 'Temme, Bravyi and Gambetta, "Error mitigation for short-depth quantum circuits", Phys. Rev. Lett. 119, 180509 (2017), arXiv:1612.02058'
     url: https://arxiv.org/abs/1612.02058
     status: standard
     note: The abstract names the two methods but does not state the scaling; the scaling is a well-known property of the method, cited to the full paper and not re-read on that date.
 
-  - claim: "In the surface code, Clifford gates between logical qubits can be carried out by changing which parities are measured (lattice surgery), without a magic state."
+  - id: lattice-surgery
+    claim: "In the surface code, Clifford gates between logical qubits can be carried out by changing which parities are measured (lattice surgery), without a magic state."
     where: [/learn/gates-circuits-and-the-expensive-gate/]
     source: 'Horsman, Fowler, Devitt and Van Meter, "Surface code quantum computing by lattice surgery", New J. Phys. 14, 123011 (2012), arXiv:1111.4022'
     url: https://arxiv.org/abs/1111.4022
     status: standard
     note: Cited and not re-read on that date. Fowler et al., arXiv:1208.0928, show the same for braiding.
 
-  - claim: "Shor's algorithm factors integers in polynomial time, and the best known classical algorithm (the general number field sieve) is sub-exponential but not polynomial."
+  - id: shor-polynomial
+    claim: "Shor's algorithm factors integers in polynomial time, and the best known classical algorithm (the general number field sieve) is sub-exponential but not polynomial."
     where: [/learn/what-quantum-computers-are-for/]
     source: 'Shor, "Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer", SIAM J. Comput. 26, 1484 (1997)'
     url:
     status: standard
     note: Textbook result, cited and not re-read on that date.
 
-  - claim: "Grover's algorithm searches N unstructured items in about the square root of N steps."
+  - id: grover-square-root
+    claim: "Grover's algorithm searches N unstructured items in about the square root of N steps."
     where: [/learn/what-quantum-computers-are-for/]
     source: "Grover, \"A fast quantum mechanical algorithm for database search\", Proceedings of STOC 1996; Nielsen and Chuang, chapter 6"
     url:
     status: standard
     note: Textbook result, cited and not re-read on that date.
 
-  - claim: "A distance-5 surface code ran with a real-time decoder at an average latency of 63 microseconds, for up to a million cycles, with a cycle time of 1.1 microseconds."
+  - id: realtime-decoder-latency
+    claim: "A distance-5 surface code ran with a real-time decoder at an average latency of 63 microseconds, for up to a million cycles, with a cycle time of 1.1 microseconds."
     where: [/decoder/]
     source: 'Google Quantum AI, "Quantum error correction below the surface code threshold", arXiv:2408.13687 (Nature 638, 920, 2025)'
     url: https://arxiv.org/abs/2408.13687
     status: checked
     note: Abstract read. The paper's own figures; the text on the page that the decoder "must have processed rounds in parallel or in a pipeline" is an inference from them, not a statement in the abstract.
 
-  - claim: "Sixteen pages pass axe-core 4.10.2's WCAG 2.0, 2.1 and 2.2 level A and AA rules and its best-practice rules in a light and a dark theme."
+  - id: axe-audit-october-2026
+    claim: "Sixteen pages pass axe-core 4.10.2's WCAG 2.0, 2.1 and 2.2 level A and AA rules and its best-practice rules in a light and a dark theme."
     where: [/colophon/]
     source: "An audit run on 23 October 2026 on a preview build; the build changed secondary-text colours as a result"
     url:
     status: derived
     note: Automated rules only. Not a statement of conformance to WCAG, which needs manual and assistive-technology testing.
 
-  - claim: "Experiments with entangled photons established the violation of Bell inequalities; the 2022 Nobel Prize in Physics went to Aspect, Clauser and Zeilinger for them."
+  - id: bell-experiments
+    claim: "Experiments with entangled photons established the violation of Bell inequalities; the 2022 Nobel Prize in Physics went to Aspect, Clauser and Zeilinger for them."
     where: [/learn/entanglement/]
     source: "The Nobel Prize in Physics 2022, nobelprize.org"
     url: https://www.nobelprize.org/prizes/physics/2022/summary/
     status: standard
     note: Cited and not re-read on that date; the prize page could not be fetched by the build's checker.
 
-  - claim: "A theory in which each particle carries pre-set answers cannot give a CHSH value above 2; quantum mechanics predicts up to 2 times the square root of 2 (about 2.83); for a Bell pair measured in one plane the results agree with probability cos^2(theta/2)."
+  - id: chsh-bound
+    claim: "A theory in which each particle carries pre-set answers cannot give a CHSH value above 2; quantum mechanics predicts up to 2 times the square root of 2 (about 2.83); for a Bell pair measured in one plane the results agree with probability cos^2(theta/2)."
     where: [/learn/entanglement/]
     source: 'Clauser, Horne, Shimony and Holt, Phys. Rev. Lett. 23, 880 (1969); Nielsen and Chuang, section 2.6'
     url:
     status: standard
     note: Textbook results, cited and not re-derived. The simulation on the page samples from the quantum prediction and does not test it.
 
-  - claim: "A March 2026 preprint estimates that Shor's algorithm could run with as few as 10,000 reconfigurable neutral-atom qubits: a few days for discrete logarithms on the P-256 curve with 26,000 qubits, and one to two orders of magnitude longer for RSA-2048, under stated assumptions."
+  - id: neutral-atom-shor
+    claim: "A March 2026 preprint estimates that Shor's algorithm could run with as few as 10,000 reconfigurable neutral-atom qubits: a few days for discrete logarithms on the P-256 curve with 26,000 qubits, and one to two orders of magnitude longer for RSA-2048, under stated assumptions."
     where: [/learn/what-quantum-computers-are-for/, /pqc/what-a-quantum-computer-breaks/]
     source: 'Cain, Xu, King, Picard, Levine, Endres, Preskill, Huang and Bluvstein, "Shor''s algorithm is possible with as few as 10,000 reconfigurable atomic qubits", arXiv:2603.28627 (30 March 2026)'
     url: https://arxiv.org/abs/2603.28627
     status: checked
     note: Abstract read on 23 October 2026. A theoretical estimate and a preprint. The authors state that substantial engineering challenges remain.
 
-  - claim: "In 2019 Gidney and Ekerå estimated that a 2048-bit RSA number could be factored in eight hours by a quantum computer with 20 million noisy qubits."
+  - id: rsa-2048-in-2019
+    claim: "In 2019 Gidney and Ekerå estimated that a 2048-bit RSA number could be factored in eight hours by a quantum computer with 20 million noisy qubits."
     where: [/pqc/what-a-quantum-computer-breaks/]
     source: 'Gidney and Ekerå, "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", arXiv:1905.09749 (2019)'
     url: https://arxiv.org/abs/1905.09749
@@ -229,21 +263,24 @@ claims:
     checked_on: 2026-11-08
     note: Title read, and the figures confirmed by the abstract of Gidney's 2025 paper, which restates them.
 
-  - claim: "Shor's algorithm factors integers and computes discrete logarithms in polynomial time on a quantum computer."
+  - id: shor-original
+    claim: "Shor's algorithm factors integers and computes discrete logarithms in polynomial time on a quantum computer."
     where: [/pqc/what-a-quantum-computer-breaks/]
     source: 'Shor, "Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer", arXiv:quant-ph/9508027'
     url: https://arxiv.org/abs/quant-ph/9508027
     status: standard
     note: Title and authorship confirmed. The result is textbook material, cited and not re-derived.
 
-  - claim: "Grover's algorithm searches an unstructured space of size N in about the square root of N steps, and the square root cannot be improved for unstructured search, including by running many machines in parallel."
+  - id: grover-optimality
+    claim: "Grover's algorithm searches an unstructured space of size N in about the square root of N steps, and the square root cannot be improved for unstructured search, including by running many machines in parallel."
     where: [/pqc/symmetric-cryptography-survives/]
     source: 'Grover, arXiv:quant-ph/9605043; Zalka, "Grover''s quantum searching algorithm is optimal", arXiv:quant-ph/9711070'
     url: https://arxiv.org/abs/quant-ph/9711070
     status: standard
     note: Titles and authorship confirmed. Textbook results, cited and not re-derived. The statement about parallel machines was not re-read in Zalka's paper.
 
-  - claim: "On 30 December 2026 NIST deprecated elliptic curves smaller than 384 bits, including P-256 and Ed25519, and set them to be disallowed after 31 December 2027 except for legacy use. RSA of 2048 bits or more and curves such as P-384 are deprecated after 31 December 2028, and quantum-vulnerable public-key algorithms are planned to be generally disallowed after 31 December 2032."
+  - id: nist-curve-dates
+    claim: "On 30 December 2026 NIST deprecated elliptic curves smaller than 384 bits, including P-256 and Ed25519, and set them to be disallowed after 31 December 2027 except for legacy use. RSA of 2048 bits or more and curves such as P-384 are deprecated after 31 December 2028, and quantum-vulnerable public-key algorithms are planned to be generally disallowed after 31 December 2032."
     where: [/pqc/, /pqc/harvest-now-decrypt-later/, /pqc/are-you-already-late/, /articles/what-was-broken-at-the-end-of-2026/]
     source: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
     url: https://csrc.nist.gov/projects/crypto-transitions/timelines
@@ -251,7 +288,8 @@ claims:
     checked_on: 2026-12-31
     note: Read on NIST's overview and timeline pages, including the rows for RSA and elliptic-curve signatures and key establishment. The page says it supersedes SP 800-131A and IR 8547. This entry replaces one that gave the 2030 and 2035 dates of IR 8547.
 
-  - claim: "NIST's timeline says a key-establishment scheme that is disallowed on its own can still be one input to an approved hybrid technique, such as one with ML-KEM, if another input comes from an approved key-establishment scheme."
+  - id: nist-hybrid-disallowed
+    claim: "NIST's timeline says a key-establishment scheme that is disallowed on its own can still be one input to an approved hybrid technique, such as one with ML-KEM, if another input comes from an approved key-establishment scheme."
     where: [/pqc/hybrid-key-exchange-and-where-to-start/]
     source: 'NIST, "Cryptographic Algorithm Transitions" (updated 30 December 2026)'
     url: https://csrc.nist.gov/projects/crypto-transitions/timelines
@@ -259,7 +297,8 @@ claims:
     checked_on: 2026-12-31
     note: Read in the conditions on the RSA and elliptic-curve key-establishment rows.
 
-  - claim: "The report says federal high-value assets and other prioritised systems are held to earlier deadlines under EO 14412 and OMB Memorandum M-26-15, including quantum-resistant key establishment by 31 December 2030."
+  - id: federal-earlier-deadlines
+    claim: "The report says federal high-value assets and other prioritised systems are held to earlier deadlines under EO 14412 and OMB Memorandum M-26-15, including quantum-resistant key establishment by 31 December 2030."
     where: [/pqc/are-you-already-late/]
     source: 'NIST IR 8547, October 2026, as it describes OMB Memorandum M-26-15'
     url: https://doi.org/10.6028/NIST.IR.8547
@@ -267,7 +306,8 @@ claims:
     checked_on: 2026-11-08
     note: Read in NIST IR 8547. The memorandum itself was not read, so this records what NIST says it requires.
 
-  - claim: "NIST IR 8547 names harvest now, decrypt later as a reason for requiring or recommending migration of key establishment before the classical schemes are generally disallowed."
+  - id: nist-harvest-now
+    claim: "NIST IR 8547 names harvest now, decrypt later as a reason for requiring or recommending migration of key establishment before the classical schemes are generally disallowed."
     where: [/pqc/harvest-now-decrypt-later/]
     source: 'NIST IR 8547, October 2026'
     url: https://doi.org/10.6028/NIST.IR.8547
@@ -275,7 +315,8 @@ claims:
     checked_on: 2026-11-08
     note: Read in the key-establishment passage of the report.
 
-  - claim: "NIST published FIPS 203, 204 and 205 on 13 August 2024, and lists FN-DSA as FIPS 206 in development and HQC as selected for standardization on 11 March 2025."
+  - id: fips-published
+    claim: "NIST published FIPS 203, 204 and 205 on 13 August 2024, and lists FN-DSA as FIPS 206 in development and HQC as selected for standardization on 11 March 2025."
     where: [/pqc/]
     source: 'NIST, Post-Quantum Cryptography project and PQC standardization process pages, each showing "Updated October 27, 2026"'
     url: https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization
@@ -283,7 +324,8 @@ claims:
     checked_on: 2026-11-08
     note: Both pages were read on 8 November 2026. A draft of FIPS 206 or of an HQC standard may exist elsewhere on the NIST site; the pages read do not mention one.
 
-  - claim: "Apple's iOS, iPadOS, macOS and visionOS 26 advertise hybrid quantum-secure key exchange in TLS 1.3, including X25519MLKEM768."
+  - id: apple-hybrid-tls
+    claim: "Apple's iOS, iPadOS, macOS and visionOS 26 advertise hybrid quantum-secure key exchange in TLS 1.3, including X25519MLKEM768."
     where: [/pqc/harvest-now-decrypt-later/]
     source: 'Apple, "Prepare your network for quantum-secure encryption in TLS" (published 18 June 2026)'
     url: https://support.apple.com/122756
@@ -291,7 +333,8 @@ claims:
     checked_on: 2026-11-08
     note: Page read. It describes what the client advertises; the server must also support the exchange for it to be used.
 
-  - claim: "Firefox 132 added support for a post-quantum key exchange mechanism for TLS 1.3."
+  - id: firefox-pq-tls
+    claim: "Firefox 132 added support for a post-quantum key exchange mechanism for TLS 1.3."
     where: [/pqc/harvest-now-decrypt-later/]
     source: 'Mozilla, Firefox 132.0 release notes (29 October 2024)'
     url: https://www.firefox.com/en-US/firefox/132.0/releasenotes/
@@ -299,14 +342,16 @@ claims:
     checked_on: 2026-11-08
     note: Release note read. It does not say whether the exchange is on by default, and the lesson does not claim that.
 
-  - claim: "Cloudflare reported in October 2025 that the majority of human-initiated traffic it handled used post-quantum encryption."
+  - id: cloudflare-pq-traffic
+    claim: "Cloudflare reported in October 2025 that the majority of human-initiated traffic it handled used post-quantum encryption."
     where: [/pqc/harvest-now-decrypt-later/]
     source: 'Cloudflare, "State of the post-quantum Internet in 2025" (28 October 2025)'
     url: https://blog.cloudflare.com/pq-2025/
     status: vendor
     note: The company's own measurement of its own traffic. The live Cloudflare Radar figure could not be read, so no newer value is given.
 
-  - claim: "X25519MLKEM768 hybrid key exchange for TLS is specified in the IETF Internet-Draft draft-ietf-tls-ecdhe-mlkem."
+  - id: x25519mlkem768-draft
+    claim: "X25519MLKEM768 hybrid key exchange for TLS is specified in the IETF Internet-Draft draft-ietf-tls-ecdhe-mlkem."
     where: [/pqc/harvest-now-decrypt-later/, /pqc/]
     source: 'IETF datatracker, draft-ietf-tls-ecdhe-mlkem'
     url: https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/
@@ -314,7 +359,8 @@ claims:
     checked_on: 2026-11-08
     note: The draft record was read through the datatracker (revision 05, last changed 10 August 2026). Its progress toward an RFC was not checked, and the lesson does not state it.
 
-  - claim: "Mosca's framework compares the time data must stay secret, the time a migration takes, and the time until a machine that breaks current cryptography exists."
+  - id: mosca-framework
+    claim: "Mosca's framework compares the time data must stay secret, the time a migration takes, and the time until a machine that breaks current cryptography exists."
     where: [/pqc/are-you-already-late/]
     source: 'Mosca, "Cybersecurity in an era with quantum computers: will we be ready?", IACR ePrint 2015/1075'
     url: https://eprint.iacr.org/2015/1075
@@ -322,7 +368,8 @@ claims:
     checked_on: 2026-11-08
     note: Abstract read. The three-quantity inequality is the commonly cited form of the framework and was not re-read in the full paper. The paper also gives a probability estimate for the hardware, which this site does not repeat.
 
-  - claim: "ML-KEM is specified in FIPS 203, published 13 August 2024, with three parameter sets ML-KEM-512, ML-KEM-768 and ML-KEM-1024 at security categories 1, 3 and 5. The standard says its security is related to Module Learning With Errors and that it is believed secure against adversaries with a quantum computer."
+  - id: ml-kem-parameters
+    claim: "ML-KEM is specified in FIPS 203, published 13 August 2024, with three parameter sets ML-KEM-512, ML-KEM-768 and ML-KEM-1024 at security categories 1, 3 and 5. The standard says its security is related to Module Learning With Errors and that it is believed secure against adversaries with a quantum computer."
     where: [/pqc/key-encapsulation-and-ml-kem/]
     source: 'NIST, FIPS 203, "Module-Lattice-Based Key-Encapsulation Mechanism Standard" (13 August 2024)'
     url: https://doi.org/10.6028/NIST.FIPS.203
@@ -330,7 +377,8 @@ claims:
     checked_on: 2026-11-08
     note: The standard was read, including the abstract, the list of parameter sets and the security categories.
 
-  - claim: "ML-KEM key and ciphertext sizes in bytes: encapsulation key 800, 1184 and 1568; ciphertext 768, 1088 and 1568; shared secret 32, for ML-KEM-512, -768 and -1024. Decapsulation failure rates are 2^-138.8, 2^-164.8 and 2^-174.8."
+  - id: ml-kem-sizes
+    claim: "ML-KEM key and ciphertext sizes in bytes: encapsulation key 800, 1184 and 1568; ciphertext 768, 1088 and 1568; shared secret 32, for ML-KEM-512, -768 and -1024. Decapsulation failure rates are 2^-138.8, 2^-164.8 and 2^-174.8."
     where: [/pqc/key-encapsulation-and-ml-kem/]
     source: 'NIST, FIPS 203, Tables 1 to 3'
     url: https://doi.org/10.6028/NIST.FIPS.203
@@ -338,7 +386,8 @@ claims:
     checked_on: 2026-11-08
     note: Read in the standard's text. The failure rates hold for well-formed inputs and successful randomness generation, as the standard states.
 
-  - claim: "An X25519 public value is 32 bytes, so an ML-KEM-768 encapsulation key of 1184 bytes is about 37 times larger and its 1088-byte ciphertext about 34 times larger."
+  - id: x25519-size-comparison
+    claim: "An X25519 public value is 32 bytes, so an ML-KEM-768 encapsulation key of 1184 bytes is about 37 times larger and its 1088-byte ciphertext about 34 times larger."
     where: [/pqc/key-encapsulation-and-ml-kem/]
     source: 'RFC 7748 for the 32 bytes; ratios computed from the FIPS 203 sizes'
     url: https://www.rfc-editor.org/rfc/rfc7748
@@ -346,7 +395,8 @@ claims:
     checked_on: 2026-11-08
     note: The 32-byte statement was read in RFC 7748. The ratios, 1184/32 and 1088/32, are computed here.
 
-  - claim: "ML-DSA is specified in FIPS 204 with parameter sets ML-DSA-44, -65 and -87 at categories 2, 3 and 5; public keys are 1312, 1952 and 2592 bytes and signatures 2420, 3309 and 4627 bytes. The standard says it is believed secure against an adversary with a large-scale quantum computer, and that default signing is hedged with fresh randomness to help against side-channel and fault attacks."
+  - id: ml-dsa-parameters
+    claim: "ML-DSA is specified in FIPS 204 with parameter sets ML-DSA-44, -65 and -87 at categories 2, 3 and 5; public keys are 1312, 1952 and 2592 bytes and signatures 2420, 3309 and 4627 bytes. The standard says it is believed secure against an adversary with a large-scale quantum computer, and that default signing is hedged with fresh randomness to help against side-channel and fault attacks."
     where: [/pqc/signatures-ml-dsa-and-slh-dsa/]
     source: 'NIST, FIPS 204, "Module-Lattice-Based Digital Signature Standard" (13 August 2024)'
     url: https://doi.org/10.6028/NIST.FIPS.204
@@ -354,7 +404,8 @@ claims:
     checked_on: 2026-11-08
     note: The standard was read, including the abstract, Table 1, the size table and the passage on hedged signing.
 
-  - claim: "SLH-DSA is specified in FIPS 205, is stateless and hash-based and is based on SPHINCS+. It has twelve parameter sets, with public keys of 32, 48 and 64 bytes and signatures from 7,856 to 49,856 bytes, at categories 1, 3 and 5."
+  - id: slh-dsa-parameters
+    claim: "SLH-DSA is specified in FIPS 205, is stateless and hash-based and is based on SPHINCS+. It has twelve parameter sets, with public keys of 32, 48 and 64 bytes and signatures from 7,856 to 49,856 bytes, at categories 1, 3 and 5."
     where: [/pqc/signatures-ml-dsa-and-slh-dsa/]
     source: 'NIST, FIPS 205, "Stateless Hash-Based Digital Signature Standard" (13 August 2024)'
     url: https://doi.org/10.6028/NIST.FIPS.205
@@ -362,7 +413,8 @@ claims:
     checked_on: 2026-11-08
     note: The standard was read, including the abstract and Table 2. The statement that its security rests on hash functions alone is the standard design property of hash-based signatures and was not quoted from the text.
 
-  - claim: "An Ed25519 public key is 32 bytes and its signature 64 bytes, so an ML-DSA-65 signature of 3309 bytes is about 52 times larger and its public key of 1952 bytes about 61 times larger."
+  - id: ed25519-size-comparison
+    claim: "An Ed25519 public key is 32 bytes and its signature 64 bytes, so an ML-DSA-65 signature of 3309 bytes is about 52 times larger and its public key of 1952 bytes about 61 times larger."
     where: [/pqc/signatures-ml-dsa-and-slh-dsa/]
     source: 'RFC 8032 for the 32 and 64 bytes; ratios computed from the FIPS 204 sizes'
     url: https://www.rfc-editor.org/rfc/rfc8032
@@ -370,7 +422,8 @@ claims:
     checked_on: 2026-11-08
     note: The sizes were read in RFC 8032. The ratios, 3309/64 and 1952/32, are computed here.
 
-  - claim: "NIST IR 8547 says hybrid solutions are typically designed to stay secure if at least one component is secure, are often a hedge against a flaw in a component, add complexity that can raise risk and cost, and are typically expected to be temporary measures leading to a second transition to post-quantum algorithms alone."
+  - id: nist-hybrid-purpose
+    claim: "NIST IR 8547 says hybrid solutions are typically designed to stay secure if at least one component is secure, are often a hedge against a flaw in a component, add complexity that can raise risk and cost, and are typically expected to be temporary measures leading to a second transition to post-quantum algorithms alone."
     where: [/pqc/hybrid-key-exchange-and-where-to-start/]
     source: 'NIST IR 8547, October 2026, section 3.2'
     url: https://doi.org/10.6028/NIST.IR.8547
@@ -378,7 +431,8 @@ claims:
     checked_on: 2026-11-08
     note: Section read.
 
-  - claim: "NIST IR 8547 says NIST currently allows a generic composite key-establishment technique from SP 800-56C that concatenates two shared secrets, intends to update it so that the first may come from FIPS 203, allows it even if the second comes from an unapproved source, and will accommodate hybrid key establishment and dual signatures in FIPS 140 validation."
+  - id: nist-composite-key
+    claim: "NIST IR 8547 says NIST currently allows a generic composite key-establishment technique from SP 800-56C that concatenates two shared secrets, intends to update it so that the first may come from FIPS 203, allows it even if the second comes from an unapproved source, and will accommodate hybrid key establishment and dual signatures in FIPS 140 validation."
     where: [/pqc/hybrid-key-exchange-and-where-to-start/]
     source: 'NIST IR 8547, October 2026, sections 3.2 and 3.2.1'
     url: https://doi.org/10.6028/NIST.IR.8547
@@ -386,7 +440,8 @@ claims:
     checked_on: 2026-11-08
     note: Sections read. SP 800-56C itself was not read.
 
-  - claim: "NIST IR 8547 says organisations should treat migration as a current operational priority, beginning with cryptographic inventories, migration planning and early deployments, and should build long-term cryptographic agility into their infrastructure."
+  - id: nist-migration-priority
+    claim: "NIST IR 8547 says organisations should treat migration as a current operational priority, beginning with cryptographic inventories, migration planning and early deployments, and should build long-term cryptographic agility into their infrastructure."
     where: [/pqc/hybrid-key-exchange-and-where-to-start/]
     source: 'NIST IR 8547, October 2026, introduction'
     url: https://doi.org/10.6028/NIST.IR.8547
@@ -394,7 +449,8 @@ claims:
     checked_on: 2026-11-08
     note: Passages read.
 
-  - claim: "Several fully homomorphic encryption schemes, including BFV and CKKS, rest on the ring Learning With Errors problem, which belongs to the same family of lattice problems as the Module-LWE problem behind ML-KEM and ML-DSA."
+  - id: fhe-ring-lwe
+    claim: "Several fully homomorphic encryption schemes, including BFV and CKKS, rest on the ring Learning With Errors problem, which belongs to the same family of lattice problems as the Module-LWE problem behind ML-KEM and ML-DSA."
     where: [/pqc/]
     source: 'Fan and Vercauteren, "Somewhat practical fully homomorphic encryption" (IACR ePrint 2012/144), for BFV; Cheon, Kim, Kim and Song, "Homomorphic encryption for arithmetic of approximate numbers" (2017), for CKKS'
     status: standard

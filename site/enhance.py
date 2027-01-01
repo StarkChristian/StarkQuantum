@@ -312,6 +312,7 @@ def llms_txt(site: dict, essays: list[dict], briefs: list[dict],
         out.append(f"- [{b['title']}]({base}{b['url']}index.md): {b['source_name']}")
     out += ["", "## Reference", "",
             f"- [Reality Board]({base}/reality/): four questions that decide whether the field has arrived",
+            f"- [Data]({base}/data/): the Reality Board, the claims register and the deadlines as JSON and CSV",
             f"- [Glossary]({base}/glossary/): working definitions",
             f"- [Sources]({base}/sources/): the allowlist this site reads from",
             f"- [Methodology]({base}/methodology/): how claims are checked and what the method does not guarantee",

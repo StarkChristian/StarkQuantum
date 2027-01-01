@@ -1,0 +1,6 @@
+# Dated changes to pages that keep no record of their own: About, Methodology,
+# the colophon and the index pages. Shown on /corrections/. Newest first.
+- date: 2027-01-01
+  title: Data
+  url: /data/
+  note: "New page. The Reality Board, the claims register and the deadlines can be downloaded as JSON or CSV, and every claim has a permanent address."

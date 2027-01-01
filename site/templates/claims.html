@@ -27,6 +27,7 @@
     it says. It does not mean the source is right, and a preprint has not been
     peer reviewed. If you find an error, write to the address in the footer.
   </p>
+  <p>The register is also a file: <a href="/data/claims.json">JSON</a> or <a href="/data/claims.csv">CSV</a>. <a href="/data/">What the fields mean</a>.</p>
 
   <h2>{{ claims | length }} claims</h2>
   <div class="filters" data-filter-for="claims" hidden>
@@ -40,7 +41,7 @@
   <p class="filter-count" id="claims-count" role="status"></p>
   <ol class="claims-list" id="claims" data-noun="claim">
     {% for c in claims %}
-    <li id="claim-{{ loop.index }}" class="claim claim-{{ c.status }}" data-status="{{ c.status }}">
+    <li id="claim-{{ c.id }}" class="claim claim-{{ c.status }}" data-status="{{ c.status }}">
       <p class="claim-text">{{ c.claim }}</p>
       <p class="claim-meta">
         <span class="claim-status">{{ {"checked": "Checked", "vendor": "Vendor-reported", "derived": "Derived here", "standard": "Standard result"}[c.status] }}</span>
@@ -51,7 +52,7 @@
       <p class="claim-source">
         {% if c.get('url') %}<a href="{{ c.url }}"{% if c.url.startswith('http') %} rel="noopener"{% endif %}>{{ c.source }}</a>{% else %}{{ c.source }}{% endif %}
       </p>
-      <p class="claim-note">{{ c.note }}</p>
+      <p class="claim-note">{{ c.note }} <a href="#claim-{{ c.id }}" aria-label="Link to claim {{ c.id }}">Link</a></p>
     </li>
     {% endfor %}
   </ol>

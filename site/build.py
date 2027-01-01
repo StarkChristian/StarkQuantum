@@ -16,6 +16,7 @@ let the doctrine erode one file at a time.
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import hashlib
 import json
@@ -328,10 +329,14 @@ def load_claims() -> dict:
         fail("data/claims.yml", f"cannot read: {exc}")
         return {"claims": [], "checked_on": dt.date.today()}
     allowed = {"checked", "vendor", "derived", "standard"}
+    seen = set()
     for i, c in enumerate(data.get("claims", []), 1):
-        for field in ("claim", "where", "source", "status", "note"):
+        for field in ("id", "claim", "where", "source", "status", "note"):
             if not c.get(field):
                 fail("data/claims.yml", f"claim {i} is missing '{field}'")
+        if c.get("id") in seen:
+            fail("data/claims.yml", f"claim id '{c['id']}' is used twice")
+        seen.add(c.get("id"))
         if c.get("status") not in allowed:
             fail("data/claims.yml", f"claim {i} has unknown status '{c.get('status')}'")
     return data
@@ -370,6 +375,7 @@ def load_deadlines() -> dict:
 def deadline_claims(deadlines: dict) -> list[dict]:
     """One entry per authority for the claims register, so the dates live once."""
     return [{
+        "id": f"deadline-{e['id']}",
         "claim": f"{e['place']}: " + " ".join(f"{d['when']}: {d['text']}" for d in e["dates"]),
         "where": [DEADLINES_URL],
         "source": "; ".join(s["name"] for s in e["sources"]),
@@ -638,6 +644,11 @@ def load_lessons(track: str = "learn") -> list[dict]:
     return lessons
 
 
+# How a source on the board was published. The label is shown to the reader.
+EVIDENCE_KINDS = {"peer-reviewed": "Peer-reviewed paper", "preprint": "Preprint, not peer reviewed",
+                  "vendor": "Vendor report"}
+
+
 def load_reality() -> list[dict]:
     cells = []
     allowed = {"not-yet", "early", "partial", "yes"}
@@ -656,7 +667,18 @@ def load_reality() -> list[dict]:
             fail(path.name, f"status '{status}' is not one of {sorted(allowed)}")
         if status == "yes":
             fail(path.name, "a cell may not be set to 'yes' without a doctrine review")
+        evidence = meta.get("evidence") or []
+        for item in evidence:
+            for field in ("name", "url", "kind", "shows"):
+                if not item.get(field):
+                    fail(path.name, f"an evidence entry is missing '{field}'")
+            if item.get("kind") not in EVIDENCE_KINDS:
+                fail(path.name, f"unknown evidence kind '{item.get('kind')}'")
+        if not meta.get("plain"):
+            fail(path.name, "missing 'plain', the one-sentence summary")
         cells.append({
+            "plain": meta.get("plain", ""),
+            "evidence": evidence,
             "order": meta.get("order", 99),
             # A stable anchor for linking to one cell: the file name without
             # its number, e.g. 'error-correction-below-threshold'.
@@ -677,7 +699,98 @@ def load_reality() -> list[dict]:
     return cells
 
 
-def collect_corrections(essays, briefs, lessons, cells, deadlines) -> list[dict]:
+def write_data(cells: list[dict], claims: dict, deadlines: dict) -> None:
+    """The registers as files, written from the same records as the pages.
+
+    Dates are those of the records, never of the build, so a rebuild without a
+    change gives the same bytes.
+    """
+    base = SITE["base_url"]
+    out = OUTPUT / "data"
+    out.mkdir(parents=True, exist_ok=True)
+
+    def text(value) -> str:
+        return " ".join(str(value or "").split())
+
+    def absolute(url) -> str:
+        return base + url if str(url or "").startswith("/") else str(url or "")
+
+    def save(name: str, page: str, about: str, updated, key: str, rows: list[dict]) -> None:
+        doc = {"schema_version": 1, "name": about, "page": base + page,
+               "updated": str(updated), "methodology": base + "/methodology/", key: rows}
+        (out / f"{name}.json").write_text(
+            json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    def save_csv(name: str, rows: list[dict]) -> None:
+        with (out / f"{name}.csv").open("w", encoding="utf-8", newline="") as handle:
+            sheet = csv.DictWriter(handle, fieldnames=list(rows[0]))
+            sheet.writeheader()
+            sheet.writerows(rows)
+
+    board = [{
+        "id": c["anchor"], "url": f"{base}/reality/#{c['anchor']}",
+        "question": c["question"], "status": c["status"], "status_label": c["status_label"],
+        "summary": text(c["plain"]), "reviewed": str(c["reviewed"]),
+        "evidence": [{"name": e["name"], "url": e["url"], "kind": e["kind"],
+                      "shows": text(e["shows"])} for e in c["evidence"]],
+        "editorial_criteria_for_change": [text(w) for w in c["would_change_it"]],
+        "history": [{"date": str(h["date"]), "note": text(h["note"])} for h in c["changes"]],
+    } for c in cells]
+    changed = [h["date"] for c in board for h in c["history"]] + [c["reviewed"] for c in board]
+    save("reality", "/reality/", "Stark Quantum Reality Board", max(changed), "questions", board)
+
+    rows = [{
+        "id": c["id"], "url": f"{base}/claims/#claim-{c['id']}", "claim": text(c["claim"]),
+        "status": c["status"], "checked_on": str(c.get("checked_on") or claims["checked_on"])
+        if c["status"] == "checked" else "",
+        "source": text(c["source"]), "source_url": absolute(c.get("url")),
+        "note": text(c["note"]), "used_on": [base + w for w in c["where"]],
+    } for c in claims["claims"]]
+    save("claims", "/claims/", "Stark Quantum claims register",
+         claims_date(claims), "claims", rows)
+    save_csv("claims", [{**r, "used_on": " ".join(r["used_on"])} for r in rows])
+
+    entries = [{
+        "id": e["id"], "url": f"{base}{DEADLINES_URL}#{e['id']}", "place": e["place"],
+        "authority": text(e["body"]), "applies_to": text(e["applies_to"]),
+        "force": e["force"], "force_note": text(e["force_note"]), "note": text(e["note"]),
+        "checked_on": str(e.get("checked_on", deadlines["checked_on"])),
+        "dates": [{"year": d["year"], "when": str(d["when"]), "mark": d["mark"],
+                   "text": text(d["text"])} for d in e["dates"]],
+        "sources": [{"name": s["name"], "url": s["url"]} for s in e["sources"]],
+    } for e in deadlines["entries"]]
+    save("deadlines", DEADLINES_URL, "Post-quantum deadlines by country",
+         deadlines["checked_on"], "authorities", entries)
+    save_csv("deadlines", [{
+        "id": e["id"], "place": e["place"], "authority": e["authority"],
+        "applies_to": e["applies_to"], "force": e["force"], "year": d["year"],
+        "when": d["when"], "mark": d["mark"], "text": d["text"],
+        "checked_on": e["checked_on"], "sources": " ".join(s["url"] for s in e["sources"]),
+    } for e in entries for d in e["dates"]])
+
+
+def claims_date(claims: dict):
+    """The newest date on which a claim in the register was checked."""
+    return max([claims["checked_on"]] + [c["checked_on"] for c in claims["claims"]
+                                         if c.get("checked_on")])
+
+
+def load_page_changes() -> list[dict]:
+    """Dated changes to pages that have no record of their own."""
+    name = "data/page_changes.yml"
+    try:
+        changes = yaml.safe_load((ROOT / name).read_text(encoding="utf-8")) or []
+    except (OSError, yaml.YAMLError) as exc:
+        fail(name, f"cannot read: {exc}")
+        return []
+    for c in changes:
+        for field in ("date", "title", "url", "note"):
+            if not c.get(field):
+                fail(name, f"an entry is missing '{field}'")
+    return changes
+
+
+def collect_corrections(essays, briefs, lessons, cells, deadlines, page_changes) -> list[dict]:
     """Every dated change after publication, newest first.
 
     Entries whose note only records first publication are left out. Each source
@@ -709,6 +822,9 @@ def collect_corrections(essays, briefs, lessons, cells, deadlines) -> list[dict]
     for c in deadlines.get("changes") or []:
         out.append(entry(c["date"], "Table", "Post-quantum deadlines by country",
                          DEADLINES_URL, c["note"], c.get("editorial"), c.get("summary")))
+    for c in page_changes:
+        out.append(entry(c["date"], "Page", c["title"], c["url"], c["note"],
+                         c.get("editorial"), c.get("summary")))
     for cell in cells:
         for c in cell["changes"]:
             out.append(entry(c["date"], "Reality Board", cell["question"],
@@ -955,6 +1071,7 @@ def main() -> int:
     claims["claims"] += deadline_claims(deadlines)
     cells = load_reality()
     sources = load_sources()
+    page_changes = load_page_changes()
     about = load_page("about")
     privacy = load_page("privacy")
     impressum = load_page("impressum")
@@ -1009,7 +1126,7 @@ def main() -> int:
 
     write_og_images(essays, briefs, lessons)
 
-    corrections = collect_corrections(essays, briefs, lessons, cells, deadlines)
+    corrections = collect_corrections(essays, briefs, lessons, cells, deadlines, page_changes)
     updates = [u for u in corrections if not u["editorial"]][:3]
     latest = sorted(essays + briefs, key=lambda i: i["published"], reverse=True)[:7]
     write(env, "/", "home.html", latest=latest, cells=cells, start_here=start_here,
@@ -1040,7 +1157,8 @@ def main() -> int:
         ({"date": str(c["date"]), "question": cell["question"], "note": c["note"]}
          for cell in cells for c in cell["changes"]),
         key=lambda h: h["date"], reverse=True)
-    write(env, "/reality/", "reality.html", cells=cells, history=history)
+    write(env, "/reality/", "reality.html", cells=cells, history=history,
+          evidence_kinds=EVIDENCE_KINDS)
     write(env, "/methodology/", "page.html", page=methodology)
     write(env, "/corrections/", "corrections.html", entries=corrections)
     write(env, "/glossary/", "glossary.html", terms=terms)
@@ -1051,6 +1169,10 @@ def main() -> int:
     write(env, "/decoder/", "decoder.html")
     write(env, "/claims/", "claims.html", claims=claims["claims"],
           checked_on=claims["checked_on"])
+    write_data(cells, claims, deadlines)
+    write(env, "/data/", "data.html", counts={
+        "questions": len(cells), "claims": len(claims["claims"]),
+        "authorities": len(deadlines["entries"])})
     write(env, "/learn/", "learn_index.html", lessons=learn_lessons)
     write(env, "/pqc/", "pqc_index.html", page=pqc_page, lessons=pqc_lessons,
           deadlines_summary=DEADLINES_SUMMARY)
@@ -1153,14 +1275,15 @@ def main() -> int:
         ("/corrections/", newest([e["date"] for e in corrections])),
         ("/articles/", newest(essay_dates)),
         ("/news/", newest(brief_dates)),
-        ("/reality/", newest(cell_dates)),
+        ("/reality/", newest(cell_dates + [as_date(h["date"], ROOT, "date") for c in cells for h in c["changes"]])),
         ("/glossary/", glossary_date),
         ("/sources/", sources_date),
         ("/overhead/", dt.date(2026, 10, 22)),
         ("/threshold/", dt.date.fromisoformat(threshold["generated"])),
-        ("/claims/", newest([claims["checked_on"]] + [c["checked_on"] for c in claims["claims"] if c.get("checked_on")])),
+        ("/claims/", claims_date(claims)),
+        ("/data/", dt.date(2027, 1, 1)),
         ("/decoder/", dt.date(2026, 10, 22)),
-        ("/colophon/", dt.date(2026, 10, 22)),
+        ("/colophon/", dt.date(2027, 1, 1)),
         ("/learn/", newest([l["reviewed"] or l["published"] for l in learn_lessons])),
         ("/pqc/", newest([l["reviewed"] or l["published"] for l in pqc_lessons] + [pqc_page["updated"]])),
         (DEADLINES_URL, newest([deadlines["checked_on"]])),

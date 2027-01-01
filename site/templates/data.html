@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Data — {{ site.name }}{% endblock %}
+{% block description %}The Reality Board, the claims register and the table of post-quantum deadlines as JSON and CSV files, with what each field means.{% endblock %}
+
+{% block content %}
+<article class="wrap prose">
+  <h1>Data</h1>
+  <p class="standfirst">
+    The records behind three pages, as files. The build writes each file and its
+    page from the same source, so they cannot disagree.
+  </p>
+
+  <h2>Files</h2>
+  <ul>
+    <li><strong><a href="/reality/">Reality Board</a></strong>, {{ counts.questions }} questions: <a href="/data/reality.json">reality.json</a></li>
+    <li><strong><a href="/claims/">Claims register</a></strong>, {{ counts.claims }} claims: <a href="/data/claims.json">claims.json</a>, <a href="/data/claims.csv">claims.csv</a></li>
+    <li><strong><a href="/pqc/deadlines/">Post-quantum deadlines</a></strong>, {{ counts.authorities }} authorities: <a href="/data/deadlines.json">deadlines.json</a>, <a href="/data/deadlines.csv">deadlines.csv</a>, with one row for each date</li>
+    <li><strong><a href="/threshold/">Threshold simulation</a></strong>: <a href="/threshold.json">threshold.json</a></li>
+  </ul>
+
+  <h2>What the fields mean</h2>
+  <dl class="claims-key">
+    <dt>id</dt>
+    <dd>Stays the same when the wording changes. It is also the address of the entry on its page, given in <code>url</code>.</dd>
+    <dt>status, on the board</dt>
+    <dd>One of <code>not-yet</code>, <code>early</code>, <code>partial</code> and <code>yes</code>. The conditions for a change are this site's own, not an industry standard.</dd>
+    <dt>status, in the register</dt>
+    <dd><code>checked</code>, <code>vendor</code>, <code>derived</code> or <code>standard</code>, as defined on the <a href="/claims/">register</a>.</dd>
+    <dt>kind</dt>
+    <dd>How a source on the board was published: <code>peer-reviewed</code>, <code>preprint</code> or <code>vendor</code>.</dd>
+    <dt>force</dt>
+    <dd>Whether a deadline is a rule or advice, as defined on the <a href="/pqc/deadlines/">deadlines page</a>.</dd>
+    <dt>updated</dt>
+    <dd>The date of the newest record in the file, not the date of the download.</dd>
+  </dl>
+
+  <h2>Before you use it</h2>
+  <ul>
+    <li>A claim marked <code>checked</code> says what its source says. It does not say the source is right.</li>
+    <li>Cite the primary source for a number, and this site for the reading of it.</li>
+    <li>A file changes when its page does. Keep a copy, with its <code>updated</code> date, if you need a fixed version. Earlier versions are in the <a href="https://github.com/StarkChristian/StarkQuantum" rel="noopener">repository</a>.</li>
+  </ul>
+</article>
+{% endblock %}
