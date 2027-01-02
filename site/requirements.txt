@@ -8,3 +8,5 @@ PyYAML==6.0.5
 latex2mathml==3.81.1
 Pillow==13.0.0
 pagefind[extended]==1.6.0
+# The binary that builds the search index. The line above allows any 1.x of it.
+pagefind_bin_extended==1.6.0
