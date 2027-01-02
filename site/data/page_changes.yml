@@ -1,5 +1,9 @@
 # Dated changes to pages that keep no record of their own: About, Methodology,
 # the colophon and the index pages. Shown on /corrections/. Newest first.
+- date: 2027-01-02
+  title: About
+  url: /about/#what-this-site-is-not
+  note: "The footer of every page now says that the site has no monetization. About already said that it earns nothing; that has not changed."
 - date: 2027-01-01
   title: Data
   url: /data/#licence

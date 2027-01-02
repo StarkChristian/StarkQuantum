@@ -150,6 +150,7 @@ advertising, no tracking, no monetisation, no futurist artwork, English only.
 - [ ] The editor's review of every lesson, recorded in the claims register
 
 **Platform**
+- [x] The build and its own checks run on every pull request (2 January 2027)
 - [ ] Automated audits on every change: Lighthouse, axe (WCAG 2.2 AA) and HTML
       validation (needs GitHub Actions, the editor's decision). A one-off axe
       audit on 23 October 2026 found and fixed one real fault and is recorded on
