@@ -7,4 +7,4 @@ PyYAML==6.0.3
 # Reading aids: formulas as MathML, link-preview images, in-browser search.
 latex2mathml==3.81.1
 Pillow==13.0.0
-pagefind[extended]==1.5.2
+pagefind[extended]==1.6.0
