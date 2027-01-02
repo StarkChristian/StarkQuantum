@@ -149,6 +149,19 @@
     });
   }
 
+  // Pagefind lists the entries of a page in page order. Take the one whose
+  // matches score highest; a match in an entry's name counts most.
+  function bestEntry(entries) {
+    function score(entry) {
+      return (entry.weighted_locations || []).reduce(function (total, at) {
+        return total + at.balanced_score;
+      }, 0);
+    }
+    return entries.reduce(function (best, entry) {
+      return score(entry) > score(best) ? entry : best;
+    });
+  }
+
   function renderFound(items) {
     results.innerHTML = "";
     if (items.length === 0) {
@@ -160,8 +173,10 @@
     announce(items.length);
     items.forEach(function (item) {
       // A glossary hit links to the one entry, not to the top of the page.
-      var sub = item.sub_results && item.sub_results[0];
-      var glossary = item.meta && item.meta.type === "Glossary" && sub;
+      var isGlossary = item.meta && item.meta.type === "Glossary";
+      var sub = isGlossary && item.sub_results && item.sub_results.length
+        ? bestEntry(item.sub_results) : null;
+      var glossary = Boolean(sub);
       var li = document.createElement("li");
       var a = document.createElement("a");
       a.href = glossary ? sub.url : item.url;
