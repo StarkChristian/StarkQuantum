@@ -135,8 +135,9 @@ advertising, no tracking, no monetisation, no futurist artwork, English only.
 - [x] Lessons on KEMs and ML-KEM (FIPS 203), ML-DSA and SLH-DSA (FIPS 204, 205)
       and hybrid key exchange with where to start, each written from the NIST text
       and added to the claims register (8 November 2026)
-- [ ] A lesson on why lattices, and a longer one on running a cryptographic
-      inventory and building crypto-agility
+- [x] A lesson on running a cryptographic inventory and building crypto-agility
+      (2 January 2027)
+- [ ] A lesson on why lattices
 - [ ] A browser ML-KEM demonstration. It needs a vendored library, which the site
       has so far avoided, so it is a separate decision
 - [ ] Watch queries for FIPS 206 (FN-DSA), the HQC draft and the IETF hybrid-key-exchange

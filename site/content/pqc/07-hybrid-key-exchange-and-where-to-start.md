@@ -12,6 +12,9 @@ revisions:
     note: "X25519MLKEM768 is now specified in RFC 10024; added the review group's recommendations of 30 November 2026."
   - date: 2026-12-31
     note: "Added how NIST's timeline of 30 December 2026 treats the classical half of a hybrid."
+  - date: 2027-01-02
+    editorial: true
+    note: "Added a link to the lesson on running an inventory."
 summary: >-
   A hybrid exchange combines a classical and a post-quantum one so that it holds
   if either holds. NIST treats it as a likely temporary step, and says to begin
@@ -106,7 +109,8 @@ change.
 Read together with the earlier lessons, that gives an order:
 
 1. **Inventory first.** Find every use of public-key cryptography, including
-   inside products you bought. You cannot plan what you have not found.
+   inside products you bought. You cannot plan what you have not found. The
+   [next lesson](/pqc/running-a-cryptographic-inventory/) shows how.
 2. **Key exchange before signatures.** Data in transit can be recorded now. Start
    with whatever carries the longest-lived data.
 3. **Signatures where the trust anchor outlives the migration.** Root
