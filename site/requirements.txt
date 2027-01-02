@@ -2,7 +2,7 @@
 # Install into a local virtual environment:
 #   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Jinja2==3.1.6
-Markdown==3.10.3
+Markdown==3.11.5
 PyYAML==6.0.3
 # Reading aids: formulas as MathML, link-preview images, in-browser search.
 latex2mathml==3.81.1
