@@ -15,11 +15,11 @@ Stark Quantum is a personal project that reads primary sources, separates claims
 - A physical qubit is not a logical qubit.
 - A press release is not evidence.
 
-No vendor affiliation. Nothing for sale.
+No vendor affiliation. No monetization: no advertising, no sponsors, nothing for sale.
 
 ## Reality Board
 
-Last reviewed: 24 September 2026 · [Full status and notes](reality-board/status.md)
+Last reviewed: 8 November 2026 · [Full status and notes](reality-board/status.md)
 
 | Question | Status |
 |----------|--------|

@@ -1,6 +1,6 @@
 # Reality Board
 
-Last reviewed: 24 September 2026
+Last reviewed: 8 November 2026
 
 Four plain questions about where quantum computing actually stands. Each status is a judgement from primary sources, and it changes only when new evidence is published and checked.
 
@@ -34,6 +34,7 @@ Four plain questions about where quantum computing actually stands. Each status 
 
 | Date | Change |
 |------|--------|
+| 8 November 2026 | Review of all four questions. No status changed. The evidence is on the [board](https://www.starkquantum.com/reality/). |
 | 24 September 2026 | Review of all four questions. No status changed. |
 
 See [How to read a quantum claim](../essays/how-to-read-a-quantum-claim.md) for the method used to assess new results.
